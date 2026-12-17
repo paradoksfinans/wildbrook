@@ -1,0 +1,74 @@
+{
+ "name": "windspin",
+ "seconds": 14.7,
+ "blender": "5.3.1",
+ "size": [
+  1.04,
+  2.02,
+  0.203
+ ],
+ "lowest": 0.0,
+ "triangles": 484,
+ "glb_bytes": 37524,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Teal",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Windspin",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 484
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "5b2422e50ac8dcc625fe1d3e489b94eb5523a9893408f41c4dad393791f1ef70",
+  "blend": "c6576ea657d77a79bf2b7b5caca911bd4f4f4f97e12010dbe3db6747f375aab8"
+ }
+}

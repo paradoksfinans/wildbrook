@@ -1,0 +1,68 @@
+{
+ "name": "coop",
+ "seconds": 42.6,
+ "blender": "5.3.1",
+ "size": [
+  3.226,
+  2.356,
+  2.919
+ ],
+ "lowest": -0.023,
+ "triangles": 2564,
+ "glb_bytes": 133900,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Cream",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofRed",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Coop",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2564
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.02 m below the ground (y = 0): raise the shapes by 0.02 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "6f417182b8bb976b195e6ab1243bd5b7df9b51262f25022c1b7867901bc7875e",
+  "blend": "0c106c54e24dd5a3e10b31a732cbba67d4be8ae8c34c141782bb208a78d156ed"
+ }
+}

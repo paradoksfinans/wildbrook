@@ -1,0 +1,68 @@
+{
+ "name": "board",
+ "seconds": 40.6,
+ "blender": "5.3.1",
+ "size": [
+  2.2,
+  2.195,
+  0.44
+ ],
+ "lowest": -0.1,
+ "triangles": 944,
+ "glb_bytes": 59928,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofRed",
+   "kind": "flat"
+  },
+  {
+   "name": "Paper",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Paper2",
+   "kind": "flat"
+  },
+  {
+   "name": "Paper3",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Board",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 944
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.10 m below the ground (y = 0): raise the shapes by 0.10 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "e5cac541e59f677e84585e430587515699de61d4bd1835e2a49c0b3c10976e9e",
+  "blend": "f726000cf2b8aec5babee927a024c715415b35cd148ffab27e5aac04ac924def"
+ }
+}

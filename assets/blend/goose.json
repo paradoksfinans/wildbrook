@@ -1,0 +1,124 @@
+{
+ "name": "goose",
+ "seconds": 18.9,
+ "blender": "5.3.1",
+ "size": [
+  0.358,
+  0.801,
+  0.772
+ ],
+ "lowest": 0.002,
+ "triangles": 2834,
+ "glb_bytes": 158492,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Band",
+   "kind": "flat"
+  },
+  {
+   "name": "Beak",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.33,
+    0.0
+   ],
+   "triangles": 1428
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.69,
+    0.215
+   ],
+   "triangles": 542
+  },
+  {
+   "name": "Tail",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.41,
+    -0.27
+   ],
+   "triangles": 44
+  },
+  {
+   "name": "WingL",
+   "parent": "Body",
+   "pivot": [
+    0.14,
+    0.41,
+    0.06
+   ],
+   "triangles": 302
+  },
+  {
+   "name": "WingR",
+   "parent": "Body",
+   "pivot": [
+    -0.14,
+    0.41,
+    0.06
+   ],
+   "triangles": 302
+  },
+  {
+   "name": "LegL",
+   "parent": "Body",
+   "pivot": [
+    0.068,
+    0.21,
+    -0.03
+   ],
+   "triangles": 108
+  },
+  {
+   "name": "LegR",
+   "parent": "Body",
+   "pivot": [
+    -0.068,
+    0.21,
+    -0.03
+   ],
+   "triangles": 108
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 4,296 to 2,834 triangles."
+ ],
+ "sha256": {
+  "glb": "b451620f70fba0682479366e19d392444ef3db4e4fa3db07f874fe2e439e033d",
+  "blend": "43b5a44f6e810ab4791802d5c060a6f052f736a96229e6ab77324229c0152a47"
+ }
+}

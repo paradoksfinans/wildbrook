@@ -1,0 +1,54 @@
+{
+ "name": "flag",
+ "seconds": 13.6,
+ "blender": "5.3.1",
+ "size": [
+  1.58,
+  4.75,
+  0.218
+ ],
+ "lowest": 0.0,
+ "triangles": 432,
+ "glb_bytes": 27120,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Flag",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 432
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "6a6cb991e2e237c0b5ab425700d778344a1daabd5f1e36535e73aa53abaafa51",
+  "blend": "c0e904689b8e90a03ac6b34b1e29462900936e4367771a27b3d290bf543d4bd1"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "name": "wheat",
+ "seconds": 40.6,
+ "blender": "5.3.1",
+ "size": [
+  0.495,
+  1.088,
+  0.483
+ ],
+ "lowest": -0.002,
+ "triangles": 1152,
+ "glb_bytes": 76440,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Straw",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Wheat",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1152
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "f512139e2a438bf27129cd172d8f1584d74cb4697fd2ba2e6989b45792f757c2",
+  "blend": "c69988d6b9a655b318a2e578353d9bd3786550c31379187ffa4b5c4ac03eb2c6"
+ }
+}

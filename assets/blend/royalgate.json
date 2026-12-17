@@ -1,0 +1,50 @@
+{
+ "name": "royalgate",
+ "seconds": 17.7,
+ "blender": "5.3.1",
+ "size": [
+  9.7,
+  8.13,
+  2.5
+ ],
+ "lowest": 0.0,
+ "triangles": 2052,
+ "glb_bytes": 133312,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Cream",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Royalgate",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2052
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "64d5a8479e92ee71bf0ae01d84a5fafedef43be58c3a5e1f6af19d5dc2140101",
+  "blend": "7caa8f46eac781322eeb4589532a9de8c67c67b3e1f28d6acba05ac0af933f70"
+ }
+}

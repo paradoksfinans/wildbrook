@@ -1,0 +1,52 @@
+{
+ "name": "plank",
+ "seconds": 23.9,
+ "blender": "5.3.1",
+ "size": [
+  2.1,
+  0.26,
+  3.04
+ ],
+ "lowest": -0.24,
+ "triangles": 372,
+ "glb_bytes": 22468,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Plank",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 372
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.24 m below the ground (y = 0): raise the shapes by 0.24 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "049987b99f1bab09cf416ae55ef610764aebae69f2476f4714fcb17cf1112e10",
+  "blend": "c52903958cf2010868f0d7546e8e0572b87a7660d7a852fa2b8077c552fa02ae"
+ }
+}

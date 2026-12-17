@@ -1,0 +1,54 @@
+{
+ "name": "pavilion",
+ "seconds": 20.3,
+ "blender": "5.3.1",
+ "size": [
+  7.4,
+  5.99,
+  7.4
+ ],
+ "lowest": 0.0,
+ "triangles": 1608,
+ "glb_bytes": 106464,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Pavilion",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1608
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "85408def5a2fb36608efe41858f73d8d51671c883bf01b6110f9137d8da9cca0",
+  "blend": "e44dd1acf1e0c01681922b836e382dcc6e242dfe34d38d1fddec1618c4f43e9a"
+ }
+}

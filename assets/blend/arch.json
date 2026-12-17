@@ -1,0 +1,96 @@
+{
+ "name": "arch",
+ "seconds": 26.3,
+ "blender": "5.3.1",
+ "size": [
+  16.1,
+  6.0,
+  0.9
+ ],
+ "lowest": 0.0,
+ "triangles": 732,
+ "glb_bytes": 188320,
+ "textures": [
+  {
+   "name": "arch",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 31
+  }
+ ],
+ "materials": [
+  {
+   "name": "arch",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "arch",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#dddad1"
+  },
+  {
+   "material": "arch",
+   "kind": "plain",
+   "asked": [
+    "#b9b3a6"
+   ],
+   "baked": "#b0aa9e"
+  },
+  {
+   "material": "arch",
+   "kind": "plain",
+   "asked": [
+    "#e8bf55"
+   ],
+   "baked": "#e2b953"
+  },
+  {
+   "material": "arch",
+   "kind": "plain",
+   "asked": [
+    "#d9694a"
+   ],
+   "baked": "#c25c40"
+  },
+  {
+   "material": "arch",
+   "kind": "plain",
+   "asked": [
+    "#33302e"
+   ],
+   "baked": "#312e2c"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Arch",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 732
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 166 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "eab4ae44eb6066caceccf3471e8473d2345d8eb4f135cf1d653e6bf08be4d2af",
+  "blend": "c889bc353c925516e530a03dac66984d425460e08e78e59c4a0c4946012da0a2"
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "name": "hedgehog",
+ "seconds": 22.8,
+ "blender": "5.3.1",
+ "size": [
+  0.245,
+  0.202,
+  0.403
+ ],
+ "lowest": -0.001,
+ "triangles": 2726,
+ "glb_bytes": 178640,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.07,
+    0.0
+   ],
+   "triangles": 494
+  },
+  {
+   "name": "Spikes",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.08,
+    0.0
+   ],
+   "triangles": 1892
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.08,
+    0.1
+   ],
+   "triangles": 148
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.048,
+    0.035,
+    0.06
+   ],
+   "triangles": 48
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.048,
+    0.035,
+    -0.065
+   ],
+   "triangles": 48
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.048,
+    0.035,
+    0.06
+   ],
+   "triangles": 48
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.048,
+    0.035,
+    -0.065
+   ],
+   "triangles": 48
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 5,500 to 2,728 triangles."
+ ],
+ "sha256": {
+  "glb": "954674bdb6cc287269bcfa11d4a71b07ab32ab770070aa8238aa21aed5bdaeb2",
+  "blend": "9ffd11943a6699e65cec6dd0be0b5eef5a095caec498c594974fd25743b0381a"
+ }
+}

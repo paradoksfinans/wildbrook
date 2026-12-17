@@ -1,0 +1,52 @@
+{
+ "name": "standstone",
+ "seconds": 19.8,
+ "blender": "5.3.1",
+ "size": [
+  0.964,
+  2.458,
+  0.646
+ ],
+ "lowest": -0.3,
+ "triangles": 828,
+ "glb_bytes": 59056,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "Moss",
+   "kind": "flat"
+  },
+  {
+   "name": "Rune",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Standstone",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 828
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.30 m below the ground (y = 0): raise the shapes by 0.30 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "cf4a878332f7213b9e8a47b297e1d23af5af6d3d70566ab5cf8951e0429dddc0",
+  "blend": "d450d799f3ab83f5f0016fb749e646a9ac4106adb641d7b31e9798e1e65a9e89"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "name": "barrier",
+ "seconds": 17.8,
+ "blender": "5.3.1",
+ "size": [
+  3.4,
+  1.2,
+  0.3
+ ],
+ "lowest": -0.05,
+ "triangles": 480,
+ "glb_bytes": 27944,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Barrier",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 480
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.05 m below the ground (y = 0): raise the shapes by 0.05 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "c95228d7fb43cc0ebcc98c540de0206598fd28268ab7dc9c46fdac083916fc9e",
+  "blend": "311095fbe7f24f4499ea6fa37a46ad23cefb299f0e58897f2451f222f60748b9"
+ }
+}

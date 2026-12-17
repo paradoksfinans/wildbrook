@@ -1,0 +1,90 @@
+{
+ "name": "owl",
+ "seconds": 44.2,
+ "blender": "5.3.1",
+ "size": [
+  0.211,
+  0.365,
+  0.204
+ ],
+ "lowest": 0.004,
+ "triangles": 2598,
+ "glb_bytes": 144312,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Beak",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "triangles": 1208
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.22,
+    0.0
+   ],
+   "triangles": 1054
+  },
+  {
+   "name": "WingL",
+   "parent": "Body",
+   "pivot": [
+    0.078,
+    0.2,
+    0.0
+   ],
+   "triangles": 168
+  },
+  {
+   "name": "WingR",
+   "parent": "Body",
+   "pivot": [
+    -0.078,
+    0.2,
+    0.0
+   ],
+   "triangles": 168
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 3,684 to 2,598 triangles."
+ ],
+ "sha256": {
+  "glb": "a0363068332a32b70d59cc9ad15ca0214e61d768eb060ba49dda34950201ff13",
+  "blend": "d1af5fb599fa315d958485ba53ce935a3d89942f996f74f74a93decd9cae633d"
+ }
+}

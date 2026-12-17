@@ -1,0 +1,76 @@
+{
+ "name": "trough",
+ "seconds": 26.9,
+ "blender": "5.3.1",
+ "size": [
+  2.2,
+  0.55,
+  0.894
+ ],
+ "lowest": 0.0,
+ "triangles": 172,
+ "glb_bytes": 42828,
+ "textures": [
+  {
+   "name": "trough",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 63
+  }
+ ],
+ "materials": [
+  {
+   "name": "trough",
+   "kind": "atlas"
+  },
+  {
+   "name": "Water",
+   "kind": "flat"
+  }
+ ],
+ "colors": [
+  {
+   "material": "trough",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#9f693a"
+  },
+  {
+   "material": "trough",
+   "kind": "plain",
+   "asked": [
+    "#7a4e2d"
+   ],
+   "baked": "#6a4326"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Trough",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 172
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 14 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "762848a4fc72aee0b46ace5efdae9c9506496fccc27d86d51140f3e73ee04dee",
+  "blend": "d7e896767b312171325e60a67bb8cce5e9ce96cae12aad83f43669125db2d658"
+ }
+}

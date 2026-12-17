@@ -1,0 +1,78 @@
+{
+ "name": "sign",
+ "seconds": 22.5,
+ "blender": "5.3.1",
+ "size": [
+  2.367,
+  2.1,
+  0.215
+ ],
+ "lowest": 0.0,
+ "triangles": 156,
+ "glb_bytes": 36496,
+ "textures": [
+  {
+   "name": "sign",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 91
+  }
+ ],
+ "materials": [
+  {
+   "name": "sign",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "sign",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#a36c3c"
+  },
+  {
+   "material": "sign",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#ca975d"
+  },
+  {
+   "material": "sign",
+   "kind": "plain",
+   "asked": [
+    "#d8a869"
+   ],
+   "baked": "#d7a667"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Sign",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 156
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "af381d71853d86f9c17c374f005641eadea18a31efa78314e1a0cb05b313bac4",
+  "blend": "0c7daa36c43bcfaa2265419b82e8b805bfaca39d66bdd742e9e642b0414bd305"
+ }
+}

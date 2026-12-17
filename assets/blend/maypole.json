@@ -1,0 +1,66 @@
+{
+ "name": "maypole",
+ "seconds": 18.8,
+ "blender": "5.3.1",
+ "size": [
+  3.875,
+  6.0,
+  3.699
+ ],
+ "lowest": 0.0,
+ "triangles": 1060,
+ "glb_bytes": 76032,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Maypole",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1060
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "80efd976b176a55f18c9ee704c4040552d4581c2c4f231d68aae2703d76cec2d",
+  "blend": "be24f50674091d4ba8981c8f8c0df237b5828b36571ea96319662685cbc0a291"
+ }
+}

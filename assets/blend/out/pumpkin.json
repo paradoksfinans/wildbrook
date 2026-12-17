@@ -1,0 +1,52 @@
+{
+ "name": "pumpkin",
+ "seconds": 37.2,
+ "blender": "5.3.1",
+ "size": [
+  0.753,
+  0.406,
+  0.746
+ ],
+ "lowest": -0.012,
+ "triangles": 2500,
+ "glb_bytes": 170780,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  },
+  {
+   "name": "Stem",
+   "kind": "flat"
+  },
+  {
+   "name": "CropLeaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Pumpkin",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2500
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.01 m below the ground (y = 0): raise the shapes by 0.01 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "2ddbd99e1413744d45802657e01130ebb70b665fa1e0f6eec5d3341290515e72",
+  "blend": "7269e963dbb3266aca8a5ed966d4b832c93d7cd05c07534131d908c01415fa73"
+ }
+}

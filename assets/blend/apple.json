@@ -1,0 +1,63 @@
+{
+ "name": "apple",
+ "seconds": 30.2,
+ "blender": "5.3.1",
+ "size": [
+  2.396,
+  3.109,
+  2.056
+ ],
+ "lowest": -0.211,
+ "triangles": 463,
+ "glb_bytes": 30164,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Bark",
+   "kind": "flat"
+  },
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  },
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Apple",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 243
+  },
+  {
+   "name": "Fruits",
+   "parent": null,
+   "pivot": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "triangles": 220
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.21 m below the ground (y = 0): raise the shapes by 0.21 m if the model stands on the floor.",
+  "Removed 66 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "91d26be1af9d1c6006dd468f300c44501844601a51a25c417cc17ebeee8d653f",
+  "blend": "475d9e5bfd33910bf88dad62a0426a0d1787020d0d94e6c04c8993cb4cca3050"
+ }
+}

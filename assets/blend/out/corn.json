@@ -1,0 +1,54 @@
+{
+ "name": "corn",
+ "seconds": 32.1,
+ "blender": "5.3.1",
+ "size": [
+  0.898,
+  1.59,
+  0.807
+ ],
+ "lowest": 0.0,
+ "triangles": 990,
+ "glb_bytes": 69884,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stem",
+   "kind": "flat"
+  },
+  {
+   "name": "CropLeaf",
+   "kind": "flat"
+  },
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Corn",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 990
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "c246bd8f8b3664e449320a8ddb1a41d1a96fa4347837aa09c57f46e693dfd1ed",
+  "blend": "1cd4b4e15c47a20ab03477ae4cb5ab0396809785dba31dd4f0b875b6db421f95"
+ }
+}

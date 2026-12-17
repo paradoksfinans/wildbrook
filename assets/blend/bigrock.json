@@ -1,0 +1,52 @@
+{
+ "name": "bigrock",
+ "seconds": 20.9,
+ "blender": "5.3.1",
+ "size": [
+  6.615,
+  5.322,
+  3.505
+ ],
+ "lowest": -1.035,
+ "triangles": 488,
+ "glb_bytes": 47048,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Rock",
+   "kind": "flat"
+  },
+  {
+   "name": "Rock2",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Bigrock",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 488
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 1.04 m below the ground (y = 0): raise the shapes by 1.04 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "1242f79787f1628268c8defa769c4a8d59a8398602e5ff18c2bb2afcd7f6abbe",
+  "blend": "422dc2231627666d6b48f91c55eb7f5fb66b2e27a5e926a5265155376fcfc804"
+ }
+}

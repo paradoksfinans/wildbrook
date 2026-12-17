@@ -1,0 +1,58 @@
+{
+ "name": "perch",
+ "seconds": 18.1,
+ "blender": "5.3.1",
+ "size": [
+  1.52,
+  3.49,
+  1.342
+ ],
+ "lowest": 0.0,
+ "triangles": 896,
+ "glb_bytes": 55728,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Perch",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 896
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "94cc74161729a13dd17ca3d6017354264f5d973ad890ec7719d4cfbfcee0728f",
+  "blend": "820983e3c46bf2749b928d3f5b3efb32c51448fcadcca40c5c31347e471380e2"
+ }
+}

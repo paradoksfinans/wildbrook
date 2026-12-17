@@ -1,0 +1,140 @@
+{
+ "name": "pig",
+ "seconds": 22.3,
+ "blender": "5.3.1",
+ "size": [
+  0.514,
+  0.797,
+  1.323
+ ],
+ "lowest": 0.0,
+ "triangles": 4100,
+ "glb_bytes": 225716,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "triangles": 1976
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.5,
+    0.36
+   ],
+   "triangles": 1030
+  },
+  {
+   "name": "EarL",
+   "parent": "Head",
+   "pivot": [
+    0.09,
+    0.67,
+    0.43
+   ],
+   "triangles": 56
+  },
+  {
+   "name": "EarR",
+   "parent": "Head",
+   "pivot": [
+    -0.09,
+    0.67,
+    0.43
+   ],
+   "triangles": 56
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.125,
+    0.3,
+    0.22
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.125,
+    0.3,
+    -0.28
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.125,
+    0.3,
+    0.22
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.125,
+    0.3,
+    -0.28
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "Tail",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.56,
+    -0.5
+   ],
+   "triangles": 150
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 6,956 to 4,100 triangles."
+ ],
+ "sha256": {
+  "glb": "a7e851ff511cab515766c0b766c260ffa1571bea760569606ae88dd17273853d",
+  "blend": "3c2911a9df298cc54712dbd652fd882382dcdaa4ccb6e5fd2131598fb37c321d"
+ }
+}

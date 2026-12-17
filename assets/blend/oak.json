@@ -1,0 +1,49 @@
+{
+ "name": "oak",
+ "seconds": 36.9,
+ "blender": "5.3.1",
+ "size": [
+  4.165,
+  5.452,
+  3.648
+ ],
+ "lowest": -0.21,
+ "triangles": 541,
+ "glb_bytes": 34448,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Bark",
+   "kind": "flat"
+  },
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Oak",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 541
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.21 m below the ground (y = 0): raise the shapes by 0.21 m if the model stands on the floor.",
+  "Removed 91 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "2a16e875a6e1fc666f53e78852bf57ef309fd1076e822ed6d4d640b3cd1a2e49",
+  "blend": "e001a2302c750b200c3824c88ace263dabe6360b3cc9391e27bd898f797185f9"
+ }
+}

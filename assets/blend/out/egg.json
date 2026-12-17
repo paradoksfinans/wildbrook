@@ -1,0 +1,42 @@
+{
+ "name": "egg",
+ "seconds": 41.8,
+ "blender": "5.3.1",
+ "size": [
+  0.088,
+  0.116,
+  0.086
+ ],
+ "lowest": -0.003,
+ "triangles": 168,
+ "glb_bytes": 12576,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Egg",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 168
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "dd21c624393fe0a31313ee6511a84f1b8e3e1d84ea941e4a18f9ec29f7a63b29",
+  "blend": "bb9735be7d97b62847037728664deb6950fe7f466f262bcc9ee49711337f67c5"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "name": "carrot",
+ "seconds": 16.2,
+ "blender": "5.3.1",
+ "size": [
+  0.32,
+  0.4,
+  0.277
+ ],
+ "lowest": -0.1,
+ "triangles": 116,
+ "glb_bytes": 10752,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  },
+  {
+   "name": "Stem",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Carrot",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 116
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.10 m below the ground (y = 0): raise the shapes by 0.10 m if the model stands on the floor.",
+  "Removed 6 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "5f3e10860ec5b1407748806235b2f1cb5c35a5ed0585e5f77920f37465413c04",
+  "blend": "2e95bc8335b7d1683c22840463ac2c0b73a51b560108822f80bd621db86eb891"
+ }
+}

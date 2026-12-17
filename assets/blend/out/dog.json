@@ -1,0 +1,152 @@
+{
+ "name": "dog",
+ "seconds": 39.5,
+ "blender": "5.3.1",
+ "size": [
+  0.412,
+  0.857,
+  1.011
+ ],
+ "lowest": -0.002,
+ "triangles": 4316,
+ "glb_bytes": 246612,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Band",
+   "kind": "flat"
+  },
+  {
+   "name": "Brass",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.42,
+    0.0
+   ],
+   "triangles": 2132
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.64,
+    0.28
+   ],
+   "triangles": 1074
+  },
+  {
+   "name": "EarL",
+   "parent": "Head",
+   "pivot": [
+    0.09,
+    0.82,
+    0.32
+   ],
+   "triangles": 76
+  },
+  {
+   "name": "EarR",
+   "parent": "Head",
+   "pivot": [
+    -0.09,
+    0.82,
+    0.32
+   ],
+   "triangles": 76
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.082,
+    0.32,
+    0.17
+   ],
+   "triangles": 188
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.082,
+    0.32,
+    -0.21
+   ],
+   "triangles": 188
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.082,
+    0.32,
+    0.17
+   ],
+   "triangles": 188
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.082,
+    0.32,
+    -0.21
+   ],
+   "triangles": 188
+  },
+  {
+   "name": "Tail",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.47,
+    -0.31
+   ],
+   "triangles": 206
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 8,032 to 4,316 triangles."
+ ],
+ "sha256": {
+  "glb": "85f0f306a1b003b1d15eb35520ead40a6f998c774f34cf4fdd52d65b4ea23949",
+  "blend": "9f7bfa3e8dd21eb28dbe21f1d2700eebeaf11793d1025afd624591078bf404b8"
+ }
+}

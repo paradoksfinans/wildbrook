@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Wildbrook">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<meta name="theme-color" content="#2f7d6b">
+	<title>Wildbrook</title>
+	<link rel="manifest" href="manifest.webmanifest">
+	<link rel="icon" type="image/png" href="icon-180.png">
+	<link rel="apple-touch-icon" href="icon-180.png">
+	<style>
+		html, body, #canvas { margin: 0; padding: 0; border: 0; }
+		body { background: #1f5d50; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+		#canvas { display: block; outline: none; }
+		#load { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; color: #fff;
+			font-family: ui-rounded, "Nunito", system-ui, sans-serif; background: linear-gradient(rgba(20,70,60,.35), rgba(20,70,60,.6)), url("bild.jpg?v=@BUILD@") center / cover #2f7d6b; transition: opacity .6s; }
+		#load h1 { margin: 0; font-size: clamp(40px, 11vmin, 92px); text-shadow: 0 3px 10px rgba(0,0,0,.45); }
+		#load p { margin: 0 24px; font-size: 18px; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+		#bar { width: min(62vw, 420px); height: 14px; border-radius: 9px; background: rgba(255,255,255,.35); overflow: hidden; }
+		#bar i { display: block; height: 100%; width: 0; border-radius: 9px; background: #e0683f; }
+	</style>
+</head>
+<body>
+	<canvas id="canvas">Dein Browser kann dieses Spiel leider nicht anzeigen.</canvas>
+	<div id="load">
+		<h1>Wildbrook</h1>
+		<div id="bar"><i></i></div>
+		<p id="say">Das Spiel wird geladen …</p>
+		<p id="tip" style="font-size:15px;font-weight:500"></p>
+	</div>
+	<script src="@EXE@.js"></script>
+	<script>
+	(function () {
+		const load = document.getElementById('load'), bar = document.querySelector('#bar i'), say = document.getElementById('say');
+		const home = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+		if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !home)
+			document.getElementById('tip').textContent = 'Tipp: Teilen und „Zum Home-Bildschirm“ wählen, dann spielst du ohne Browserleisten.';
+		// several fingers are for the game, not for zooming the page
+		['gesturestart', 'gesturechange', 'contextmenu'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault(), { passive: false }));
+		window.wildbrookReady = function () {
+			load.style.opacity = 0;
+			setTimeout(() => load.remove(), 700);
+			if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+			if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+		};
+		function fail(err) {
+			console.error(err);
+			say.textContent = 'Das Spiel konnte nicht starten. Lade die Seite bitte neu. (' + (err && err.message ? err.message : err) + ')';
+		}
+		const config = @CONFIG@;
+		config.experimentalVK = true;
+		config.canvas = document.getElementById('canvas');
+		config.onProgress = function (now, all) {
+			if (all > 0) bar.style.width = Math.round(100 * now / all) + '%';
+			if (all > 0 && now >= all) say.textContent = 'Das Tal wird aufgebaut, das dauert einen Moment …';
+		};
+		const missing = Engine.getMissingFeatures({ threads: false });
+		if (missing.length) { fail('Es fehlt: ' + missing.join(', ')); return; }
+		new Engine(config).startGame().catch(fail);
+	}());
+	</script>
+</body>
+</html>

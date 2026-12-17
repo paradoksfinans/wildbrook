@@ -1,0 +1,50 @@
+{
+ "name": "minifountain",
+ "seconds": 24.0,
+ "blender": "5.3.1",
+ "size": [
+  2.5,
+  1.65,
+  2.5
+ ],
+ "lowest": 0.0,
+ "triangles": 552,
+ "glb_bytes": 41432,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "WaterFlat",
+   "kind": "flat"
+  },
+  {
+   "name": "Splash",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Minifountain",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 552
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "a539c15ded700e99c8542930cb8345ad5c2b810d3c5b356e777e81ba3fb04ba3",
+  "blend": "14a1cbb8a7fde767b8dbd0e8d879d922e6c6fdecabb4c4ab62c0b545c1c1e6fd"
+ }
+}

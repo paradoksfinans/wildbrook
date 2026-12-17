@@ -1,0 +1,68 @@
+{
+ "name": "greenhouse",
+ "seconds": 26.7,
+ "blender": "5.3.1",
+ "size": [
+  4.32,
+  2.99,
+  3.58
+ ],
+ "lowest": -0.1,
+ "triangles": 3164,
+ "glb_bytes": 168892,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Window.001",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Greenhouse",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 3164
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.10 m below the ground (y = 0): raise the shapes by 0.10 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "574c98f539285c547cf5da8ddd6525172caaf240e52454c24f9c6220adade238",
+  "blend": "3c906add46b7c5c3cbb4fddb1272b038273c464120a82bda18ea10f6b6cc52c0"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "name": "bench",
+ "seconds": 32.7,
+ "blender": "5.3.1",
+ "size": [
+  1.7,
+  1.031,
+  0.561
+ ],
+ "lowest": 0.0,
+ "triangles": 660,
+ "glb_bytes": 60820,
+ "textures": [
+  {
+   "name": "bench",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 73
+  }
+ ],
+ "materials": [
+  {
+   "name": "bench",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "bench",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#bb8b56"
+  },
+  {
+   "material": "bench",
+   "kind": "plain",
+   "asked": [
+    "#7a4e2d"
+   ],
+   "baked": "#704729"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bench",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 660
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 36 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "a90df2115fe284b79becb4d4f5bcfc0bc59f416347078f9652c736186fb0388f",
+  "blend": "786b3a8970b21065437d55b6e1abb31fb2e46b9eb88ecd32a668a5e48c49baca"
+ }
+}

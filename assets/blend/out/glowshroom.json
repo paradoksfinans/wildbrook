@@ -1,0 +1,46 @@
+{
+ "name": "glowshroom",
+ "seconds": 38.6,
+ "blender": "5.3.1",
+ "size": [
+  0.435,
+  0.273,
+  0.317
+ ],
+ "lowest": 0.0,
+ "triangles": 1446,
+ "glb_bytes": 97400,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Cream.001",
+   "kind": "flat"
+  },
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Glowshroom",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1446
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "21bdcb1c4fcae55dafa4793b7f509ec890ffb9b17e647d4445c99f4d2a8eb081",
+  "blend": "f5493697e870038d93bb8f98bdba28f5b33ecaa15f160eae49f7ace99a4e77d9"
+ }
+}

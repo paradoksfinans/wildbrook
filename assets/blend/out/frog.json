@@ -1,0 +1,100 @@
+{
+ "name": "frog",
+ "seconds": 21.3,
+ "blender": "5.3.1",
+ "size": [
+  0.13,
+  0.1,
+  0.145
+ ],
+ "lowest": 0.0,
+ "triangles": 2000,
+ "glb_bytes": 115288,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.04,
+    0.0
+   ],
+   "triangles": 1456
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.045,
+    0.03,
+    -0.045
+   ],
+   "triangles": 200
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.038,
+    0.038,
+    0.028
+   ],
+   "triangles": 72
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.045,
+    0.03,
+    -0.045
+   ],
+   "triangles": 200
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.038,
+    0.038,
+    0.028
+   ],
+   "triangles": 72
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 2,166 to 2,000 triangles."
+ ],
+ "sha256": {
+  "glb": "c6e80c69c622cfbaa3f20d96bedfa9f001c834eaa83e4267d2f229e5112e865b",
+  "blend": "eb005d175b3c5b7add24313a521830effbb151a15e9a1ac657ec36078740c13d"
+ }
+}

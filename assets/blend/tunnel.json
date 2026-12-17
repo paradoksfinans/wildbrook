@@ -1,0 +1,48 @@
+{
+ "name": "tunnel",
+ "seconds": 25.5,
+ "blender": "5.3.1",
+ "size": [
+  1.41,
+  1.389,
+  2.566
+ ],
+ "lowest": -0.114,
+ "triangles": 1804,
+ "glb_bytes": 128480,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Tunnel",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.58,
+    1.2
+   ],
+   "triangles": 1804
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.11 m below the ground (y = 0): raise the shapes by 0.11 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "69f5aecbf32e5e5fbf7fb483f79c5ebddcf1991027a375101a0eb19e4831d957",
+  "blend": "e4daa4c422a9c9616086ae51bc1dbd71df7bd9eefacd4e3096f5d87de58492ae"
+ }
+}

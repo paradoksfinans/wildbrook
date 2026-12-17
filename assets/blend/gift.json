@@ -1,0 +1,52 @@
+{
+ "name": "gift",
+ "seconds": 55.8,
+ "blender": "5.3.1",
+ "size": [
+  0.58,
+  0.66,
+  0.58
+ ],
+ "lowest": -0.01,
+ "triangles": 400,
+ "glb_bytes": 25328,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Gift",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 400
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.01 m below the ground (y = 0): raise the shapes by 0.01 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "feba5989982076d6c356d2d0d032600b724b356f848abd4eef729aaaca11b472",
+  "blend": "20ed4968c6bf78230474f2c030389d734282796cb3ab5d85a8e1082309a46cfe"
+ }
+}

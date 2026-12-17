@@ -1,0 +1,52 @@
+{
+ "name": "hoop",
+ "seconds": 19.6,
+ "blender": "5.3.1",
+ "size": [
+  2.323,
+  2.34,
+  0.271
+ ],
+ "lowest": -1.17,
+ "triangles": 1108,
+ "glb_bytes": 76496,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Hoop",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1108
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 1.17 m below the ground (y = 0): raise the shapes by 1.17 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "f0e94efc553345caeffed51fbccee5b796e807e95680d6014c64e1b57178bb65",
+  "blend": "0dd3e29961890208ffaa9adfd0adbf631ddbb9d9c296f267c9357c4cb36adbb5"
+ }
+}

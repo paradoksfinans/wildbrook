@@ -1,0 +1,156 @@
+{
+ "name": "cow",
+ "seconds": 23.6,
+ "blender": "5.3.1",
+ "size": [
+  0.792,
+  1.664,
+  2.34
+ ],
+ "lowest": 0.0,
+ "triangles": 5504,
+ "glb_bytes": 304480,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Horn",
+   "kind": "flat"
+  },
+  {
+   "name": "Band",
+   "kind": "flat"
+  },
+  {
+   "name": "Brass",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "triangles": 2982
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    1.2,
+    0.8
+   ],
+   "triangles": 1184
+  },
+  {
+   "name": "EarL",
+   "parent": "Head",
+   "pivot": [
+    0.17,
+    1.44,
+    0.93
+   ],
+   "triangles": 150
+  },
+  {
+   "name": "EarR",
+   "parent": "Head",
+   "pivot": [
+    -0.17,
+    1.44,
+    0.93
+   ],
+   "triangles": 150
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.185,
+    0.8,
+    0.45
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.185,
+    0.8,
+    -0.5
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.185,
+    0.8,
+    0.45
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.185,
+    0.8,
+    -0.5
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "Tail",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    1.22,
+    -0.8
+   ],
+   "triangles": 206
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 11,172 to 5,504 triangles."
+ ],
+ "sha256": {
+  "glb": "e93b8be6a24af70081a72e2bba0b87ed3f5a9c21767887ab4990c82afb02f179",
+  "blend": "cbedc2a7458380b380318508cde514d072450c560ce83bb96dc1dc56de6acda4"
+ }
+}

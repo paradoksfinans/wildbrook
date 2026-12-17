@@ -1,0 +1,61 @@
+{
+ "name": "fish",
+ "seconds": 16.5,
+ "blender": "5.3.1",
+ "size": [
+  0.137,
+  0.178,
+  0.407
+ ],
+ "lowest": -0.078,
+ "triangles": 1600,
+ "glb_bytes": 87472,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1600
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.08 m below the ground (y = 0): raise the shapes by 0.08 m if the model stands on the floor.",
+  "Simplified from 3,200 to 1,600 triangles."
+ ],
+ "sha256": {
+  "glb": "7f9532f2c56920f65d43f2005d046e76eb1cd6ed097babdf01be8ee2746ab5d2",
+  "blend": "564a7d5a322d24270f125e1563350be91403c56903c4fbf80afcd5181f974738"
+ }
+}

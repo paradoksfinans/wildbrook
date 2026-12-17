@@ -1,0 +1,54 @@
+{
+ "name": "rosearch",
+ "seconds": 19.3,
+ "blender": "5.3.1",
+ "size": [
+  2.6,
+  3.027,
+  0.52
+ ],
+ "lowest": 0.0,
+ "triangles": 2604,
+ "glb_bytes": 173248,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Rosearch",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2604
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "273faa6b7ffb7faa115dae5192cb9634214d9b18236e6032d85ae90930ff0763",
+  "blend": "ef05d6f10359bf1eb27d9c79e88b90ed4ec467cf6961025edca66b778bad22ca"
+ }
+}

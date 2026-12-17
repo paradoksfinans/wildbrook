@@ -1,0 +1,49 @@
+{
+ "name": "pine",
+ "seconds": 34.4,
+ "blender": "5.3.1",
+ "size": [
+  2.9,
+  5.14,
+  2.827
+ ],
+ "lowest": -0.2,
+ "triangles": 252,
+ "glb_bytes": 19812,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Bark",
+   "kind": "flat"
+  },
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Pine",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 252
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.20 m below the ground (y = 0): raise the shapes by 0.20 m if the model stands on the floor.",
+  "Removed 1 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "9172addf8c240cbe212a3589fcd457182b9386b4de12626b5c25ebff670bc846",
+  "blend": "09ee8c954faf38bd6ea0e57181d5a3fc13ee4af00c331eced51c4ad8028ef9bc"
+ }
+}

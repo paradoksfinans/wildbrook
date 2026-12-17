@@ -1,0 +1,121 @@
+{
+ "name": "stall",
+ "seconds": 34.6,
+ "blender": "5.3.1",
+ "size": [
+  3.2,
+  2.65,
+  2.176
+ ],
+ "lowest": -0.05,
+ "triangles": 1574,
+ "glb_bytes": 257692,
+ "textures": [
+  {
+   "name": "stall",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 55
+  }
+ ],
+ "materials": [
+  {
+   "name": "stall",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#9f693b"
+  },
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#b58753"
+  },
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#efece2"
+  },
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#5f8fae"
+   ],
+   "baked": "#5e8dac"
+  },
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#e2862c"
+   ],
+   "baked": "#b96c22"
+  },
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#d8402f"
+   ],
+   "baked": "#af3323"
+  },
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#7fb04a"
+   ],
+   "baked": "#69903b"
+  },
+  {
+   "material": "stall",
+   "kind": "plain",
+   "asked": [
+    "#e8bf55"
+   ],
+   "baked": "#bd9941"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Stall",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1574
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.05 m below the ground (y = 0): raise the shapes by 0.05 m if the model stands on the floor.",
+  "Removed 17 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "c5dbc8dd39e2d9621f035b2fce876b45572fc45eaa2a5430cd3eff23d1c7e511",
+  "blend": "c166f37ac17b3a26a06db0ab108552671b05bea8e179c17e55f391ac3416b9b4"
+ }
+}

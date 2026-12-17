@@ -1,0 +1,52 @@
+{
+ "name": "stump",
+ "seconds": 38.7,
+ "blender": "5.3.1",
+ "size": [
+  1.282,
+  0.569,
+  1.27
+ ],
+ "lowest": -0.1,
+ "triangles": 724,
+ "glb_bytes": 50144,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Stump",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 724
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.10 m below the ground (y = 0): raise the shapes by 0.10 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "5a995af5175742bebe02434d5fa4cc6a7e63e0dd3c5a2b8ab6a1302abbd0f4df",
+  "blend": "fd2d8e3a1bc5cdd244da6fdd1e22f3dfcf5f504ac405ff2a36526924a309d4c8"
+ }
+}

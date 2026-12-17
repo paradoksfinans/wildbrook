@@ -1,0 +1,113 @@
+{
+ "name": "stand",
+ "seconds": 37.1,
+ "blender": "5.3.1",
+ "size": [
+  14.02,
+  5.448,
+  5.559
+ ],
+ "lowest": 0.0,
+ "triangles": 2443,
+ "glb_bytes": 305320,
+ "textures": [
+  {
+   "name": "stand",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 12
+  }
+ ],
+ "materials": [
+  {
+   "name": "stand",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "stand",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#b78854"
+  },
+  {
+   "material": "stand",
+   "kind": "plain",
+   "asked": [
+    "#e8734f"
+   ],
+   "baked": "#cc684a"
+  },
+  {
+   "material": "stand",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#916034"
+  },
+  {
+   "material": "stand",
+   "kind": "plain",
+   "asked": [
+    "#f3e3c3"
+   ],
+   "baked": "#d2c5a8"
+  },
+  {
+   "material": "stand",
+   "kind": "plain",
+   "asked": [
+    "#5f8fae"
+   ],
+   "baked": "#577d97"
+  },
+  {
+   "material": "stand",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#eae6dd"
+  },
+  {
+   "material": "stand",
+   "kind": "plain",
+   "asked": [
+    "#d9694a"
+   ],
+   "baked": "#de6c4e"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Stand",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2443
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Texture detail is 12 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
+  "Removed 530 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "e879e60c52ecaad0d47b114c0b0cafcf7d0791045bac2e7fbb6e3c7d839d6fe4",
+  "blend": "be73aa0237d05db628d4d67e5640b15e163e0bea37a8121b8cf04dd6abb8294d"
+ }
+}

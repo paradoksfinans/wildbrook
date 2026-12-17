@@ -1,0 +1,50 @@
+{
+ "name": "slalom",
+ "seconds": 17.7,
+ "blender": "5.3.1",
+ "size": [
+  0.4,
+  1.205,
+  0.4
+ ],
+ "lowest": -0.005,
+ "triangles": 244,
+ "glb_bytes": 16512,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Slalom",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 244
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "c25361ac373a2041487bd3d48010dfc434b363bb519e905b8d878dcf8d65c1e5",
+  "blend": "d2f0f93bef63195e09df3d04d81658020e44f22602e14b4ea3c31bc63cc222ac"
+ }
+}

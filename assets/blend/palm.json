@@ -1,0 +1,52 @@
+{
+ "name": "palm",
+ "seconds": 16.8,
+ "blender": "5.3.1",
+ "size": [
+  4.545,
+  4.822,
+  4.496
+ ],
+ "lowest": -0.318,
+ "triangles": 2096,
+ "glb_bytes": 146192,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Bark",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Palm",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2096
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.32 m below the ground (y = 0): raise the shapes by 0.32 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "59ed2ffada7ae4c9901b17863c29d1bd0f132c8cd3f7042926f13dd97f00a3b7",
+  "blend": "f6dad2bf94bf1888a6f41b28cd8de87596d6df5d661d0443789aac100b57545c"
+ }
+}

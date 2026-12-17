@@ -1,0 +1,65 @@
+{
+ "name": "fence",
+ "seconds": 20.2,
+ "blender": "5.3.1",
+ "size": [
+  2.111,
+  1.25,
+  0.16
+ ],
+ "lowest": -0.075,
+ "triangles": 104,
+ "glb_bytes": 33424,
+ "textures": [
+  {
+   "name": "fence",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 117
+  }
+ ],
+ "materials": [
+  {
+   "name": "fence",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "fence",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#c8955c"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Fence",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 104
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.07 m below the ground (y = 0): raise the shapes by 0.07 m if the model stands on the floor.",
+  "Removed 18 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "6c0e3b31c214ee363cfc784c12a7dfb85be732e0e2accd5817be7bc97259c623",
+  "blend": "fe2c8d5185ab232c24aa99c8a74b9500de22b6371ee4c5ada8727b046be9354f"
+ }
+}

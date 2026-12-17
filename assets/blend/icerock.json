@@ -1,0 +1,48 @@
+{
+ "name": "icerock",
+ "seconds": 21.7,
+ "blender": "5.3.1",
+ "size": [
+  2.481,
+  2.421,
+  1.982
+ ],
+ "lowest": -0.23,
+ "triangles": 312,
+ "glb_bytes": 24444,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Ice",
+   "kind": "flat"
+  },
+  {
+   "name": "Snow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Icerock",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 312
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.23 m below the ground (y = 0): raise the shapes by 0.23 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "4806e675f286ada61707374ae92b4f40731025d865ee0c4634c0ca6d548d5ebf",
+  "blend": "8909371ec8d691a96b49b0b25b8aee0fb71662a0d1209ee28de68f662460aee6"
+ }
+}

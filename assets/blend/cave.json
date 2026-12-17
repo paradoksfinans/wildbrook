@@ -1,0 +1,68 @@
+{
+ "name": "cave",
+ "seconds": 23.2,
+ "blender": "5.3.1",
+ "size": [
+  7.013,
+  7.511,
+  6.594
+ ],
+ "lowest": -2.5,
+ "triangles": 1056,
+ "glb_bytes": 83532,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Rock2",
+   "kind": "flat"
+  },
+  {
+   "name": "Rock",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "Crystal1",
+   "kind": "flat"
+  },
+  {
+   "name": "Crystal2",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Cave",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1056
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 2.50 m below the ground (y = 0): raise the shapes by 2.50 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "5ae3eba09addf3175295ec21e00f3255ae521ed46bf0759cae91870595d35f3d",
+  "blend": "6601d9a7f6ec94a4b17e7607edc760305e5860ef7c8153c78ce49a6edca6ea94"
+ }
+}

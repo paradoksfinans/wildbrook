@@ -1,0 +1,64 @@
+{
+ "name": "picnic",
+ "seconds": 22.4,
+ "blender": "5.3.1",
+ "size": [
+  1.9,
+  0.97,
+  1.8
+ ],
+ "lowest": 0.02,
+ "triangles": 1104,
+ "glb_bytes": 63648,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Picnic",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1104
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.02 m above the ground (y = 0): lower the shapes by 0.02 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "cc1e0e1b62ca15a3f5786c035698812702c24b526eebf072711349b65fb009ab",
+  "blend": "483889137eaaedec6c957ae73525f86491e9304707e163c60bdfed9e2567f8fd"
+ }
+}

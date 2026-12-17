@@ -1,0 +1,76 @@
+{
+ "name": "cabin",
+ "seconds": 24.5,
+ "blender": "5.3.1",
+ "size": [
+  5.6,
+  4.53,
+  4.948
+ ],
+ "lowest": -0.08,
+ "triangles": 2680,
+ "glb_bytes": 160240,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Cabin",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2680
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.08 m below the ground (y = 0): raise the shapes by 0.08 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "80d2ef86f88de810c213943f77c03666ede052c13f99648c76f848108507b4d5",
+  "blend": "f1bc8273828d6f60d34dcc3742868890bbcb190976c89b8bd4be289d9de6fd39"
+ }
+}

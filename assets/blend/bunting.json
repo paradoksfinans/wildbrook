@@ -1,0 +1,104 @@
+{
+ "name": "bunting",
+ "seconds": 19.5,
+ "blender": "5.3.1",
+ "size": [
+  6.11,
+  3.3,
+  0.11
+ ],
+ "lowest": 0.0,
+ "triangles": 270,
+ "glb_bytes": 125448,
+ "textures": [
+  {
+   "name": "bunting",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 70
+  }
+ ],
+ "materials": [
+  {
+   "name": "bunting",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "bunting",
+   "kind": "plain",
+   "asked": [
+    "#7a4e2d"
+   ],
+   "baked": "#6f4728"
+  },
+  {
+   "material": "bunting",
+   "kind": "plain",
+   "asked": [
+    "#e8734f"
+   ],
+   "baked": "#e5704d"
+  },
+  {
+   "material": "bunting",
+   "kind": "plain",
+   "asked": [
+    "#f5c84c"
+   ],
+   "baked": "#f1c64a"
+  },
+  {
+   "material": "bunting",
+   "kind": "plain",
+   "asked": [
+    "#5f8fae"
+   ],
+   "baked": "#5c8caa"
+  },
+  {
+   "material": "bunting",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#ece9df"
+  },
+  {
+   "material": "bunting",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#a86f3e"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bunting",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 270
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 3 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "363a34ff92bb4d76d219cb90082d33fe19807c9d3e9d251300379c0b2343ce7a",
+  "blend": "877d3fab61d9e3818dde6911bffee06e00498342bb22ebb54da38cd57464dd82"
+ }
+}

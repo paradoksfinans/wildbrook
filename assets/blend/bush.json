@@ -1,0 +1,45 @@
+{
+ "name": "bush",
+ "seconds": 32.9,
+ "blender": "5.3.1",
+ "size": [
+  1.706,
+  0.98,
+  1.045
+ ],
+ "lowest": -0.106,
+ "triangles": 203,
+ "glb_bytes": 12608,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Bush",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 203
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.11 m below the ground (y = 0): raise the shapes by 0.11 m if the model stands on the floor.",
+  "Removed 37 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "3fc482bc45079d97d6ed4ed84d3d77da6e7d890021c27f535f5705e572b4621c",
+  "blend": "77ca5526b220e5816d1c6ce2b16abd30ca1d41d67d50335a6f0b3f048ff8f73d"
+ }
+}

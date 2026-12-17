@@ -1,0 +1,56 @@
+{
+ "name": "ore",
+ "seconds": 20.9,
+ "blender": "5.3.1",
+ "size": [
+  1.785,
+  1.353,
+  1.319
+ ],
+ "lowest": -0.301,
+ "triangles": 180,
+ "glb_bytes": 22320,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Rock",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Teal",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Ore",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 180
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.30 m below the ground (y = 0): raise the shapes by 0.30 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "b605c842efb1ad7c8411c39ed921f21135370985cc86f2a35a8461d5a0e481b4",
+  "blend": "4227b190bbc95c429e3b3c30cca9c8763d5fb4364da8aebc97b84de9de7e5ce0"
+ }
+}

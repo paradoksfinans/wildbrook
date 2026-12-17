@@ -1,0 +1,220 @@
+{
+ "name": "person",
+ "seconds": 15.7,
+ "blender": "5.3.1",
+ "size": [
+  0.613,
+  1.957,
+  0.598
+ ],
+ "lowest": 0.0,
+ "triangles": 1932,
+ "glb_bytes": 161952,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Shirt",
+   "kind": "flat"
+  },
+  {
+   "name": "Vest",
+   "kind": "flat"
+  },
+  {
+   "name": "Boots",
+   "kind": "flat"
+  },
+  {
+   "name": "Skin",
+   "kind": "flat"
+  },
+  {
+   "name": "Band",
+   "kind": "flat"
+  },
+  {
+   "name": "Pants",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Hair",
+   "kind": "flat"
+  },
+  {
+   "name": "Cheek",
+   "kind": "flat"
+  },
+  {
+   "name": "Hat",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Torso",
+   "parent": "Hips",
+   "pivot": [
+    0.0,
+    0.93,
+    0.0
+   ],
+   "triangles": 326
+  },
+  {
+   "name": "Hips",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.88,
+    0.0
+   ],
+   "triangles": 68
+  },
+  {
+   "name": "Head",
+   "parent": "Torso",
+   "pivot": [
+    0.0,
+    1.48,
+    -0.005
+   ],
+   "triangles": 414
+  },
+  {
+   "name": "HairShort",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.48,
+    -0.005
+   ],
+   "triangles": 65
+  },
+  {
+   "name": "HairLong",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.48,
+    -0.005
+   ],
+   "triangles": 123
+  },
+  {
+   "name": "Hat",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.48,
+    -0.005
+   ],
+   "triangles": 180
+  },
+  {
+   "name": "Helmet",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.48,
+    -0.005
+   ],
+   "triangles": 84
+  },
+  {
+   "name": "ArmL",
+   "parent": "Torso",
+   "pivot": [
+    0.195,
+    1.345,
+    0.0
+   ],
+   "triangles": 76
+  },
+  {
+   "name": "ArmL2",
+   "parent": "ArmL",
+   "pivot": [
+    0.205,
+    1.11,
+    0.0
+   ],
+   "triangles": 64
+  },
+  {
+   "name": "LegL",
+   "parent": "Hips",
+   "pivot": [
+    0.078,
+    0.85,
+    0.0
+   ],
+   "triangles": 60
+  },
+  {
+   "name": "LegL2",
+   "parent": "LegL",
+   "pivot": [
+    0.078,
+    0.47,
+    0.0
+   ],
+   "triangles": 136
+  },
+  {
+   "name": "ArmR",
+   "parent": "Torso",
+   "pivot": [
+    -0.195,
+    1.345,
+    0.0
+   ],
+   "triangles": 76
+  },
+  {
+   "name": "ArmR2",
+   "parent": "ArmR",
+   "pivot": [
+    -0.205,
+    1.11,
+    0.0
+   ],
+   "triangles": 64
+  },
+  {
+   "name": "LegR",
+   "parent": "Hips",
+   "pivot": [
+    -0.078,
+    0.85,
+    0.0
+   ],
+   "triangles": 60
+  },
+  {
+   "name": "LegR2",
+   "parent": "LegR",
+   "pivot": [
+    -0.078,
+    0.47,
+    0.0
+   ],
+   "triangles": 136
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 100 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "3a13f28d2fd471d0ae6ff3ccb6040f466efb2cd8229b632714253b9f61d0e450",
+  "blend": "5d20dc71b4611a227ecfe53fba4e59a1ca9bf7f8c2827ee40b340088f5fd5200"
+ }
+}

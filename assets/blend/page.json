@@ -1,0 +1,58 @@
+{
+ "name": "page",
+ "seconds": 53.3,
+ "blender": "5.3.1",
+ "size": [
+  0.52,
+  0.495,
+  0.41
+ ],
+ "lowest": 0.0,
+ "triangles": 420,
+ "glb_bytes": 25972,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Cream",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Page",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 420
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "fe3088173ef677d8114717096de66b6daf6904eb03c3bd89b256b0c6b4e495a8",
+  "blend": "1251d0a398bc5fb69fc87f746fd12f39333fa314f7a721b1f5c5fe3d7bd8c40b"
+ }
+}

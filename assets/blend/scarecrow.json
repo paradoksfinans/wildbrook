@@ -1,0 +1,62 @@
+{
+ "name": "scarecrow",
+ "seconds": 20.5,
+ "blender": "5.3.1",
+ "size": [
+  1.64,
+  2.22,
+  0.867
+ ],
+ "lowest": 0.0,
+ "triangles": 952,
+ "glb_bytes": 69880,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  },
+  {
+   "name": "Cream",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Scarecrow",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 952
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "e28aef64d8b31a1336f7ae7e53f29f9d280c25e3e06175d90ce9b86dc1f70cdc",
+  "blend": "33f53de244035d93bd9e2cf2ea3e34200aaeeefd35c8f476ecd5837764bf4f3e"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "name": "lab",
+ "seconds": 23.3,
+ "blender": "5.3.1",
+ "size": [
+  4.9,
+  4.74,
+  4.318
+ ],
+ "lowest": -0.08,
+ "triangles": 2292,
+ "glb_bytes": 137396,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "Teal",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Lab",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2292
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.08 m below the ground (y = 0): raise the shapes by 0.08 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "9c63771bff3fe950e095e1e38e0404175929e684636231ac7717f9fc014d9c71",
+  "blend": "c89c9bbe82cd60e9edb4a232ceccf1893a35cb58676f016b3f3cf79459475814"
+ }
+}

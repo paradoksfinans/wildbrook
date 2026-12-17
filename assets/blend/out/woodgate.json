@@ -1,0 +1,60 @@
+{
+ "name": "woodgate",
+ "seconds": 32.4,
+ "blender": "5.3.1",
+ "size": [
+  5.175,
+  4.887,
+  0.901
+ ],
+ "lowest": -0.424,
+ "triangles": 1196,
+ "glb_bytes": 77748,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "Moss",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Woodgate",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1196
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.42 m below the ground (y = 0): raise the shapes by 0.42 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "e3d85cc7bfc3ebe1de53bf53772ca607cabdcb5b6cca868f663536336aa2ba20",
+  "blend": "7ae85aef5a2cadcedc1a3126e91b771ec1e20453fa3795b9abc7227199cd3de3"
+ }
+}

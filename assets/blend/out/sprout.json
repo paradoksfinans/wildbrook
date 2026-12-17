@@ -1,0 +1,42 @@
+{
+ "name": "sprout",
+ "seconds": 34.0,
+ "blender": "5.3.1",
+ "size": [
+  0.251,
+  0.131,
+  0.279
+ ],
+ "lowest": 0.0,
+ "triangles": 540,
+ "glb_bytes": 37088,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stem",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Sprout",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 540
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "160a6de1b9ed90b3dd20b7fc18530112506a6fc10829077fd204779d644fbe51",
+  "blend": "38daabb751433eb86d18a1a38be0558e14f77ba7e21fe58b51c6fabcb1e302a9"
+ }
+}

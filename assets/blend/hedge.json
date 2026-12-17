@@ -1,0 +1,52 @@
+{
+ "name": "hedge",
+ "seconds": 24.4,
+ "blender": "5.3.1",
+ "size": [
+  2.295,
+  1.069,
+  0.877
+ ],
+ "lowest": -0.105,
+ "triangles": 720,
+ "glb_bytes": 46200,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Hedge",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 720
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.10 m below the ground (y = 0): raise the shapes by 0.10 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "545f7efe19499c8818e1a31895b5adf9f9b67ac7986004bef2d35a18f1705961",
+  "blend": "bd351f3769136d719ac2743825c07d6f6976e09aa9bba4cbc005c4e3291df3b0"
+ }
+}

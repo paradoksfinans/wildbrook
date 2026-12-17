@@ -1,0 +1,54 @@
+{
+ "name": "sunflower",
+ "seconds": 32.0,
+ "blender": "5.3.1",
+ "size": [
+  0.694,
+  1.673,
+  0.557
+ ],
+ "lowest": -0.001,
+ "triangles": 2604,
+ "glb_bytes": 177188,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stem",
+   "kind": "flat"
+  },
+  {
+   "name": "CropLeaf",
+   "kind": "flat"
+  },
+  {
+   "name": "Seeds",
+   "kind": "flat"
+  },
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Sunflower",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2604
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "ccf063398452cf8f07ca8a9242cb43d5391f1eb337d2f2a0afb213ab9ac70054",
+  "blend": "1584c898c9a0d5379aca9defe46a16f418709b0a6af6f7978c7df097c89f0fab"
+ }
+}

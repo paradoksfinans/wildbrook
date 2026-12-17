@@ -1,0 +1,52 @@
+{
+ "name": "boat",
+ "seconds": 19.3,
+ "blender": "5.3.1",
+ "size": [
+  2.539,
+  0.653,
+  3.153
+ ],
+ "lowest": -0.17,
+ "triangles": 820,
+ "glb_bytes": 52888,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Boat",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 820
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.17 m below the ground (y = 0): raise the shapes by 0.17 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "45b21d654c31dd4487b8c3a992ea28fc2f11daf5e4f07eed9576bdb6a03542c2",
+  "blend": "7503934dae0f86feb4ee29762b30aee5dee1edfa822b62993de9d52f22dea700"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "name": "rail",
+ "seconds": 16.1,
+ "blender": "5.3.1",
+ "size": [
+  3.04,
+  1.18,
+  0.14
+ ],
+ "lowest": -0.05,
+ "triangles": 58,
+ "glb_bytes": 17460,
+ "textures": [
+  {
+   "name": "rail",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 74
+  }
+ ],
+ "materials": [
+  {
+   "name": "rail",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "rail",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#f5f1e8"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Rail",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 58
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.05 m below the ground (y = 0): raise the shapes by 0.05 m if the model stands on the floor.",
+  "Removed 9 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "01b2ae88b1bc4d825df7748f1366f16a447bdf4ed2b82b8d71724eac7bf08f16",
+  "blend": "c25ff2aadd9191dad4cacf3c531dc828f5b2103ace0a71ceadd5e8e703356ebe"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "name": "rack",
+ "seconds": 36.5,
+ "blender": "5.3.1",
+ "size": [
+  2.06,
+  1.471,
+  1.04
+ ],
+ "lowest": 0.0,
+ "triangles": 954,
+ "glb_bytes": 223368,
+ "textures": [
+  {
+   "name": "rack",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 73
+  }
+ ],
+ "materials": [
+  {
+   "name": "rack",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "rack",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#ba8a55"
+  },
+  {
+   "material": "rack",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#a16b3b"
+  },
+  {
+   "material": "rack",
+   "kind": "plain",
+   "asked": [
+    "#e8bf55"
+   ],
+   "baked": "#dbb34e"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Rack",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 954
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 178 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "97c6b948be35747b72ec82f61e4c851c233e4b73338f32e7ed949921c54332e9",
+  "blend": "e2846b4caf51283216e156d1f2dcb50c82a079ced6e470b9fe8b81a35c4b2255"
+ }
+}

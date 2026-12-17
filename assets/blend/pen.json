@@ -1,0 +1,48 @@
+{
+ "name": "pen",
+ "seconds": 20.4,
+ "blender": "5.3.1",
+ "size": [
+  3.12,
+  1.0,
+  0.12
+ ],
+ "lowest": -0.05,
+ "triangles": 648,
+ "glb_bytes": 34428,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Pen",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 648
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.05 m below the ground (y = 0): raise the shapes by 0.05 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "1d783422c403c04a587783868371dd4b18cb29f247f54c0538e122b7c31bbf2a",
+  "blend": "0a3090be2562dc5b5227df463edbb65e3a7aa7aa4f209896f7e9e565ee09028c"
+ }
+}

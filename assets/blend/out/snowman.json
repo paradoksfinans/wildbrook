@@ -1,0 +1,60 @@
+{
+ "name": "snowman",
+ "seconds": 29.0,
+ "blender": "5.3.1",
+ "size": [
+  1.602,
+  1.702,
+  0.896
+ ],
+ "lowest": -0.039,
+ "triangles": 1440,
+ "glb_bytes": 102804,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Snow",
+   "kind": "flat"
+  },
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  },
+  {
+   "name": "Coal",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofRed",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Snowman",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1440
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.04 m below the ground (y = 0): raise the shapes by 0.04 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "040cefbd3a3620e2a71e32d0eb2c8cb449e450a95e69d035edca769907465695",
+  "blend": "de24faea38f28c39c8c8667b82752ca7ef37eada446f73b912c10d152697f7aa"
+ }
+}

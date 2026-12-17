@@ -1,0 +1,68 @@
+{
+ "name": "lamp",
+ "seconds": 18.4,
+ "blender": "5.3.1",
+ "size": [
+  0.52,
+  3.18,
+  0.45
+ ],
+ "lowest": 0.0,
+ "triangles": 113,
+ "glb_bytes": 41872,
+ "textures": [
+  {
+   "name": "lamp",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 92
+  }
+ ],
+ "materials": [
+  {
+   "name": "lamp",
+   "kind": "atlas"
+  },
+  {
+   "name": "LampGlass",
+   "kind": "flat"
+  }
+ ],
+ "colors": [
+  {
+   "material": "lamp",
+   "kind": "plain",
+   "asked": [
+    "#4a5560"
+   ],
+   "baked": "#49545f"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Lamp",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 113
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 11 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "049a5a0a7a19bbef750d30fbce502ea8ad9534c057308c1b9120fe1fe890fdec",
+  "blend": "6d4ac6e0708e6f871777b936fa782ec33f7c5729df028daaf38d5df6150f2098"
+ }
+}

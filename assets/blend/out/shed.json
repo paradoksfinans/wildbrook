@@ -1,0 +1,64 @@
+{
+ "name": "shed",
+ "seconds": 45.6,
+ "blender": "5.3.1",
+ "size": [
+  5.46,
+  2.977,
+  3.552
+ ],
+ "lowest": -0.3,
+ "triangles": 3852,
+ "glb_bytes": 200840,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofBlue",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofBlue2",
+   "kind": "flat"
+  },
+  {
+   "name": "Hay",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Shed",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 3852
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.30 m below the ground (y = 0): raise the shapes by 0.30 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "d0d66544fffd6e7c6dddf7f75249e36c97634191a5d74c0df3c48358c2008dd3",
+  "blend": "6ff796a2cba66cdc368f121dfa85d88e3b91ec0063a443b02bb20493a175eef6"
+ }
+}

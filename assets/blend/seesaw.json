@@ -1,0 +1,52 @@
+{
+ "name": "seesaw",
+ "seconds": 20.9,
+ "blender": "5.3.1",
+ "size": [
+  0.9,
+  0.797,
+  2.943
+ ],
+ "lowest": -0.03,
+ "triangles": 540,
+ "glb_bytes": 28500,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Seesaw",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 540
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.03 m below the ground (y = 0): raise the shapes by 0.03 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "6b423de4e0e5568ada48836a11c7a8049185eac3d777dc320b89cd793d786361",
+  "blend": "b65e3e356142afd1bdcb30ac79d6286be64774dc0f707375dfb858376fa774b6"
+ }
+}

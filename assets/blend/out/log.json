@@ -1,0 +1,50 @@
+{
+ "name": "log",
+ "seconds": 36.3,
+ "blender": "5.3.1",
+ "size": [
+  2.33,
+  0.745,
+  0.54
+ ],
+ "lowest": -0.003,
+ "triangles": 992,
+ "glb_bytes": 66788,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Moss",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Log",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 992
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "655a97f0abf979df02efec46c1ae1d6ee317585d3b006c74920933ce42cacc53",
+  "blend": "3c046adcfa313845baad8798819929d444eebb9b1549ec49d65ec096cabdefff"
+ }
+}

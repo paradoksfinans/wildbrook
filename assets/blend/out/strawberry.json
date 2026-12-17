@@ -1,0 +1,52 @@
+{
+ "name": "strawberry",
+ "seconds": 36.4,
+ "blender": "5.3.1",
+ "size": [
+  0.512,
+  0.193,
+  0.527
+ ],
+ "lowest": 0.013,
+ "triangles": 1568,
+ "glb_bytes": 107572,
+ "textures": [],
+ "materials": [
+  {
+   "name": "CropLeaf",
+   "kind": "flat"
+  },
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  },
+  {
+   "name": "Stem",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Strawberry",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1568
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.01 m above the ground (y = 0): lower the shapes by 0.01 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "155684c400a51c40e7c021837b2e878349ca72b5d3a7a1ddb7d90fe5141e9f95",
+  "blend": "4d1f48a4f19684adae93c76ab8a63ab5b85e0435c39fabbbd5f68af715afc75e"
+ }
+}

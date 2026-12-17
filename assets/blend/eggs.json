@@ -1,0 +1,64 @@
+{
+ "name": "eggs",
+ "seconds": 22.5,
+ "blender": "5.3.1",
+ "size": [
+  0.992,
+  0.38,
+  0.883
+ ],
+ "lowest": -0.02,
+ "triangles": 984,
+ "glb_bytes": 71064,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Eggs",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 984
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.02 m below the ground (y = 0): raise the shapes by 0.02 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "e34975bf85eda6fcc20de78097ab92f0de579083f7ee08d07f49174979f26578",
+  "blend": "fd93aae128c23ce4b90d1150efd52d3419011e444b21c9cf186d3e919968cdab"
+ }
+}

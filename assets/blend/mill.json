@@ -1,0 +1,135 @@
+{
+ "name": "mill",
+ "seconds": 30.5,
+ "blender": "5.3.1",
+ "size": [
+  8.688,
+  11.444,
+  5.645
+ ],
+ "lowest": -0.2,
+ "triangles": 1636,
+ "glb_bytes": 289292,
+ "textures": [
+  {
+   "name": "mill",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 21
+  }
+ ],
+ "materials": [
+  {
+   "name": "mill",
+   "kind": "atlas"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  }
+ ],
+ "colors": [
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#f3e3c3"
+   ],
+   "baked": "#e3d5b6"
+  },
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#b9b3a6"
+   ],
+   "baked": "#b2ac9f"
+  },
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#d9694a"
+   ],
+   "baked": "#d36547"
+  },
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#936237"
+  },
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#5f8f86"
+   ],
+   "baked": "#476b64"
+  },
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#dfdbd2"
+  },
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#e3b54a"
+   ],
+   "baked": "#c1983c"
+  },
+  {
+   "material": "mill",
+   "kind": "plain",
+   "asked": [
+    "#7a4e2d"
+   ],
+   "baked": "#72492b"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Mill",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 748
+  },
+  {
+   "name": "Blades",
+   "parent": null,
+   "pivot": [
+    0.0,
+    6.9,
+    2.75
+   ],
+   "triangles": 888
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.20 m below the ground (y = 0): raise the shapes by 0.20 m if the model stands on the floor.",
+  "Removed 505 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "f4e9b386d8cc3b0bcb2992c2f094d6872b707ba9eaf357c1c62224fa2289e6c4",
+  "blend": "4b5abc7096e3cfa1322f7e9aa05677535f8df6839baac0ab0b32c4a755b5121c"
+ }
+}

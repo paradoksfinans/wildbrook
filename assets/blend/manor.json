@@ -1,0 +1,84 @@
+{
+ "name": "manor",
+ "seconds": 23.8,
+ "blender": "5.3.1",
+ "size": [
+  9.9,
+  6.065,
+  8.117
+ ],
+ "lowest": -0.08,
+ "triangles": 3604,
+ "glb_bytes": 213376,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Cream",
+   "kind": "flat"
+  },
+  {
+   "name": "Teal",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Manor",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 3604
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.08 m below the ground (y = 0): raise the shapes by 0.08 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "103bd04c1b7815aecb44a1308523687bac9fa71501e44138338a0364b16e670f",
+  "blend": "86387eb0b3f74ab699df2dc098e6e7949b889549225dec0930eaa6f43584b224"
+ }
+}

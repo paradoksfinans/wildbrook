@@ -1,0 +1,158 @@
+{
+ "name": "deer",
+ "seconds": 21.2,
+ "blender": "5.3.1",
+ "size": [
+  0.451,
+  1.745,
+  1.245
+ ],
+ "lowest": 0.0,
+ "triangles": 4872,
+ "glb_bytes": 272376,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Horn",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "triangles": 2702
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    1.24,
+    0.46
+   ],
+   "triangles": 656
+  },
+  {
+   "name": "Antlers",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.39,
+    0.46
+   ],
+   "triangles": 232
+  },
+  {
+   "name": "EarL",
+   "parent": "Head",
+   "pivot": [
+    0.07,
+    1.36,
+    0.475
+   ],
+   "triangles": 150
+  },
+  {
+   "name": "EarR",
+   "parent": "Head",
+   "pivot": [
+    -0.07,
+    1.36,
+    0.475
+   ],
+   "triangles": 150
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.092,
+    0.74,
+    0.26
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.092,
+    0.74,
+    -0.32
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.092,
+    0.74,
+    0.26
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.092,
+    0.74,
+    -0.32
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "Tail",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.98,
+    -0.45
+   ],
+   "triangles": 150
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 9,304 to 4,872 triangles."
+ ],
+ "sha256": {
+  "glb": "c392c00ebefda16e3fd62050aa1ec0afa2373079623869c4d7a0156ae7bf46ea",
+  "blend": "a2c7d162a8167b6e74fa8e583f38bdd70de63a7688bf9e933c398fac940bda06"
+ }
+}

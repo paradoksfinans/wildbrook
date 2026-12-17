@@ -1,0 +1,46 @@
+{
+ "name": "cabbage",
+ "seconds": 41.2,
+ "blender": "5.3.1",
+ "size": [
+  0.441,
+  0.26,
+  0.439
+ ],
+ "lowest": 0.0,
+ "triangles": 1248,
+ "glb_bytes": 86232,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  },
+  {
+   "name": "CropLeaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Cabbage",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1248
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "6ad369b794d73587d3f0700aeed17f1970a4a18dfce610505b72c489edcec566",
+  "blend": "db95a23d1b980bc55021a6a8ab10713c10f6e613b131ba59e3266c68ebb64ca5"
+ }
+}

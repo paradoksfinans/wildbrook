@@ -1,0 +1,88 @@
+{
+ "name": "farmshop",
+ "seconds": 24.4,
+ "blender": "5.3.1",
+ "size": [
+  4.9,
+  4.265,
+  4.761
+ ],
+ "lowest": -0.08,
+ "triangles": 3244,
+ "glb_bytes": 186420,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Farmshop",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 3244
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.08 m below the ground (y = 0): raise the shapes by 0.08 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "5fefd0f49db92b8f2ff191074353bc21078b45ed2b231a29adaf62dfb2322a61",
+  "blend": "1ff3305545047bd03752ca94335808bd202502ab5da42f1db4ff5357b224139c"
+ }
+}

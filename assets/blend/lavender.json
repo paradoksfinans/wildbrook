@@ -1,0 +1,50 @@
+{
+ "name": "lavender",
+ "seconds": 19.7,
+ "blender": "5.3.1",
+ "size": [
+  0.812,
+  0.715,
+  0.875
+ ],
+ "lowest": -0.005,
+ "triangles": 832,
+ "glb_bytes": 57960,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Lavender",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 832
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "dd36af87fc39691d13a4fff469a8f755a003475e61908162c2cfac1e964a3267",
+  "blend": "43d9f4113fde599d395742dc959c14c6e38415da05fa1482c18c1883d170caed"
+ }
+}

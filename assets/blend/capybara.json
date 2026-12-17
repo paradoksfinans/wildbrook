@@ -1,0 +1,148 @@
+{
+ "name": "capybara",
+ "seconds": 21.0,
+ "blender": "5.3.1",
+ "size": [
+  0.417,
+  0.826,
+  1.086
+ ],
+ "lowest": -0.002,
+ "triangles": 3598,
+ "glb_bytes": 208656,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Beak",
+   "kind": "flat"
+  },
+  {
+   "name": "LeafTop",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "triangles": 1464
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.52,
+    0.27
+   ],
+   "triangles": 1054
+  },
+  {
+   "name": "Nut",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    0.72,
+    0.375
+   ],
+   "triangles": 168
+  },
+  {
+   "name": "EarL",
+   "parent": "Head",
+   "pivot": [
+    0.08,
+    0.68,
+    0.315
+   ],
+   "triangles": 80
+  },
+  {
+   "name": "EarR",
+   "parent": "Head",
+   "pivot": [
+    -0.08,
+    0.68,
+    0.315
+   ],
+   "triangles": 80
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.11,
+    0.25,
+    0.18
+   ],
+   "triangles": 188
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.11,
+    0.25,
+    -0.24
+   ],
+   "triangles": 188
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.11,
+    0.25,
+    0.18
+   ],
+   "triangles": 188
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.11,
+    0.25,
+    -0.24
+   ],
+   "triangles": 188
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 6,744 to 3,598 triangles."
+ ],
+ "sha256": {
+  "glb": "7cd75d5903bad63729d3a0ff6e6bac68d61a7201e25cf9e98349b8ed5f71211a",
+  "blend": "0889ca03de52b08c6d03bee40b4165b944cf9aa73b04d70dbd6b12e0d0667f57"
+ }
+}

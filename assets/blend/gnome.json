@@ -1,0 +1,66 @@
+{
+ "name": "gnome",
+ "seconds": 22.0,
+ "blender": "5.3.1",
+ "size": [
+  0.331,
+  0.955,
+  0.318
+ ],
+ "lowest": -0.005,
+ "triangles": 768,
+ "glb_bytes": 56244,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Skin",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Gnome",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 768
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "fc172a244007dcd83ce5ff85b23054dc9c2a5625d0abfc257493846f9a1eb2d0",
+  "blend": "8d5180c6c6253c2c58bead3d483a04ad8d306adfc38dd188f07e014222403336"
+ }
+}

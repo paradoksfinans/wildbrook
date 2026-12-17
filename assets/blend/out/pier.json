@@ -1,0 +1,56 @@
+{
+ "name": "pier",
+ "seconds": 38.7,
+ "blender": "5.3.1",
+ "size": [
+  1.595,
+  2.47,
+  3.56
+ ],
+ "lowest": -1.95,
+ "triangles": 2168,
+ "glb_bytes": 127712,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofBlue",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Pier",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2168
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 1.95 m below the ground (y = 0): raise the shapes by 1.95 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "521f8c6db970a5adb8beeac043b69ff53e9c39e40829cc96affe3c48a5f0306d",
+  "blend": "7ccb673c380202ed1ac964023b4e60842c6f7c1cadba4b1ab7c9e56a5125ab6d"
+ }
+}

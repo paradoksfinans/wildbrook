@@ -1,0 +1,53 @@
+{
+ "name": "birch",
+ "seconds": 32.6,
+ "blender": "5.3.1",
+ "size": [
+  2.199,
+  5.701,
+  1.699
+ ],
+ "lowest": -0.204,
+ "triangles": 422,
+ "glb_bytes": 26940,
+ "textures": [],
+ "materials": [
+  {
+   "name": "BirchBark",
+   "kind": "flat"
+  },
+  {
+   "name": "Bark",
+   "kind": "flat"
+  },
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Birch",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 422
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.20 m below the ground (y = 0): raise the shapes by 0.20 m if the model stands on the floor.",
+  "Removed 66 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "ff1ffebfa1f767bbe44aca01e4a574a8d56fc48c4b0b8275a4d6501e360b643c",
+  "blend": "1eb1b549da9187cbd39c536a388f1abc8bab764559f8792d08dca029ed6e01ab"
+ }
+}

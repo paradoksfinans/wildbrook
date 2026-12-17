@@ -1,0 +1,168 @@
+{
+ "name": "cottage1",
+ "seconds": 38.0,
+ "blender": "5.3.1",
+ "size": [
+  5.8,
+  6.19,
+  6.037
+ ],
+ "lowest": -0.15,
+ "triangles": 2666,
+ "glb_bytes": 419120,
+ "textures": [
+  {
+   "name": "cottage1",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 17
+  }
+ ],
+ "materials": [
+  {
+   "name": "cottage1",
+   "kind": "atlas"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  }
+ ],
+ "colors": [
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#f0d2b8"
+   ],
+   "baked": "#d1b79f"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#b9b3a6"
+   ],
+   "baked": "#b1ab9e"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#d9694a"
+   ],
+   "baked": "#c75e42"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#946338"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#4f7f8f"
+   ],
+   "baked": "#426977"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#c7c4bc"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#e3b54a"
+   ],
+   "baked": "#c59a3d"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#b98a72"
+   ],
+   "baked": "#a47a65"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#8f8a80"
+   ],
+   "baked": "#8b867d"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#e8734f"
+   ],
+   "baked": "#bb5b3e"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#f5c84c"
+   ],
+   "baked": "#c29f3b"
+  },
+  {
+   "material": "cottage1",
+   "kind": "plain",
+   "asked": [
+    "#f3f0ea"
+   ],
+   "baked": "#bcbab5"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Cottage1",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2666
+  }
+ ],
+ "empties": [
+  {
+   "name": "Smoke",
+   "parent": null,
+   "position": [
+    1.4,
+    6.11,
+    -0.9
+   ]
+  }
+ ],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.15 m below the ground (y = 0): raise the shapes by 0.15 m if the model stands on the floor.",
+  "Texture detail is 17 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
+  "Removed 1,312 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "d25aa4fb1c051d676bc82adefc8814b2054d83e6099eb99d905747365eb1bfd7",
+  "blend": "2b2627b34b86f8a71f44e7aff103e27308851787a18edc972b22989269b3cb5d"
+ }
+}

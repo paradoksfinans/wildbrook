@@ -1,0 +1,54 @@
+{
+ "name": "tent",
+ "seconds": 17.6,
+ "blender": "5.3.1",
+ "size": [
+  4.78,
+  4.9,
+  4.78
+ ],
+ "lowest": 0.0,
+ "triangles": 592,
+ "glb_bytes": 43804,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Tent",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 592
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "f98092a394f68824aef4f43c284df24d4d066f97a989e72ceaa74ca60b1e16a2",
+  "blend": "9dc8db37cfc3bd4fd0e9d90e6cfb7292d7396c536df35977fd6de111d94ea4ef"
+ }
+}

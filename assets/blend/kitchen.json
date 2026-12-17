@@ -1,0 +1,92 @@
+{
+ "name": "kitchen",
+ "seconds": 24.2,
+ "blender": "5.3.1",
+ "size": [
+  4.9,
+  4.48,
+  4.318
+ ],
+ "lowest": -0.08,
+ "triangles": 2172,
+ "glb_bytes": 130284,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Cream",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Kitchen",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2172
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.08 m below the ground (y = 0): raise the shapes by 0.08 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "219409b9b40f576287bd9526d6966bde56399f6f8a0939c7751c4b517f8710ee",
+  "blend": "209ea24d2ec430e61b738673480908fe548af4ba3e426ce092a267c368b0a1f8"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "name": "bigtree",
+ "seconds": 33.3,
+ "blender": "5.3.1",
+ "size": [
+  7.255,
+  10.202,
+  7.008
+ ],
+ "lowest": -0.446,
+ "triangles": 1116,
+ "glb_bytes": 68924,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Leaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Bigtree",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1116
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.45 m below the ground (y = 0): raise the shapes by 0.45 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "37dd64e695911ec479978dad7484cb1115302588ba5dac73ad8ef9410ec7d6b1",
+  "blend": "2303f90275449bcb1c71fc81e86466b90ab1f30fef93a925a39b9812738d9e0d"
+ }
+}

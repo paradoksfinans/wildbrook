@@ -1,0 +1,122 @@
+{
+ "name": "stable",
+ "seconds": 32.6,
+ "blender": "5.3.1",
+ "size": [
+  11.6,
+  5.75,
+  7.261
+ ],
+ "lowest": -0.15,
+ "triangles": 2512,
+ "glb_bytes": 302408,
+ "textures": [
+  {
+   "name": "stable",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 14
+  }
+ ],
+ "materials": [
+  {
+   "name": "stable",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#c4523d"
+   ],
+   "baked": "#b04835"
+  },
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#b9b3a6"
+   ],
+   "baked": "#b1ab9e"
+  },
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#6d6f78"
+   ],
+   "baked": "#686a73"
+  },
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#ae4534"
+   ],
+   "baked": "#8e3729"
+  },
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#3b2a22"
+   ],
+   "baked": "#2f211b"
+  },
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#d0cdc5"
+  },
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#875931"
+  },
+  {
+   "material": "stable",
+   "kind": "plain",
+   "asked": [
+    "#e8bf55"
+   ],
+   "baked": "#c19d44"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Stable",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2512
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.15 m below the ground (y = 0): raise the shapes by 0.15 m if the model stands on the floor.",
+  "Texture detail is 14 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
+  "Removed 1,096 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "7b7206185f6ec115f756e4723e8fda7ed7b8983d06eb86d16b90885676aef4e9",
+  "blend": "ad325280f751ee70550e4129f775f3b956000aa676a36c9a1ed359ff5be44bdd"
+ }
+}

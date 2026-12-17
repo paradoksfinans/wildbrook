@@ -1,0 +1,148 @@
+{
+ "name": "goat",
+ "seconds": 19.9,
+ "blender": "5.3.1",
+ "size": [
+  0.461,
+  1.263,
+  1.223
+ ],
+ "lowest": 0.0,
+ "triangles": 4580,
+ "glb_bytes": 256468,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Horn",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "triangles": 2108
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.92,
+    0.42
+   ],
+   "triangles": 1012
+  },
+  {
+   "name": "EarL",
+   "parent": "Head",
+   "pivot": [
+    0.085,
+    1.01,
+    0.46
+   ],
+   "triangles": 150
+  },
+  {
+   "name": "EarR",
+   "parent": "Head",
+   "pivot": [
+    -0.085,
+    1.01,
+    0.46
+   ],
+   "triangles": 150
+  },
+  {
+   "name": "LegFL",
+   "parent": "Body",
+   "pivot": [
+    0.1,
+    0.52,
+    0.22
+   ],
+   "triangles": 276
+  },
+  {
+   "name": "LegBL",
+   "parent": "Body",
+   "pivot": [
+    0.1,
+    0.52,
+    -0.28
+   ],
+   "triangles": 276
+  },
+  {
+   "name": "LegFR",
+   "parent": "Body",
+   "pivot": [
+    -0.1,
+    0.52,
+    0.22
+   ],
+   "triangles": 276
+  },
+  {
+   "name": "LegBR",
+   "parent": "Body",
+   "pivot": [
+    -0.1,
+    0.52,
+    -0.28
+   ],
+   "triangles": 276
+  },
+  {
+   "name": "Tail",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.72,
+    -0.42
+   ],
+   "triangles": 56
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 7,884 to 4,580 triangles."
+ ],
+ "sha256": {
+  "glb": "5cb787a4b0c6747d87dab7e514359f3bbfb6e24d43afd6b430e23c4b21516894",
+  "blend": "83fddd6f2c864ef9441472f199e438e6c4749598d0a1ea066548462d4fca8051"
+ }
+}

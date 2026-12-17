@@ -1,0 +1,62 @@
+{
+ "name": "beehive",
+ "seconds": 23.2,
+ "blender": "5.3.1",
+ "size": [
+  0.86,
+  1.43,
+  0.76
+ ],
+ "lowest": 0.0,
+ "triangles": 756,
+ "glb_bytes": 40324,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Teal",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Beehive",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 756
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "be74228726d313f14c3fc25e790aaf7395ba0512f75f1a21aac9c24d7972878f",
+  "blend": "a8f3baaffb7c611ffa52b8c73597488ab82e419cf31efd88057832d1314561e8"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "name": "bird",
+ "seconds": 17.2,
+ "blender": "5.3.1",
+ "size": [
+  0.259,
+  0.134,
+  0.223
+ ],
+ "lowest": 0.002,
+ "triangles": 1798,
+ "glb_bytes": 104520,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Beak",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.055,
+    0.0
+   ],
+   "triangles": 1142
+  },
+  {
+   "name": "WingL",
+   "parent": "Body",
+   "pivot": [
+    0.024,
+    0.07,
+    -0.008
+   ],
+   "triangles": 328
+  },
+  {
+   "name": "WingR",
+   "parent": "Body",
+   "pivot": [
+    -0.024,
+    0.07,
+    -0.008
+   ],
+   "triangles": 328
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 2,976 to 1,798 triangles."
+ ],
+ "sha256": {
+  "glb": "a2d59583bf9de4f246a4c082155411f6658947324d34116de5a66736ea94b50c",
+  "blend": "5421d459ce15e40a5c81dbe41a7d4e82208ac470727cc2299549e05fc7885bba"
+ }
+}

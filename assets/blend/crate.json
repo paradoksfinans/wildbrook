@@ -1,0 +1,89 @@
+{
+ "name": "crate",
+ "seconds": 37.2,
+ "blender": "5.3.1",
+ "size": [
+  0.87,
+  0.667,
+  0.71
+ ],
+ "lowest": 0.03,
+ "triangles": 580,
+ "glb_bytes": 91008,
+ "textures": [
+  {
+   "name": "crate",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 68
+  }
+ ],
+ "materials": [
+  {
+   "name": "crate",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "crate",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#b88954"
+  },
+  {
+   "material": "crate",
+   "kind": "plain",
+   "asked": [
+    "#7a4e2d"
+   ],
+   "baked": "#5f3c21"
+  },
+  {
+   "material": "crate",
+   "kind": "plain",
+   "asked": [
+    "#d8402f"
+   ],
+   "baked": "#b43425"
+  },
+  {
+   "material": "crate",
+   "kind": "plain",
+   "asked": [
+    "#e2862c"
+   ],
+   "baked": "#bd6e22"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Crate",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 580
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.03 m above the ground (y = 0): lower the shapes by 0.03 m if the model stands on the floor.",
+  "Removed 102 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "7f76f3cf0c7b0017d7d34e0f1607b3f91253e33314abeea0a190dbc27a72d59f",
+  "blend": "f9f5d94bf13d143601229e185b39ef2a5cb8dac79bb04cec5728e39e38c5ac0a"
+ }
+}

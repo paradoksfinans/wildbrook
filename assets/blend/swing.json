@@ -1,0 +1,60 @@
+{
+ "name": "swing",
+ "seconds": 18.3,
+ "blender": "5.3.1",
+ "size": [
+  2.94,
+  2.59,
+  1.634
+ ],
+ "lowest": -0.02,
+ "triangles": 420,
+ "glb_bytes": 27872,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "StoneDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Swing",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 420
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.02 m below the ground (y = 0): raise the shapes by 0.02 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "dd45289d154d076e1254be13d8545a6f0db8710e023477085a9ee2fea480068c",
+  "blend": "bf1b8201fe9d9e0b0d011bccc65396763d90858515d19096f9c3f3e2faddb1da"
+ }
+}

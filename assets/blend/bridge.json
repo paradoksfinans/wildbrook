@@ -1,0 +1,90 @@
+{
+ "name": "bridge",
+ "seconds": 22.6,
+ "blender": "5.3.1",
+ "size": [
+  11.402,
+  1.955,
+  3.75
+ ],
+ "lowest": -0.23,
+ "triangles": 1576,
+ "glb_bytes": 275348,
+ "textures": [
+  {
+   "name": "bridge",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 22
+  }
+ ],
+ "materials": [
+  {
+   "name": "bridge",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "bridge",
+   "kind": "plain",
+   "asked": [
+    "#bd8a52"
+   ],
+   "baked": "#b1804b"
+  },
+  {
+   "material": "bridge",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#bc8c56"
+  },
+  {
+   "material": "bridge",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#a56e3d"
+  },
+  {
+   "material": "bridge",
+   "kind": "plain",
+   "asked": [
+    "#7a4e2d"
+   ],
+   "baked": "#6f4728"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bridge",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1576
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.23 m below the ground (y = 0): raise the shapes by 0.23 m if the model stands on the floor.",
+  "Texture detail is 22 px/m, under the 64 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
+  "Removed 10 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "d54ab4780df013441341155af2101b928ebe7377f0a9519ab135282c7fd09ec1",
+  "blend": "58a85aa937d5e4d7cc6ad8c3ec489c065b8f7b257fa770e9213f544b804205c9"
+ }
+}

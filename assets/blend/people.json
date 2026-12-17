@@ -1,0 +1,406 @@
+{
+ "name": "folk",
+ "seconds": 19.0,
+ "blender": "5.3.1",
+ "size": [
+  0.69,
+  1.745,
+  0.69
+ ],
+ "lowest": 0.003,
+ "triangles": 40136,
+ "glb_bytes": 2374068,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Pants",
+   "kind": "flat"
+  },
+  {
+   "name": "Shirt",
+   "kind": "flat"
+  },
+  {
+   "name": "Skin",
+   "kind": "flat"
+  },
+  {
+   "name": "Boots",
+   "kind": "flat"
+  },
+  {
+   "name": "Brass",
+   "kind": "flat"
+  },
+  {
+   "name": "Vest",
+   "kind": "flat"
+  },
+  {
+   "name": "Band",
+   "kind": "flat"
+  },
+  {
+   "name": "Apron",
+   "kind": "flat"
+  },
+  {
+   "name": "Cheek",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Hair",
+   "kind": "flat"
+  },
+  {
+   "name": "Lip",
+   "kind": "flat"
+  },
+  {
+   "name": "Rim",
+   "kind": "flat"
+  },
+  {
+   "name": "Hat",
+   "kind": "flat"
+  },
+  {
+   "name": "Sole",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Hips",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.74,
+    0.0
+   ],
+   "triangles": 1028
+  },
+  {
+   "name": "Torso",
+   "parent": "Hips",
+   "pivot": [
+    0.0,
+    0.79,
+    0.0
+   ],
+   "triangles": 2528
+  },
+  {
+   "name": "VestPart",
+   "parent": "Torso",
+   "pivot": [
+    0.0,
+    0.79,
+    0.0
+   ],
+   "triangles": 2158
+  },
+  {
+   "name": "Scarf",
+   "parent": "Torso",
+   "pivot": [
+    0.0,
+    0.79,
+    0.0
+   ],
+   "triangles": 444
+  },
+  {
+   "name": "Apron",
+   "parent": "Torso",
+   "pivot": [
+    0.0,
+    0.79,
+    0.0
+   ],
+   "triangles": 1452
+  },
+  {
+   "name": "Skirt",
+   "parent": "Hips",
+   "pivot": [
+    0.0,
+    0.8,
+    0.0
+   ],
+   "triangles": 1280
+  },
+  {
+   "name": "Head",
+   "parent": "Torso",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 2816
+  },
+  {
+   "name": "Eyes",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.474,
+    0.14
+   ],
+   "triangles": 480
+  },
+  {
+   "name": "Brows",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.526,
+    0.14
+   ],
+   "triangles": 64
+  },
+  {
+   "name": "Smile",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.387,
+    0.14
+   ],
+   "triangles": 104
+  },
+  {
+   "name": "Talk",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.387,
+    0.14
+   ],
+   "triangles": 120
+  },
+  {
+   "name": "HairShort",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 1796
+  },
+  {
+   "name": "HairLong",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 2114
+  },
+  {
+   "name": "HairBob",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 2736
+  },
+  {
+   "name": "HairBraids",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 3352
+  },
+  {
+   "name": "HairBun",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 1942
+  },
+  {
+   "name": "Beard",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 1386
+  },
+  {
+   "name": "Moustache",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 60
+  },
+  {
+   "name": "Glasses",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 462
+  },
+  {
+   "name": "Hat",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 1014
+  },
+  {
+   "name": "Helmet",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 1708
+  },
+  {
+   "name": "Cap",
+   "parent": "Head",
+   "pivot": [
+    0.0,
+    1.27,
+    -0.005
+   ],
+   "triangles": 2292
+  },
+  {
+   "name": "ArmL",
+   "parent": "Torso",
+   "pivot": [
+    0.172,
+    1.115,
+    0.0
+   ],
+   "triangles": 700
+  },
+  {
+   "name": "ArmL2",
+   "parent": "ArmL",
+   "pivot": [
+    0.196,
+    0.945,
+    0.0
+   ],
+   "triangles": 928
+  },
+  {
+   "name": "LegL",
+   "parent": "Hips",
+   "pivot": [
+    0.082,
+    0.7,
+    0.0
+   ],
+   "triangles": 960
+  },
+  {
+   "name": "LegL2",
+   "parent": "LegL",
+   "pivot": [
+    0.082,
+    0.4,
+    0.0
+   ],
+   "triangles": 1812
+  },
+  {
+   "name": "ArmR",
+   "parent": "Torso",
+   "pivot": [
+    -0.172,
+    1.115,
+    0.0
+   ],
+   "triangles": 700
+  },
+  {
+   "name": "ArmR2",
+   "parent": "ArmR",
+   "pivot": [
+    -0.196,
+    0.945,
+    0.0
+   ],
+   "triangles": 928
+  },
+  {
+   "name": "LegR",
+   "parent": "Hips",
+   "pivot": [
+    -0.082,
+    0.7,
+    0.0
+   ],
+   "triangles": 960
+  },
+  {
+   "name": "LegR2",
+   "parent": "LegR",
+   "pivot": [
+    -0.082,
+    0.4,
+    0.0
+   ],
+   "triangles": 1812
+  }
+ ],
+ "empties": [
+  {
+   "name": "HandR",
+   "parent": "ArmR2",
+   "position": [
+    -0.196,
+    0.72,
+    0.02
+   ]
+  }
+ ],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The pivot of Scarf is 0.29 m outside the part: a part turns about its pivot, so put it at the joint, hinge, or base.",
+  "The pivot of Moustache is 0.19 m outside the part: a part turns about its pivot, so put it at the joint, hinge, or base.",
+  "The model has 40,136 triangles: set options(tris=...) to what the game can draw, such as 4,000 for a prop or 6,000 for a creature."
+ ],
+ "sha256": {
+  "glb": "8c33d7e42bb695bc533f3247f3ba3d9ae75f5336669f0d8452e1f3350668679f",
+  "blend": "09d62a06c89d309c67df5c94a9f78dd1d1e24b947a9863b7f2cf1edf5c8d5d86"
+ }
+}

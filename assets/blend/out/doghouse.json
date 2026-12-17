@@ -1,0 +1,54 @@
+{
+ "name": "doghouse",
+ "seconds": 40.2,
+ "blender": "5.3.1",
+ "size": [
+  1.339,
+  1.188,
+  1.52
+ ],
+ "lowest": 0.0,
+ "triangles": 372,
+ "glb_bytes": 23864,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofRed",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Doghouse",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 372
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "47b5ce94dc19881c5c18edb76d95750853afa82df3c1f60de445762749e9311e",
+  "blend": "34603a818dc49d490dbd2d85d37e4439da402211d173fbd484cf2239f743c9b9"
+ }
+}

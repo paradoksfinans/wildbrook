@@ -1,0 +1,49 @@
+{
+ "name": "reed",
+ "seconds": 14.5,
+ "blender": "5.3.1",
+ "size": [
+  0.879,
+  1.492,
+  1.155
+ ],
+ "lowest": -0.101,
+ "triangles": 254,
+ "glb_bytes": 20284,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stem",
+   "kind": "flat"
+  },
+  {
+   "name": "Cat",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Reed",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 254
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.10 m below the ground (y = 0): raise the shapes by 0.10 m if the model stands on the floor.",
+  "Removed 4 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "e6cefe14dc30655ae318597e8d0a91f5a729af3e36408e572947b1d015832b4c",
+  "blend": "a961a3e9ae1e25f471f5ef2d6cfd24d18579b58750b11d1f4259a070f54f5d3f"
+ }
+}

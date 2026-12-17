@@ -1,0 +1,52 @@
+{
+ "name": "hurdle",
+ "seconds": 33.5,
+ "blender": "5.3.1",
+ "size": [
+  3.714,
+  1.26,
+  0.418
+ ],
+ "lowest": -0.07,
+ "triangles": 2008,
+ "glb_bytes": 129424,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Cream",
+   "kind": "flat"
+  },
+  {
+   "name": "RoofRed",
+   "kind": "flat"
+  },
+  {
+   "name": "CropLeaf",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Hurdle",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2008
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.07 m below the ground (y = 0): raise the shapes by 0.07 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "e642a5eb4ebd8d588c71e9373eb60fac8beaabcb27adf66534e98660f9655828",
+  "blend": "bcc465c9103e069fd9f345bacbf8e3b504ceb6a58ded6e841b405c9871ec8330"
+ }
+}

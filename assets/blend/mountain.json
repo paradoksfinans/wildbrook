@@ -1,0 +1,49 @@
+{
+ "name": "mountain",
+ "seconds": 16.1,
+ "blender": "5.3.1",
+ "size": [
+  112.165,
+  69.864,
+  94.046
+ ],
+ "lowest": -5.864,
+ "triangles": 99,
+ "glb_bytes": 12152,
+ "textures": [],
+ "materials": [
+  {
+   "name": "FarRock",
+   "kind": "flat"
+  },
+  {
+   "name": "Snow",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Mountain",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 99
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 5.86 m below the ground (y = 0): raise the shapes by 5.86 m if the model stands on the floor.",
+  "The model is 112.2 m across, more than 50 m: sizes are in meters."
+ ],
+ "sha256": {
+  "glb": "5f3f1df0d31d1feefdfa4cbb292838914a521aab833c95cdb3f1fefe9d4aafbb",
+  "blend": "4179aebb2e54b7ac7f31691e3a444b533b436b8322c0497f5dfe0719d4ee6431"
+ }
+}

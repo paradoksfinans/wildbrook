@@ -1,0 +1,54 @@
+{
+ "name": "lampion",
+ "seconds": 25.6,
+ "blender": "5.3.1",
+ "size": [
+  0.898,
+  0.891,
+  0.898
+ ],
+ "lowest": -0.003,
+ "triangles": 632,
+ "glb_bytes": 46372,
+ "textures": [],
+ "materials": [
+  {
+   "name": "LampGlass",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Lampion",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 632
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "f830c170fd20fc92805bec914c75e9f8522d33ffd0b26a1cf60c5e9d7dd9f02b",
+  "blend": "963649baf85484cb7f067d1f6fc454eaf8a859fac0df171cf7764fc59bacbca6"
+ }
+}

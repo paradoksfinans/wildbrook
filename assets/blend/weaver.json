@@ -1,0 +1,80 @@
+{
+ "name": "weaver",
+ "seconds": 28.0,
+ "blender": "5.3.1",
+ "size": [
+  4.9,
+  4.265,
+  4.318
+ ],
+ "lowest": -0.08,
+ "triangles": 1996,
+ "glb_bytes": 119792,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  },
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Weaver",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1996
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.08 m below the ground (y = 0): raise the shapes by 0.08 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "b2cf9f1ad3a4c765ad3c6f51964444aef2e09b253533c88b99425bd57f9cd833",
+  "blend": "2648c49b4441e7b0d983c7b01122af5b33156d6c500ea811bd507a34972b3b51"
+ }
+}

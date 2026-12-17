@@ -1,0 +1,76 @@
+{
+ "name": "xmastree",
+ "seconds": 20.9,
+ "blender": "5.3.1",
+ "size": [
+  3.8,
+  6.14,
+  3.8
+ ],
+ "lowest": -0.05,
+ "triangles": 2688,
+ "glb_bytes": 181516,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Fir",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "LampGlass",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Xmastree",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2688
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.05 m below the ground (y = 0): raise the shapes by 0.05 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "b8303d8be8b5a055bae5b26d59d4d046aa9c448131087738ee17d12aeaa34a45",
+  "blend": "ae4f27bfab88a4bde61d9ae9992407473351e1752278bec5be0a6b0d54fa0ea3"
+ }
+}

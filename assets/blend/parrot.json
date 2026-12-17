@@ -1,0 +1,129 @@
+{
+ "name": "parrot",
+ "seconds": 15.2,
+ "blender": "5.3.1",
+ "size": [
+  0.628,
+  0.505,
+  0.344
+ ],
+ "lowest": -0.089,
+ "triangles": 2642,
+ "glb_bytes": 161440,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  },
+  {
+   "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
+   "kind": "flat"
+  },
+  {
+   "name": "Beak",
+   "kind": "flat"
+  },
+  {
+   "name": "Horn",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.18,
+    0.0
+   ],
+   "triangles": 718
+  },
+  {
+   "name": "Head",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.275,
+    0.015
+   ],
+   "triangles": 372
+  },
+  {
+   "name": "Tail",
+   "parent": "Body",
+   "pivot": [
+    0.0,
+    0.09,
+    -0.075
+   ],
+   "triangles": 240
+  },
+  {
+   "name": "WingL",
+   "parent": "Body",
+   "pivot": [
+    0.045,
+    0.255,
+    0.0
+   ],
+   "triangles": 568
+  },
+  {
+   "name": "WingR",
+   "parent": "Body",
+   "pivot": [
+    -0.045,
+    0.255,
+    0.0
+   ],
+   "triangles": 568
+  },
+  {
+   "name": "LegL",
+   "parent": "Body",
+   "pivot": [
+    0.028,
+    0.105,
+    0.005
+   ],
+   "triangles": 88
+  },
+  {
+   "name": "LegR",
+   "parent": "Body",
+   "pivot": [
+    -0.028,
+    0.105,
+    0.005
+   ],
+   "triangles": 88
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.09 m below the ground (y = 0): raise the shapes by 0.09 m if the model stands on the floor.",
+  "Simplified from 4,600 to 2,642 triangles."
+ ],
+ "sha256": {
+  "glb": "48e0642b96a67fa1d5c571c69ec9d981d9877df7e36a5df6ed4e3decda12e85c",
+  "blend": "a57d9a41304eab86668d03e6d8fc9601597a8dfb92e65321ba7e5fe188ea7074"
+ }
+}

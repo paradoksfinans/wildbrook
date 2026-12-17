@@ -1,0 +1,104 @@
+{
+ "name": "well",
+ "seconds": 32.4,
+ "blender": "5.3.1",
+ "size": [
+  2.3,
+  3.055,
+  1.902
+ ],
+ "lowest": 0.0,
+ "triangles": 403,
+ "glb_bytes": 157804,
+ "textures": [
+  {
+   "name": "well",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 64
+  }
+ ],
+ "materials": [
+  {
+   "name": "well",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "well",
+   "kind": "plain",
+   "asked": [
+    "#b9b3a6"
+   ],
+   "baked": "#b7b1a4"
+  },
+  {
+   "material": "well",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#9c683a"
+  },
+  {
+   "material": "well",
+   "kind": "plain",
+   "asked": [
+    "#d9694a"
+   ],
+   "baked": "#d36446"
+  },
+  {
+   "material": "well",
+   "kind": "plain",
+   "asked": [
+    "#7a4e2d"
+   ],
+   "baked": "#754b2c"
+  },
+  {
+   "material": "well",
+   "kind": "plain",
+   "asked": [
+    "#e8bf55"
+   ],
+   "baked": "#d3ad4c"
+  },
+  {
+   "material": "well",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#ba8a55"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Well",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 403
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 28 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "d049c402b1c8c25ac636e7ac52af1c0dca7ff8ea84d69a4a62bc952897a7e064",
+  "blend": "56303d8422431d8e4e4db481ed54e6f141ce7c07d0a0a08c67dc5db90f57a06f"
+ }
+}

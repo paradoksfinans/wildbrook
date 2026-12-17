@@ -1,0 +1,44 @@
+{
+ "name": "rock",
+ "seconds": 20.1,
+ "blender": "5.3.1",
+ "size": [
+  1.58,
+  0.961,
+  0.976
+ ],
+ "lowest": -0.237,
+ "triangles": 40,
+ "glb_bytes": 5284,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Rock",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Rock",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 40
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.24 m below the ground (y = 0): raise the shapes by 0.24 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "3991d59e3bca66e1fab3241a70a3ea8ef76e3eb860fe30ee442c79c2a242d9e4",
+  "blend": "0e6dcd604a92e8d982ae371c5cf33984a6a0036089a73c2ba0a2ea497776f7fd"
+ }
+}

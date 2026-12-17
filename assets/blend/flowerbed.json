@@ -1,0 +1,76 @@
+{
+ "name": "flowerbed",
+ "seconds": 23.9,
+ "blender": "5.3.1",
+ "size": [
+  2.0,
+  0.655,
+  1.0
+ ],
+ "lowest": -0.03,
+ "triangles": 2376,
+ "glb_bytes": 157248,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Soil",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Flowerbed",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2376
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.03 m below the ground (y = 0): raise the shapes by 0.03 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "93023c24147b7e3140f0b71b48a8c7a633899e9aca98961a155c34e2f7a7c8a2",
+  "blend": "cc2cc5d7be4e57fbc5916ccd159bd75ab921a69a066c9b6c59778c42bc6e99d6"
+ }
+}

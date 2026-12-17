@@ -1,0 +1,50 @@
+{
+ "name": "statue",
+ "seconds": 21.9,
+ "blender": "5.3.1",
+ "size": [
+  1.2,
+  2.206,
+  1.765
+ ],
+ "lowest": 0.0,
+ "triangles": 4260,
+ "glb_bytes": 231500,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stone",
+   "kind": "flat"
+  },
+  {
+   "name": "StoneDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Gold",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Statue",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 4260
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "0e765a3724bce0e66028e74d4e6f8267f262a06d0f0bef3eaa0aa6ae44cd123c",
+  "blend": "b160f75307587ef75fc40ce2ae560e0af3d21ffe46834b11a869d2051dbf365c"
+ }
+}

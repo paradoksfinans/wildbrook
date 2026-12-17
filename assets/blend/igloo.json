@@ -1,0 +1,60 @@
+{
+ "name": "igloo",
+ "seconds": 19.9,
+ "blender": "5.3.1",
+ "size": [
+  3.9,
+  3.7,
+  4.798
+ ],
+ "lowest": -0.7,
+ "triangles": 1648,
+ "glb_bytes": 115104,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Snow",
+   "kind": "flat"
+  },
+  {
+   "name": "Ice",
+   "kind": "flat"
+  },
+  {
+   "name": "Hole",
+   "kind": "flat"
+  },
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Igloo",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1648
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.70 m below the ground (y = 0): raise the shapes by 0.70 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "a3a4b910424a78c8c63bb3245a8bb8d98d79d61ff887f658ed37a769d135f733",
+  "blend": "dce964befd351dbded2e153cf69377d9d60ca71d5316a5bb8fc88cde12457bfa"
+ }
+}

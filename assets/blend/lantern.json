@@ -1,0 +1,50 @@
+{
+ "name": "lantern",
+ "seconds": 18.0,
+ "blender": "5.3.1",
+ "size": [
+  0.44,
+  2.0,
+  0.433
+ ],
+ "lowest": 0.0,
+ "triangles": 168,
+ "glb_bytes": 14652,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodDark",
+   "kind": "flat"
+  },
+  {
+   "name": "LampGlass",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Lantern",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 168
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "ad226ae725ab74f302debed31735d8a11412f7e945f238c94bd6787b9d29667a",
+  "blend": "b0aed2d57c542dd318067bea2f2a4a2fe9b42a983b945ce0a119929206d44318"
+ }
+}

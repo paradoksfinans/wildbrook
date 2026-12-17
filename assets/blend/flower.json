@@ -1,0 +1,52 @@
+{
+ "name": "flower",
+ "seconds": 17.0,
+ "blender": "5.3.1",
+ "size": [
+  0.38,
+  0.373,
+  0.25
+ ],
+ "lowest": -0.001,
+ "triangles": 388,
+ "glb_bytes": 41576,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Stem",
+   "kind": "flat"
+  },
+  {
+   "name": "Petal",
+   "kind": "flat"
+  },
+  {
+   "name": "Core",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Flower",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 388
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 5 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "81fb84573c7261cc4097894feb58b536f1dbd86e3660bd2f573b827e4c4b11e7",
+  "blend": "dc174a59f9b3863179204bc815473e060edb938d5ef9f7862a09a76acc2e3c0d"
+ }
+}

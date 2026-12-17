@@ -1,0 +1,81 @@
+{
+ "name": "haybale",
+ "seconds": 30.5,
+ "blender": "5.3.1",
+ "size": [
+  1.15,
+  1.336,
+  1.37
+ ],
+ "lowest": -0.038,
+ "triangles": 460,
+ "glb_bytes": 78728,
+ "textures": [
+  {
+   "name": "haybale",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 51
+  }
+ ],
+ "materials": [
+  {
+   "name": "haybale",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "haybale",
+   "kind": "plain",
+   "asked": [
+    "#e8bf55"
+   ],
+   "baked": "#e1b851"
+  },
+  {
+   "material": "haybale",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#946235"
+  },
+  {
+   "material": "haybale",
+   "kind": "plain",
+   "asked": [
+    "#d6a843"
+   ],
+   "baked": "#c89c3d"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Haybale",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 460
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.04 m below the ground (y = 0): raise the shapes by 0.04 m if the model stands on the floor.",
+  "Removed 28 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "c63823c9c14b0784ebb505e6fb3e5ea6b160f73f7268f303c4d254a3554d710a",
+  "blend": "b06ba73085c58574cc13517eb9d2da2445a0051f7df53339349c7a7c79542351"
+ }
+}

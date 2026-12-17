@@ -1,0 +1,176 @@
+{
+ "name": "farmhouse",
+ "seconds": 36.6,
+ "blender": "5.3.1",
+ "size": [
+  8.2,
+  5.835,
+  8.357
+ ],
+ "lowest": -0.15,
+ "triangles": 3640,
+ "glb_bytes": 450224,
+ "textures": [
+  {
+   "name": "farmhouse",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 12
+  }
+ ],
+ "materials": [
+  {
+   "name": "farmhouse",
+   "kind": "atlas"
+  },
+  {
+   "name": "Window",
+   "kind": "flat"
+  }
+ ],
+ "colors": [
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#f3e3c3"
+   ],
+   "baked": "#d4c8aa"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#b9b3a6"
+   ],
+   "baked": "#b1aa9e"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#d9694a"
+   ],
+   "baked": "#c75e42"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#a9713f"
+   ],
+   "baked": "#936136"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#5f8f86"
+   ],
+   "baked": "#507971"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#f6f1e6"
+   ],
+   "baked": "#ccc8c0"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#e3b54a"
+   ],
+   "baked": "#c4993c"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#b98a72"
+   ],
+   "baked": "#a47a64"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#8f8a80"
+   ],
+   "baked": "#8a857c"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#e8734f"
+   ],
+   "baked": "#bb5c3f"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#f5c84c"
+   ],
+   "baked": "#c4a03b"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#f3f0ea"
+   ],
+   "baked": "#c1bfba"
+  },
+  {
+   "material": "farmhouse",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#b18451"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Farmhouse",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 3640
+  }
+ ],
+ "empties": [
+  {
+   "name": "Smoke",
+   "parent": null,
+   "position": [
+    2.072,
+    5.755,
+    -1.008
+   ]
+  }
+ ],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.15 m below the ground (y = 0): raise the shapes by 0.15 m if the model stands on the floor.",
+  "Texture detail is 12 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
+  "Removed 1,339 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "0ac463b41387f48029bb81151e3f9ebb50150f807e1e8c0673062ff0a13d5b35",
+  "blend": "ac5932499c2c2dca1c17024db0173a775d9c5d7d823336a7a40034e0931e5020"
+ }
+}

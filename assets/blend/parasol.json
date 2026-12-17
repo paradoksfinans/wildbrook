@@ -1,0 +1,50 @@
+{
+ "name": "parasol",
+ "seconds": 17.5,
+ "blender": "5.3.1",
+ "size": [
+  2.5,
+  2.351,
+  2.378
+ ],
+ "lowest": -0.001,
+ "triangles": 188,
+ "glb_bytes": 14388,
+ "textures": [],
+ "materials": [
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Blue",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Parasol",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 188
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "9fc77f1cc53d9ac40e837cc7ad6fbfd2fa55f1f24ea365e225b6bc7e26ac36a3",
+  "blend": "5a9569ef382f8d05e861be24c403e96a4dbacd3a7285d32f1aaa87beefd1b814"
+ }
+}

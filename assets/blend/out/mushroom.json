@@ -1,0 +1,46 @@
+{
+ "name": "mushroom",
+ "seconds": 39.1,
+ "blender": "5.3.1",
+ "size": [
+  0.435,
+  0.273,
+  0.317
+ ],
+ "lowest": 0.0,
+ "triangles": 1446,
+ "glb_bytes": 97400,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Cream.001",
+   "kind": "flat"
+  },
+  {
+   "name": "Fruit",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Mushroom",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1446
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "b45cc3fdb2848e10e1e7645803a7f211608896d242640fc1d51bcef36d391b69",
+  "blend": "32afaa1f65c0262c377007c125074892e7a23da260ab2157436e4af455a79f09"
+ }
+}

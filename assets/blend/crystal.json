@@ -1,0 +1,56 @@
+{
+ "name": "crystal",
+ "seconds": 21.7,
+ "blender": "5.3.1",
+ "size": [
+  1.439,
+  1.516,
+  1.225
+ ],
+ "lowest": -0.12,
+ "triangles": 348,
+ "glb_bytes": 29060,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Crystal1",
+   "kind": "flat"
+  },
+  {
+   "name": "Crystal2",
+   "kind": "flat"
+  },
+  {
+   "name": "Crystal3",
+   "kind": "flat"
+  },
+  {
+   "name": "StoneDark",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Crystal",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 348
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.12 m below the ground (y = 0): raise the shapes by 0.12 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "aa683c557e07c2ad707d25a6d2195e406db697460690b09caf4067b534ac5cf5",
+  "blend": "47412b15b790e36057370e972f63120862f36620da22421d6e541cef8398436d"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "name": "fountain",
+ "seconds": 26.5,
+ "blender": "5.3.1",
+ "size": [
+  4.4,
+  2.35,
+  4.4
+ ],
+ "lowest": 0.0,
+ "triangles": 480,
+ "glb_bytes": 150596,
+ "textures": [
+  {
+   "name": "fountain",
+   "size": 512,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 46
+  }
+ ],
+ "materials": [
+  {
+   "name": "fountain",
+   "kind": "atlas"
+  },
+  {
+   "name": "Water",
+   "kind": "flat"
+  }
+ ],
+ "colors": [
+  {
+   "material": "fountain",
+   "kind": "plain",
+   "asked": [
+    "#b9b3a6"
+   ],
+   "baked": "#aba599"
+  },
+  {
+   "material": "fountain",
+   "kind": "plain",
+   "asked": [
+    "#cfc8ba"
+   ],
+   "baked": "#bbb4a7"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Fountain",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 480
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Removed 29 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "478a86ab44a1d4e109ecd34b6d7a931f4d207be66683ebd352551e67e9afaf08",
+  "blend": "31e5a463bced138c86d244c95803aa14fa0b36107ce6df90497ea9fb837412dc"
+ }
+}

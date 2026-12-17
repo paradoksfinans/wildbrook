@@ -1,0 +1,58 @@
+{
+ "name": "flowerpot",
+ "seconds": 25.1,
+ "blender": "5.3.1",
+ "size": [
+  0.81,
+  0.9,
+  0.778
+ ],
+ "lowest": 0.0,
+ "triangles": 744,
+ "glb_bytes": 52908,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Purple",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Flowerpot",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 744
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "b509b38bbc216051a86b12d85ed4f8e0d4117d528f316e5c30f4104e146838a7",
+  "blend": "828af8931bd6c6630bc2fbad6ce8b22f8426b2aa53a2828f0fb385b5b6e02b1d"
+ }
+}

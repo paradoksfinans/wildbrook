@@ -1,0 +1,73 @@
+{
+ "name": "bed",
+ "seconds": 26.6,
+ "blender": "5.3.1",
+ "size": [
+  3.1,
+  0.3,
+  1.3
+ ],
+ "lowest": -0.01,
+ "triangles": 2159,
+ "glb_bytes": 126180,
+ "textures": [
+  {
+   "name": "bed",
+   "size": 256,
+   "maps": [
+    "color",
+    "normal",
+    "roughness+metallic"
+   ],
+   "pixels_per_meter": 45
+  }
+ ],
+ "materials": [
+  {
+   "name": "bed",
+   "kind": "atlas"
+  }
+ ],
+ "colors": [
+  {
+   "material": "bed",
+   "kind": "plain",
+   "asked": [
+    "#c9975e"
+   ],
+   "baked": "#be8d57"
+  },
+  {
+   "material": "bed",
+   "kind": "plain",
+   "asked": [
+    "#6b4a35"
+   ],
+   "baked": "#644531"
+  }
+ ],
+ "parts": [
+  {
+   "name": "Bed",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 2159
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.01 m below the ground (y = 0): raise the shapes by 0.01 m if the model stands on the floor.",
+  "Removed 426 faces that nothing can see; options(cull=False) keeps them."
+ ],
+ "sha256": {
+  "glb": "a6b6581c036fce983fce0cd1a5fc9f66f68c1d67847cf4b2bb416cdecbc12257",
+  "blend": "dc1beb7cdd64a6a2e80b0135e88e63083481800162435308430fb58630b217ee"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "name": "basket",
+ "seconds": 46.7,
+ "blender": "5.3.1",
+ "size": [
+  0.706,
+  0.276,
+  0.706
+ ],
+ "lowest": 0.02,
+ "triangles": 920,
+ "glb_bytes": 65960,
+ "textures": [],
+ "materials": [
+  {
+   "name": "WoodLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Wood",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Basket",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 920
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.02 m above the ground (y = 0): lower the shapes by 0.02 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "84774ce110e235ce2dead80e7a46ea39a43b0cb6f31489050cc1d5f52aa80863",
+  "blend": "2617c2b664788bba94bf8b3a3d49793d82e5c268ac5a78e6a5bff04e6e95586b"
+ }
+}

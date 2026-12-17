@@ -1,0 +1,56 @@
+{
+ "name": "shells",
+ "seconds": 16.0,
+ "blender": "5.3.1",
+ "size": [
+  0.814,
+  0.078,
+  0.767
+ ],
+ "lowest": -0.013,
+ "triangles": 960,
+ "glb_bytes": 62628,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Shells",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 960
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "The lowest point is 0.01 m below the ground (y = 0): raise the shapes by 0.01 m if the model stands on the floor."
+ ],
+ "sha256": {
+  "glb": "4af1fc04d44fa52f7a69b9656908d13431a93a51bbb3c18d7d12a8be2ec5e115",
+  "blend": "d763f4905dc0b5f2627a9198b7c763afcc2a25d40ba0120664e550db20e2559f"
+ }
+}

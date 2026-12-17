@@ -1,0 +1,62 @@
+{
+ "name": "tulips",
+ "seconds": 19.3,
+ "blender": "5.3.1",
+ "size": [
+  0.732,
+  0.465,
+  0.715
+ ],
+ "lowest": 0.0,
+ "triangles": 1008,
+ "glb_bytes": 70200,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Green",
+   "kind": "flat"
+  },
+  {
+   "name": "Red",
+   "kind": "flat"
+  },
+  {
+   "name": "Yellow",
+   "kind": "flat"
+  },
+  {
+   "name": "Pink",
+   "kind": "flat"
+  },
+  {
+   "name": "Orange",
+   "kind": "flat"
+  },
+  {
+   "name": "White",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Tulips",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 1008
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [],
+ "sha256": {
+  "glb": "725e2173fd4b9249eb0fdd3acd6b6b3650ab789511d908e932ef395129199a73",
+  "blend": "a9e6867471e1031875d109d1b2b4a829e62b67f39cb77bc51cfa449501ba3268"
+ }
+}

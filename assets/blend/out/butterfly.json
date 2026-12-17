@@ -1,0 +1,72 @@
+{
+ "name": "butterfly",
+ "seconds": 22.3,
+ "blender": "5.3.1",
+ "size": [
+  0.13,
+  0.052,
+  0.095
+ ],
+ "lowest": -0.007,
+ "triangles": 1138,
+ "glb_bytes": 70684,
+ "textures": [],
+ "materials": [
+  {
+   "name": "Dark",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat",
+   "kind": "flat"
+  },
+  {
+   "name": "Coat2",
+   "kind": "flat"
+  }
+ ],
+ "colors": [],
+ "parts": [
+  {
+   "name": "Body",
+   "parent": null,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "triangles": 150
+  },
+  {
+   "name": "WingL",
+   "parent": "Body",
+   "pivot": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "triangles": 494
+  },
+  {
+   "name": "WingR",
+   "parent": "Body",
+   "pivot": [
+    -0.004,
+    0.0,
+    0.0
+   ],
+   "triangles": 494
+  }
+ ],
+ "empties": [],
+ "collisions": [],
+ "tile": null,
+ "animations": [],
+ "notes": [
+  "Simplified from 1,444 to 1,138 triangles."
+ ],
+ "sha256": {
+  "glb": "025156d6ad1e9140022af321ca32427ae4c031e1dde09fbb3865872c7c9f5d5a",
+  "blend": "a5c2abff323dfae4c181da36d8e782da9780bb81ba2bbcfdceb2543f65bb55e5"
+ }
+}
