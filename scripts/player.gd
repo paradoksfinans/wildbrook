@@ -27,6 +27,11 @@ func wear_outfit() -> void:
 	person.dress(Game.clothes())
 
 
+## Where the person looks, flat on the ground.
+func facing() -> Vector3:
+	return Vector3(sin(_heading), 0, cos(_heading))
+
+
 func face(at: Vector3) -> void:
 	_heading = atan2(at.x - position.x, at.z - position.z)
 
@@ -40,7 +45,7 @@ func mount(h: Horse) -> void:
 	position = h.position
 	remove_child(person)
 	h.visual.seat.add_child(person)
-	person.position = Vector3(0, -0.78, 0)
+	person.position = Vector3(0, -person.seat_drop(), 0)
 	person.rotation = Vector3.ZERO
 	person.pose = Person.Pose.RIDE
 	person.snap()
@@ -78,7 +83,7 @@ func _process(delta: float) -> void:
 	var dir := Vector3(input.x, 0, input.y).rotated(Vector3.UP, camera_yaw)
 	var strength := minf(input.length(), 1.0)
 	if horse == null:
-		var want := strength * (5.6 if fast else 3.4)
+		var want := strength * (7.6 if fast else 4.6)
 		velocity = move_toward(velocity, want, delta * 18.0)
 		if strength > 0.1:
 			_heading = lerp_angle(_heading, atan2(dir.x, dir.z), 1.0 - exp(-delta * 12.0))
@@ -93,7 +98,7 @@ func _process(delta: float) -> void:
 		return
 	# riding: the horse turns in an arc, wider the faster it goes
 	var tired: bool = horse.data.needs.energy < 8.0
-	var top: float = (9.8 + 2.4 * horse.data.cur.speed / 100.0) if fast and not tired else 4.8
+	var top: float = (12.5 + 3.0 * horse.data.cur.speed / 100.0) if fast and not tired else 6.2
 	var goal: float = strength * top
 	velocity = move_toward(velocity, goal, delta * (4.2 if goal > velocity else 7.5))
 	if strength > 0.1:

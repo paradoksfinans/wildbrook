@@ -1,15 +1,15 @@
 {
  "name": "cottage3",
- "seconds": 39.5,
+ "seconds": 46.1,
  "blender": "5.3.1",
  "size": [
   6.6,
   5.82,
-  6.864
+  6.968
  ],
  "lowest": -0.15,
- "triangles": 3010,
- "glb_bytes": 442012,
+ "triangles": 21130,
+ "glb_bytes": 944832,
  "textures": [
   {
    "name": "cottage3",
@@ -19,7 +19,7 @@
     "normal",
     "roughness+metallic"
    ],
-   "pixels_per_meter": 14
+   "pixels_per_meter": 15
   }
  ],
  "materials": [
@@ -39,7 +39,7 @@
    "asked": [
     "#f4ead2"
    ],
-   "baked": "#d3cbb6"
+   "baked": "#d7cfb9"
   },
   {
    "material": "cottage3",
@@ -47,7 +47,7 @@
    "asked": [
     "#b9b3a6"
    ],
-   "baked": "#b1ab9e"
+   "baked": "#b0aa9e"
   },
   {
    "material": "cottage3",
@@ -55,7 +55,7 @@
    "asked": [
     "#7aa35a"
    ],
-   "baked": "#6d9350"
+   "baked": "#6e9451"
   },
   {
    "material": "cottage3",
@@ -63,7 +63,7 @@
    "asked": [
     "#a9713f"
    ],
-   "baked": "#946237"
+   "baked": "#926136"
   },
   {
    "material": "cottage3",
@@ -71,7 +71,7 @@
    "asked": [
     "#f6f1e6"
    ],
-   "baked": "#c8c5bd"
+   "baked": "#cecbc3"
   },
   {
    "material": "cottage3",
@@ -79,7 +79,7 @@
    "asked": [
     "#e3b54a"
    ],
-   "baked": "#c69b3d"
+   "baked": "#d1a542"
   },
   {
    "material": "cottage3",
@@ -87,7 +87,7 @@
    "asked": [
     "#b98a72"
    ],
-   "baked": "#a37a65"
+   "baked": "#a57b66"
   },
   {
    "material": "cottage3",
@@ -95,7 +95,7 @@
    "asked": [
     "#8f8a80"
    ],
-   "baked": "#8a857c"
+   "baked": "#8b867c"
   },
   {
    "material": "cottage3",
@@ -103,7 +103,7 @@
    "asked": [
     "#e8734f"
    ],
-   "baked": "#ba5b3e"
+   "baked": "#bc5c3f"
   },
   {
    "material": "cottage3",
@@ -111,7 +111,7 @@
    "asked": [
     "#f5c84c"
    ],
-   "baked": "#c29e3b"
+   "baked": "#c09d3a"
   },
   {
    "material": "cottage3",
@@ -119,7 +119,7 @@
    "asked": [
     "#f3f0ea"
    ],
-   "baked": "#bcb9b5"
+   "baked": "#c0bdb9"
   },
   {
    "material": "cottage3",
@@ -127,7 +127,7 @@
    "asked": [
     "#d9694a"
    ],
-   "baked": "#bc5c43"
+   "baked": "#bf5f46"
   }
  ],
  "parts": [
@@ -139,7 +139,7 @@
     0.0,
     0.0
    ],
-   "triangles": 3010
+   "triangles": 21130
   }
  ],
  "empties": [
@@ -158,11 +158,12 @@
  "animations": [],
  "notes": [
   "The lowest point is 0.15 m below the ground (y = 0): raise the shapes by 0.15 m if the model stands on the floor.",
-  "Texture detail is 14 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
-  "Removed 1,349 faces that nothing can see; options(cull=False) keeps them."
+  "The model has 21,130 triangles: set options(tris=...) to what the game can draw, such as 4,000 for a prop or 6,000 for a creature.",
+  "Texture detail is 15 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
+  "Removed 9,550 faces that nothing can see; options(cull=False) keeps them."
  ],
  "sha256": {
-  "glb": "c0891fb01532c2aafeb928099d62fcce4b51f9f3f96017e5461891dd7adcf86b",
-  "blend": "4cbf896fc499bf5cf4f68f97dd55d5e3a36657d42447b5d7bdbc4375db7b42f1"
+  "glb": "db738093a6f3e217eb0c060ef0bbb56b31338b5eb8e7a52d0e2b4c8e9ea2ad18",
+  "blend": "8e1200fb0a104f6e7cf3207a9b84004bd4ae249a59ed69fb5f72b0647c8a3c34"
  }
 }

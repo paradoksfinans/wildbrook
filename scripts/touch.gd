@@ -17,6 +17,7 @@ var _fast := false
 var _pinch := 0.0
 var _scene := ""                 # which set of buttons is up
 var _icons := {}
+var _scroll := {}                # a list of a menu that a finger pulls: finger, box, from, moved, speed
 
 
 func _ready() -> void:
@@ -93,7 +94,7 @@ func _set_buttons(w: World) -> void:
 		"play":
 			_button("sprint", "chevrons-up", right + Vector2(-230, -92), 50, "Galopp" if w.player.horse != null else "Rennen", _fast)
 			if not w._near.is_empty():
-				_button("interact", "hand" if w.player.horse == null else "footprints", right + Vector2(-104, -130), 68, "", true)
+				_button("interact", act_icon(w._near), right + Vector2(-104, -130), 68, "", true)
 			var y := 226.0
 			for b: Array in [["pause", "pause"], ["map", "map"], ["bag", "backpack"], ["book", "book-open"], ["build", "hammer"]]:
 				_button(b[0], b[1], Vector2(s.x - 48, y), 28, "")
@@ -124,6 +125,26 @@ func _set_buttons(w: World) -> void:
 			_button("space", "arrow-up", right + Vector2(-108, -126), 68, WORDS.space, want == "space")
 
 
+## Words of a prompt and the picture its button shows, the first that fits.
+const ACTS := [["Absteigen", "footprints"], ["gießen", "droplets"], ["Säen", "sprout"], ["Möhre", "carrot"], ["Äpfel", "apple"],
+	["ernten", "wheat"], ["Holz", "axe"], ["abbauen", "pickaxe"], ["Angeln", "fish"], ["ilz pflücken", "sprout"], ["Muscheln", "shell"],
+	["einsammeln", "hand-grab"], ["Naturbuch", "pencil"], ["anbieten", "apple"], ["Ei!", "egg"], ["Geschenk", "gift"],
+	["Schlafen", "bed"], ["Zuchtbuch", "book-open"], ["Tor öffnen", "door-open"], ["rudern", "sailboat"], ["lesen", "scroll-text"],
+	["Weide", "fence"], ["Rennen", "flag"], ["ettbewerb", "trophy"], ["Laden", "store"], ["handel", "store"], ["Gestüt", "store"],
+	["Kleiderschrank", "user-round"], ["sprechen", "message-circle"]]
+
+
+## The picture of the action button: a watering can's drops for watering, an axe for wood, a heart for a horse …
+func act_icon(near: Dictionary) -> String:
+	if near.has("icon"):
+		return near.icon
+	var words: String = near.get("text", "")
+	for a: Array in ACTS:
+		if words.contains(a[0]):
+			return a[1]
+	return "hand"
+
+
 func _button(id: String, icon: String, at: Vector2, r: float, text: String, lit := false) -> void:
 	_buttons.append({"id": id, "icon": icon, "at": at, "r": r, "text": text, "lit": lit})
 
@@ -132,7 +153,8 @@ func _has_stick() -> bool:
 	return _scene in ["play", "place", "pick", "race", "herd", "fly"]
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_glide(delta)
 	var size := get_window().size
 	_turn_me.visible = on and size.y > size.x
 	var now := "" if _turn_me.visible else _which()
@@ -159,11 +181,27 @@ func _input(e: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 		if e.pressed:
+			if _scene == "" and not _scroll.has("finger"):
+				_scroll = {}
+				_grab_list(e.index, e.position)
 			_down(e.index, e.position)
 		else:
+			if _scroll.get("finger", -1) == e.index:
+				_scroll.up = true
 			_up(e.index)
 	elif e is InputEventScreenDrag:
+		if _scroll.get("finger", -1) == e.index:
+			_drag_list(e)
 		_move(e)
+	elif (e is InputEventMouseMotion or e is InputEventMouseButton) and e.device == InputEvent.DEVICE_ID_EMULATION and _scroll.has("finger"):
+		# the mouse made from the finger: while it pulls a list, it neither drags the list a second time nor presses
+		# the button it started on
+		if e is InputEventMouseMotion:
+			e.relative = Vector2.ZERO
+			e.screen_relative = Vector2.ZERO
+		if _scroll.moved:
+			e.position = Vector2(-9999, -9999)
+			e.global_position = e.position
 	elif e is InputEventKey and e.pressed and e.device != MINE and on and not phone():
 		on = false
 		_let_go()
@@ -237,6 +275,62 @@ func _move(e: InputEventScreenDrag) -> void:
 		else:
 			w._yaw -= e.relative.x * 0.006
 			w._pitch = clampf(w._pitch + e.relative.y * 0.004, 0.16, 1.15)
+
+
+## A finger on a list of a menu that is longer than its window: the list follows the finger, as on a phone.
+func _grab_list(finger: int, at: Vector2) -> void:
+	var box := _list_at(get_tree().root, at, null)
+	if box != null:
+		_scroll = {"finger": finger, "box": box, "from": at, "moved": false, "speed": 0.0}
+
+
+func _list_at(n: Node, at: Vector2, best: ScrollContainer) -> ScrollContainer:
+	if n is Node3D or (n is CanvasItem and not (n as CanvasItem).visible):
+		return best
+	var s := n as ScrollContainer
+	if s != null and s.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+		var bar := s.get_v_scroll_bar()
+		var xf := s.get_global_transform_with_canvas()
+		if bar.max_value - bar.page > 1.0 and Rect2(xf.origin, s.size * xf.get_scale()).has_point(at):
+			best = s
+	for c: Node in n.get_children():
+		best = _list_at(c, at, best)
+	return best
+
+
+func _drag_list(e: InputEventScreenDrag) -> void:
+	var box: Variant = _scroll.box
+	if not is_instance_valid(box):
+		_scroll.clear()
+		return
+	if not _scroll.moved:
+		var off: Vector2 = e.position - _scroll.from
+		if absf(off.y) < 14.0 or absf(off.y) < absf(off.x):
+			return
+		_scroll.moved = true
+	var k: float = (box as ScrollContainer).get_global_transform_with_canvas().get_scale().y
+	var by := -e.relative.y / maxf(k, 0.01)
+	box.scroll_vertical += roundi(by)
+	_scroll.speed = lerpf(_scroll.speed, by / maxf(get_process_delta_time(), 0.008), 0.5)
+
+
+## After the finger leaves, the list glides on and slows down.
+func _glide(delta: float) -> void:
+	if _scroll.is_empty():
+		return
+	if _scroll.has("up"):
+		_scroll.erase("up")
+		_scroll.erase("finger")
+		if not _scroll.moved:
+			_scroll.speed = 0.0
+	if _scroll.has("finger"):
+		return
+	var box: Variant = _scroll.box
+	_scroll.speed *= exp(-delta * 4.0)
+	if not is_instance_valid(box) or not box.is_visible_in_tree() or absf(_scroll.speed) < 20.0:
+		_scroll.clear()
+		return
+	box.scroll_vertical += roundi(_scroll.speed * delta)
 
 
 func _holds(what: String) -> bool:

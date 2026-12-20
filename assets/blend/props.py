@@ -112,6 +112,11 @@ elif kind == 'bed':            # a raised garden bed, 3 x 1.2 m
         o.append(box('a', (3.1, 0.1, 0.3), at=(0, s * 0.6, 0.14), mat=m(WOOD_L)))
         o.append(box('b', (0.1, 1.2, 0.3), at=(s * 1.5, 0, 0.14), mat=m(WOOD_L)))
     o.append(dent(box('s', (2.95, 1.15, 0.22), at=(0, 0, 0.13), bevel=0, mat=m('#6b4a35')), 0.03, 0.3, seed=2))
+elif kind == 'axe':            # a hand axe: grip at the origin, handle up along Z, blade toward +X
+    o.append(facet(tube('h', [(0, 0, -0.10), (0, 0, 0.30), (0.012, 0, 0.66)], [0.028, 0.025, 0.03], sides=6, mat=m(WOOD_L))))
+    o.append(extrude('b', [(-0.05, 0.57), (0.07, 0.585), (0.15, 0.53), (0.19, 0.545), (0.205, 0.65), (0.19, 0.755), (0.15, 0.77), (0.07, 0.715), (-0.05, 0.73)], 0.055, bevel=0.012, mat=m(METAL, 0.45)))
+    o.append(extrude('e', [(0.175, 0.535), (0.21, 0.55), (0.222, 0.65), (0.21, 0.75), (0.175, 0.765)], 0.06, bevel=0.006, mat=m('#d9dde2', 0.35)))
+    o.append(facet(cylinder('k', 0.034, 0.035, at=(0, 0, -0.11), sides=6, mat=m(WOOD_D))))
 elif kind == 'podium':
     for x, h, c in ((0, 0.9, HAY), (-1.5, 0.6, '#c5ccd2'), (1.5, 0.4, '#c98a55')):
         o.append(box('b', (1.45, 1.3, h), at=(x, 0, h / 2), bevel=0.04, mat=m(WHITE)))

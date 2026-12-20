@@ -6,9 +6,10 @@ const MODEL := preload("res://models/horse.glb")
 const COAT := preload("res://shaders/coat.gdshader")
 
 ## stride length in m, part of the stride on the ground, reach of the hip, lift of the lower leg, bounce, pitch
-const WALK := [1.75, 0.62, 0.36, 0.75, 0.018, 0.012]
-const TROT := [2.7, 0.46, 0.46, 1.15, 0.055, 0.015]
-const GALLOP := [6.2, 0.30, 0.72, 1.45, 0.11, 0.085]
+## (a pony: short legs, short quick strides)
+const WALK := [1.25, 0.62, 0.38, 0.75, 0.016, 0.012]
+const TROT := [1.95, 0.46, 0.48, 1.15, 0.045, 0.015]
+const GALLOP := [4.6, 0.30, 0.74, 1.45, 0.09, 0.085]
 const PHASE_WALK := {"BL": 0.0, "FL": 0.25, "BR": 0.5, "FR": 0.75}
 const PHASE_TROT := {"BL": 0.0, "FL": 0.5, "BR": 0.5, "FR": 0.0}
 const PHASE_GALLOP := {"BL": 0.0, "BR": 0.13, "FL": 0.42, "FR": 0.56}
@@ -206,7 +207,7 @@ func _process(delta: float) -> void:
 	body.rotation = Vector3(-g[5] * sin(_cycle * TAU + 0.6) * _move, 0, 0.012 * wave * _move * (2.0 - _blend))
 	_lie = lerpf(_lie, rest * (1.0 - _move), 1.0 - exp(-delta * 1.8))
 	if _lie > 0.01:
-		body.position.y -= 0.60 * _lie
+		body.position.y -= 0.40 * _lie
 		body.rotation.z += 0.07 * _lie
 		for leg: String in ["FL", "FR", "BL", "BR"]:
 			var front := leg.begins_with("F")

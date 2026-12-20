@@ -1,15 +1,15 @@
 {
  "name": "stable",
- "seconds": 32.6,
+ "seconds": 38.7,
  "blender": "5.3.1",
  "size": [
-  11.6,
+  11.601,
   5.75,
-  7.261
+  7.314
  ],
  "lowest": -0.15,
- "triangles": 2512,
- "glb_bytes": 302408,
+ "triangles": 24702,
+ "glb_bytes": 880612,
  "textures": [
   {
    "name": "stable",
@@ -35,7 +35,7 @@
    "asked": [
     "#c4523d"
    ],
-   "baked": "#b04835"
+   "baked": "#b74b37"
   },
   {
    "material": "stable",
@@ -43,7 +43,7 @@
    "asked": [
     "#b9b3a6"
    ],
-   "baked": "#b1ab9e"
+   "baked": "#b2ac9f"
   },
   {
    "material": "stable",
@@ -51,7 +51,7 @@
    "asked": [
     "#6d6f78"
    ],
-   "baked": "#686a73"
+   "baked": "#686a72"
   },
   {
    "material": "stable",
@@ -59,7 +59,7 @@
    "asked": [
     "#ae4534"
    ],
-   "baked": "#8e3729"
+   "baked": "#8f3729"
   },
   {
    "material": "stable",
@@ -67,7 +67,7 @@
    "asked": [
     "#3b2a22"
    ],
-   "baked": "#2f211b"
+   "baked": "#30221b"
   },
   {
    "material": "stable",
@@ -75,7 +75,7 @@
    "asked": [
     "#f6f1e6"
    ],
-   "baked": "#d0cdc5"
+   "baked": "#d3d0c8"
   },
   {
    "material": "stable",
@@ -83,7 +83,7 @@
    "asked": [
     "#a9713f"
    ],
-   "baked": "#875931"
+   "baked": "#875930"
   },
   {
    "material": "stable",
@@ -91,7 +91,7 @@
    "asked": [
     "#e8bf55"
    ],
-   "baked": "#c19d44"
+   "baked": "#c3a046"
   }
  ],
  "parts": [
@@ -103,7 +103,7 @@
     0.0,
     0.0
    ],
-   "triangles": 2512
+   "triangles": 24702
   }
  ],
  "empties": [],
@@ -112,11 +112,12 @@
  "animations": [],
  "notes": [
   "The lowest point is 0.15 m below the ground (y = 0): raise the shapes by 0.15 m if the model stands on the floor.",
+  "The model has 24,702 triangles: set options(tris=...) to what the game can draw, such as 4,000 for a prop or 6,000 for a creature.",
   "Texture detail is 14 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
-  "Removed 1,096 faces that nothing can see; options(cull=False) keeps them."
+  "Removed 12,298 faces that nothing can see; options(cull=False) keeps them."
  ],
  "sha256": {
-  "glb": "7b7206185f6ec115f756e4723e8fda7ed7b8983d06eb86d16b90885676aef4e9",
-  "blend": "ad325280f751ee70550e4129f775f3b956000aa676a36c9a1ed359ff5be44bdd"
+  "glb": "6606f77dbc8d66f48a181f6fcd3fe5a66822a8a20a244145d2d3475cbcfcedbf",
+  "blend": "4d2006b441ad9c470641b4d1969f865baca991119fabe3d45b720fde56a60ba5"
  }
 }

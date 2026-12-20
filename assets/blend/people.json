@@ -1,15 +1,15 @@
 {
  "name": "folk",
- "seconds": 19.0,
+ "seconds": 25.2,
  "blender": "5.3.1",
  "size": [
-  0.69,
-  1.745,
-  0.69
+  1.252,
+  1.829,
+  1.252
  ],
  "lowest": 0.003,
  "triangles": 40136,
- "glb_bytes": 2374068,
+ "glb_bytes": 2374040,
  "textures": [],
  "materials": [
   {
@@ -84,7 +84,7 @@
    "parent": null,
    "pivot": [
     0.0,
-    0.74,
+    0.526,
     0.0
    ],
    "triangles": 1028
@@ -94,7 +94,7 @@
    "parent": "Hips",
    "pivot": [
     0.0,
-    0.79,
+    0.571,
     0.0
    ],
    "triangles": 2528
@@ -104,7 +104,7 @@
    "parent": "Torso",
    "pivot": [
     0.0,
-    0.79,
+    0.571,
     0.0
    ],
    "triangles": 2158
@@ -114,7 +114,7 @@
    "parent": "Torso",
    "pivot": [
     0.0,
-    0.79,
+    0.571,
     0.0
    ],
    "triangles": 444
@@ -124,7 +124,7 @@
    "parent": "Torso",
    "pivot": [
     0.0,
-    0.79,
+    0.571,
     0.0
    ],
    "triangles": 1452
@@ -134,7 +134,7 @@
    "parent": "Hips",
    "pivot": [
     0.0,
-    0.8,
+    0.58,
     0.0
    ],
    "triangles": 1280
@@ -144,8 +144,8 @@
    "parent": "Torso",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 2816
   },
@@ -154,8 +154,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.474,
-    0.14
+    1.335,
+    0.257
    ],
    "triangles": 480
   },
@@ -164,8 +164,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.526,
-    0.14
+    1.429,
+    0.257
    ],
    "triangles": 64
   },
@@ -174,8 +174,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.387,
-    0.14
+    1.177,
+    0.257
    ],
    "triangles": 104
   },
@@ -184,8 +184,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.387,
-    0.14
+    1.177,
+    0.257
    ],
    "triangles": 120
   },
@@ -194,8 +194,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 1796
   },
@@ -204,8 +204,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 2114
   },
@@ -214,8 +214,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 2736
   },
@@ -224,8 +224,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 3352
   },
@@ -234,8 +234,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 1942
   },
@@ -244,8 +244,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 1386
   },
@@ -254,8 +254,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 60
   },
@@ -264,8 +264,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 462
   },
@@ -274,8 +274,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 1014
   },
@@ -284,8 +284,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 1708
   },
@@ -294,8 +294,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    1.27,
-    -0.005
+    0.965,
+    -0.006
    ],
    "triangles": 2292
   },
@@ -303,8 +303,8 @@
    "name": "ArmL",
    "parent": "Torso",
    "pivot": [
-    0.172,
-    1.115,
+    0.211,
+    0.862,
     0.0
    ],
    "triangles": 700
@@ -313,8 +313,8 @@
    "name": "ArmL2",
    "parent": "ArmL",
    "pivot": [
-    0.196,
-    0.945,
+    0.241,
+    0.71,
     0.0
    ],
    "triangles": 928
@@ -323,8 +323,8 @@
    "name": "LegL",
    "parent": "Hips",
    "pivot": [
-    0.082,
-    0.7,
+    0.101,
+    0.5,
     0.0
    ],
    "triangles": 960
@@ -333,8 +333,8 @@
    "name": "LegL2",
    "parent": "LegL",
    "pivot": [
-    0.082,
-    0.4,
+    0.101,
+    0.304,
     0.0
    ],
    "triangles": 1812
@@ -343,8 +343,8 @@
    "name": "ArmR",
    "parent": "Torso",
    "pivot": [
-    -0.172,
-    1.115,
+    -0.211,
+    0.862,
     0.0
    ],
    "triangles": 700
@@ -353,8 +353,8 @@
    "name": "ArmR2",
    "parent": "ArmR",
    "pivot": [
-    -0.196,
-    0.945,
+    -0.241,
+    0.71,
     0.0
    ],
    "triangles": 928
@@ -363,8 +363,8 @@
    "name": "LegR",
    "parent": "Hips",
    "pivot": [
-    -0.082,
-    0.7,
+    -0.101,
+    0.5,
     0.0
    ],
    "triangles": 960
@@ -373,8 +373,8 @@
    "name": "LegR2",
    "parent": "LegR",
    "pivot": [
-    -0.082,
-    0.4,
+    -0.101,
+    0.304,
     0.0
    ],
    "triangles": 1812
@@ -385,9 +385,9 @@
    "name": "HandR",
    "parent": "ArmR2",
    "position": [
-    -0.196,
-    0.72,
-    0.02
+    -0.241,
+    0.508,
+    0.026
    ]
   }
  ],
@@ -395,12 +395,11 @@
  "tile": null,
  "animations": [],
  "notes": [
-  "The pivot of Scarf is 0.29 m outside the part: a part turns about its pivot, so put it at the joint, hinge, or base.",
-  "The pivot of Moustache is 0.19 m outside the part: a part turns about its pivot, so put it at the joint, hinge, or base.",
+  "The pivot of Moustache is 0.34 m outside the part: a part turns about its pivot, so put it at the joint, hinge, or base.",
   "The model has 40,136 triangles: set options(tris=...) to what the game can draw, such as 4,000 for a prop or 6,000 for a creature."
  ],
  "sha256": {
-  "glb": "8c33d7e42bb695bc533f3247f3ba3d9ae75f5336669f0d8452e1f3350668679f",
-  "blend": "09d62a06c89d309c67df5c94a9f78dd1d1e24b947a9863b7f2cf1edf5c8d5d86"
+  "glb": "80f5de7ae32d8c53678eb8d76d86bbae6fa4aa0f5e5edecacd79aadd2a53111f",
+  "blend": "ec6c83fda48ae03648fca4bd42ee7392291a0d9b6505fcdd7441290879e4b6bc"
  }
 }

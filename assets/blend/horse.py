@@ -98,20 +98,105 @@ for s in (1, -1):
     br.append(tube('cheek', [(s * 0.122, -0.99, 1.99), (s * 0.128, -1.12, 1.87), (s * 0.095, -1.29, 1.69), (s * 0.085, -1.40, 1.56)], 0.011, sides=8, mat=LEATHER))
 bridle = join('Bridle', br)
 
-part(body, (0, 0, 1.2))
-part(neck, (0, -0.48, 1.32), body)
-part(head, (0, -0.95, 2.0), neck)
-part(blaze, (0, -0.95, 2.0), head)
-part(bridle, (0, -0.95, 2.0), head)
-part(ears[0], (0.065, -0.935, 2.10), head)
-part(ears[1], (-0.065, -0.935, 2.10), head)
-part(tail, (0, 0.80, 1.36), body)
-part(tail2, (0, 1.0, 1.07), tail)
-part(saddle, (0, 0, 1.2), body)
+# --- pony proportions -------------------------------------------------------------
+# Short sturdy legs, a round barrel, a short thick neck and a big friendly head. The horse above
+# is bent into the pony here, so every part keeps its name and joint.
+BODY_Z = 0.80                # middle of the barrel, from 1.2
+LEG_Z = (BODY_Z - 0.1) / 1.1
+
+
+def body_fn(p):
+    q = p.copy()
+    q[:, 0] *= 1.14
+    q[:, 1] *= 0.86
+    q[:, 2] = BODY_Z + (p[:, 2] - 1.2) * 1.06
+    return q
+
+
+def leg_fn(cy):
+    def f(p):
+        q = p.copy()
+        sx = np.sign(p[:, 0].mean())
+        q[:, 0] = sx * 0.165 * 1.14 + (p[:, 0] - sx * 0.165) * 1.22
+        q[:, 1] = cy * 0.86 + (p[:, 1] - cy) * 1.22
+        q[:, 2] = np.where(p[:, 2] < 0.1, p[:, 2], 0.1 + (p[:, 2] - 0.1) * LEG_Z)
+        return q
+    return f
+
+
+def one(fn, pt):
+    return tuple(float(v) for v in fn(np.array([pt], dtype=float))[0])
+
+
+N0 = np.array([0.0, -0.48, 1.32])
+N0_ = np.array(one(body_fn, N0))
+H0 = np.array([0.0, -0.95, 2.0])
+AXIS = (H0 - N0)[1:] / np.linalg.norm((H0 - N0)[1:])
+
+
+def neck_fn(p):
+    v = p[:, 1:] - N0[1:]
+    along = v @ AXIS
+    perp = v - np.outer(along, AXIS)
+    w = np.outer(along * 0.66, AXIS) + perp * 1.14
+    q = p.copy()
+    q[:, 0] = p[:, 0] * 1.16
+    q[:, 1:] = N0_[1:] + w
+    return q
+
+
+H0_ = np.array(one(neck_fn, H0))
+
+
+FACE = np.array([-0.55, -0.51]) / np.linalg.norm([-0.55, -0.51])   # forehead to muzzle
+
+
+def head_fn(p):
+    """A big round head with a short muzzle."""
+    v = p[:, 1:] - H0[1:]
+    along = v @ FACE
+    perp = v - np.outer(along, FACE)
+    q = p.copy()
+    q[:, 0] = p[:, 0] * 1.4
+    q[:, 1:] = H0_[1:] + np.outer(along * 0.98, FACE) + perp * 1.4
+    return q
+
+
+T0 = np.array([0.0, 0.80, 1.36])
+T0_ = np.array(one(body_fn, T0))
+
+
+def tail_fn(p):
+    return T0_ + (p - T0) * 0.86
+
+
+warp(body, body_fn)
+warp(saddle, body_fn)
+warp(neck, neck_fn)
+for o in [head, blaze, bridle] + ears:
+    warp(o, head_fn)
+warp(tail, tail_fn)
+warp(tail2, tail_fn)
 for s, fu, fl, bu, bl in parts:
-    part(fu, (s * 0.165, -0.47, 1.12), body)
-    part(fl, (s * 0.165, -0.49, 0.58), fu)
-    part(bu, (s * 0.165, 0.53, 1.14), body)
-    part(bl, (s * 0.165, 0.67, 0.62), bu)
-empty('Seat', (0, 0.02, 1.58), body)
-empty('Mouth', (0, -1.50, 1.48), head)
+    warp(fu, leg_fn(-0.48))
+    warp(fl, leg_fn(-0.48))
+    warp(bu, leg_fn(0.60))
+    warp(bl, leg_fn(0.60))
+
+part(body, one(body_fn, (0, 0, 1.2)))
+part(neck, tuple(N0_), body)
+part(head, tuple(H0_), neck)
+part(blaze, tuple(H0_), head)
+part(bridle, tuple(H0_), head)
+part(ears[0], one(head_fn, (0.065, -0.935, 2.10)), head)
+part(ears[1], one(head_fn, (-0.065, -0.935, 2.10)), head)
+part(tail, tuple(T0_), body)
+part(tail2, one(tail_fn, (0, 1.0, 1.07)), tail)
+part(saddle, one(body_fn, (0, 0, 1.2)), body)
+for s, fu, fl, bu, bl in parts:
+    part(fu, one(leg_fn(-0.48), (s * 0.165, -0.47, 1.12)), body)
+    part(fl, one(leg_fn(-0.48), (s * 0.165, -0.49, 0.58)), fu)
+    part(bu, one(leg_fn(0.60), (s * 0.165, 0.53, 1.14)), body)
+    part(bl, one(leg_fn(0.60), (s * 0.165, 0.67, 0.62)), bu)
+empty('Seat', one(body_fn, (0, 0.02, 1.58)), body)
+empty('Mouth', one(head_fn, (0, -1.50, 1.48)), head)

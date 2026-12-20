@@ -84,7 +84,7 @@ class MapView:
 	const W := 376.0
 	const H := 446.0
 	const SCALE := 1.2
-	const SPOTS := {"valley": Vector2(-38, -8), "village": Vector2(58, 22), "sunny": Vector2(-14, 106), "lake": Vector2(118, 72), "island": Vector2(118, 119), "silver": Vector2(104, -195), "frost": Vector2(-21, -195), "arena": Vector2(233, -92), "ranch": Vector2(233, 6)}
+	const SPOTS := {"valley": Vector2(-38, -8), "village": Vector2(40, 18), "sunny": Vector2(-14, 106), "lake": Vector2(118, 72), "island": Vector2(118, 119), "silver": Vector2(104, -195), "frost": Vector2(-21, -195), "arena": Vector2(233, -92), "ranch": Vector2(233, 6)}
 	static var _picture: ImageTexture
 	var me := Vector2.ZERO
 
@@ -150,8 +150,9 @@ func seeds() -> void:
 	var p := WasdUi.panel("Hannas Feldladen")
 	var goods := [["seed_wheat", 5, 45], ["seed_sunflower", 3, 54], ["seed_strawberry", 3, 75], ["seed_pumpkin", 3, 105], ["honey", 1, 60], ["hay", 10, 50]]
 	var fill := func() -> void:
+		p.text("Du hast %d Münzen." % Game.coins, "purse")
 		for g: Array in goods:
-			p.item(g[0], "%s, %d Stück" % [item_name(g[0]), g[1]], g[2], "sprout" if (g[0] as String).begins_with("seed_") else Critters.ITEMS[g[0]][1]).disabled = Game.coins < g[2]
+			p.item(g[0], "%s, %d Stück  (du hast %d)" % [item_name(g[0]), g[1], Game.count(g[0])], g[2], "sprout" if (g[0] as String).begins_with("seed_") else Critters.ITEMS[g[0]][1]).disabled = Game.coins < g[2]
 	fill.call()
 	p.button("close", "Auf Wiedersehen", "quiet")
 	p.back = "close"
@@ -165,6 +166,7 @@ func seeds() -> void:
 			if g[0] == id and Game.pay(g[2]):
 				Game.add_item(id, g[1])
 				Sfx.play("coins")
+				WasdUi.toast("+%d %s, noch %d Münzen" % [g[1], item_name(id), Game.coins], {"icon": "coins"})
 		fill.call()
 	WasdUi.close(p)
 	world.menu_closed()

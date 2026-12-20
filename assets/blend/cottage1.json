@@ -1,15 +1,15 @@
 {
  "name": "cottage1",
- "seconds": 38.0,
+ "seconds": 43.0,
  "blender": "5.3.1",
  "size": [
   5.8,
   6.19,
-  6.037
+  6.076
  ],
  "lowest": -0.15,
- "triangles": 2666,
- "glb_bytes": 419120,
+ "triangles": 15488,
+ "glb_bytes": 772172,
  "textures": [
   {
    "name": "cottage1",
@@ -39,7 +39,7 @@
    "asked": [
     "#f0d2b8"
    ],
-   "baked": "#d1b79f"
+   "baked": "#d4baa2"
   },
   {
    "material": "cottage1",
@@ -55,7 +55,7 @@
    "asked": [
     "#d9694a"
    ],
-   "baked": "#c75e42"
+   "baked": "#c85f42"
   },
   {
    "material": "cottage1",
@@ -63,7 +63,7 @@
    "asked": [
     "#a9713f"
    ],
-   "baked": "#946338"
+   "baked": "#926136"
   },
   {
    "material": "cottage1",
@@ -71,7 +71,7 @@
    "asked": [
     "#4f7f8f"
    ],
-   "baked": "#426977"
+   "baked": "#426a78"
   },
   {
    "material": "cottage1",
@@ -79,7 +79,7 @@
    "asked": [
     "#f6f1e6"
    ],
-   "baked": "#c7c4bc"
+   "baked": "#ccc9c1"
   },
   {
    "material": "cottage1",
@@ -87,7 +87,7 @@
    "asked": [
     "#e3b54a"
    ],
-   "baked": "#c59a3d"
+   "baked": "#cba040"
   },
   {
    "material": "cottage1",
@@ -95,7 +95,7 @@
    "asked": [
     "#b98a72"
    ],
-   "baked": "#a47a65"
+   "baked": "#a37964"
   },
   {
    "material": "cottage1",
@@ -103,7 +103,7 @@
    "asked": [
     "#8f8a80"
    ],
-   "baked": "#8b867d"
+   "baked": "#8a857b"
   },
   {
    "material": "cottage1",
@@ -111,7 +111,7 @@
    "asked": [
     "#e8734f"
    ],
-   "baked": "#bb5b3e"
+   "baked": "#be5d40"
   },
   {
    "material": "cottage1",
@@ -119,7 +119,7 @@
    "asked": [
     "#f5c84c"
    ],
-   "baked": "#c29f3b"
+   "baked": "#c29e3b"
   },
   {
    "material": "cottage1",
@@ -127,7 +127,7 @@
    "asked": [
     "#f3f0ea"
    ],
-   "baked": "#bcbab5"
+   "baked": "#c0beb9"
   }
  ],
  "parts": [
@@ -139,7 +139,7 @@
     0.0,
     0.0
    ],
-   "triangles": 2666
+   "triangles": 15488
   }
  ],
  "empties": [
@@ -159,10 +159,10 @@
  "notes": [
   "The lowest point is 0.15 m below the ground (y = 0): raise the shapes by 0.15 m if the model stands on the floor.",
   "Texture detail is 17 px/m, under the 40 asked, because the atlas is at its largest (512 px). That suits a piece seen from a few meters; for more, build large plain parts as models of their own.",
-  "Removed 1,312 faces that nothing can see; options(cull=False) keeps them."
+  "Removed 7,421 faces that nothing can see; options(cull=False) keeps them."
  ],
  "sha256": {
-  "glb": "d25aa4fb1c051d676bc82adefc8814b2054d83e6099eb99d905747365eb1bfd7",
-  "blend": "2b2627b34b86f8a71f44e7aff103e27308851787a18edc972b22989269b3cb5d"
+  "glb": "3b052f8ca7600097283ea5265a8b89eeba8a7dd1dd6fd4e49871bb1425758f50",
+  "blend": "6ec357db7c7d875869a78d9d6ace84615eb5b072279f62048bd3f73abece80c1"
  }
 }

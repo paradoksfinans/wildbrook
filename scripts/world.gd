@@ -299,11 +299,11 @@ func menu_closed() -> void:
 func _cast() -> void:
 	_person("frieda", Vector3(-34.2, 0, -2.2), -50, {"skin": Color("eebf9f"), "shirt": Color("f3e6d4"), "vest": Color("7d5a9c"), "pants": Color("6a4d86"), "hair": Color("d9d4cf"),
 		"band": Color("f0b93e"), "style": "Bun", "wear": "", "on": ["VestPart", "Scarf", "Skirt", "Glasses"], "size": 0.96})
-	_person("bruno", Vector3(31.5, 0, -9.4), 25, {"skin": Color("d79a72"), "shirt": Color("5d8f63"), "pants": Color("6b5138"), "hair": Color("3a2a22"),
+	_person("bruno", Land.vil3(31.5, -9.4), 25, {"skin": Color("d79a72"), "shirt": Color("5d8f63"), "pants": Color("6b5138"), "hair": Color("3a2a22"),
 		"hat": Color("7c5a3c"), "band": Color("c4523d"), "apron": Color("f5ead2"), "style": "Short", "wear": "cap", "on": ["Apron", "Moustache"], "size": 1.07})
-	_person("alma", Vector3(57.2, 0, -5.2), -60, {"skin": Color("9a6648"), "shirt": Color("e2795a"), "vest": Color("3f6f86"), "pants": Color("6d5138"), "hair": Color("2a1d1a"),
+	_person("alma", Land.vil3(57.2, -5.2), -60, {"skin": Color("9a6648"), "shirt": Color("e2795a"), "vest": Color("3f6f86"), "pants": Color("6d5138"), "hair": Color("2a1d1a"),
 		"hat": Color("c08a4e"), "band": Color("f3e3c3"), "style": "Braids", "wear": "hat", "on": ["VestPart", "Scarf"]})
-	_person("jonas", Vector3(70.0, 0, -55.0), 20, {"skin": Color("f3c6a3"), "shirt": Color("f3e9d4"), "vest": Color("c4523d"), "pants": Color("4b5568"), "hair": Color("c9773a"),
+	_person("jonas", Vector3(30.5, 0, -17.0), -20, {"skin": Color("f3c6a3"), "shirt": Color("f3e9d4"), "vest": Color("c4523d"), "pants": Color("4b5568"), "hair": Color("c9773a"),
 		"hat": Color("5a6b82"), "band": Color("3f6f86"), "style": "Short", "wear": "cap", "on": ["VestPart", "Scarf", "Beard"], "size": 1.03})
 	_thing(_people["frieda"], 3.2, "Mit Frieda sprechen", _talk_frieda)
 	_thing(_people["bruno"], 3.2, "Futterladen", func() -> void: _hello("bruno", life.menus.shop))
@@ -316,9 +316,9 @@ func _cast() -> void:
 	for c: Array in scenery.carrots:
 		_thing(c[0], 1.5, "Möhre ernten", _pick.bind(c, "carrot", 1), func() -> bool: return _ripe(c[1]))
 	# villagers who just live here
-	_person("v1", Vector3(44.5, 0, 4.6), 200, {"shirt": Color("7fb3c4"), "pants": Color("d98a6a"), "skin": Color("f0c09a"), "hair": Color("c99a55"), "band": Color("f3e3c3"), "style": "Bob", "wear": "", "on": ["Skirt", "Scarf"], "size": 0.98})
-	_person("v2", Vector3(38.6, 0, -3.8), 130, {"shirt": Color("c98d3e"), "pants": Color("5d5348"), "skin": Color("b07a56"), "hair": Color("efe9e0"), "hat": Color("a9855a"), "band": Color("5d7f52"), "style": "Short", "wear": "hat", "on": ["Beard"], "size": 0.97})
-	_person("v3", Vector3(45.6, 0, 4.0), -60, {"shirt": Color("8fbf6a"), "pants": Color("4b5568"), "skin": Color("f3c6a3"), "hair": Color("8a4a2c"), "style": "Short", "wear": "", "on": [], "size": 0.74})
+	_person("v1", Land.vil3(44.5, 4.6), 200, {"shirt": Color("7fb3c4"), "pants": Color("d98a6a"), "skin": Color("f0c09a"), "hair": Color("c99a55"), "band": Color("f3e3c3"), "style": "Bob", "wear": "", "on": ["Skirt", "Scarf"], "size": 0.98})
+	_person("v2", Land.vil3(38.6, -3.8), 130, {"shirt": Color("c98d3e"), "pants": Color("5d5348"), "skin": Color("b07a56"), "hair": Color("efe9e0"), "hat": Color("a9855a"), "band": Color("5d7f52"), "style": "Short", "wear": "hat", "on": ["Beard"], "size": 0.97})
+	_person("v3", Land.vil3(45.6, 4.0), -60, {"shirt": Color("8fbf6a"), "pants": Color("4b5568"), "skin": Color("f3c6a3"), "hair": Color("8a4a2c"), "style": "Short", "wear": "", "on": [], "size": 0.74})
 
 func _person(id: String, at: Vector3, turn: float, clothes: Dictionary) -> void:
 	var p := Person.new()
@@ -411,11 +411,16 @@ func _find_near() -> Dictionary:
 		return {"text": "Absteigen", "act": player.dismount}
 	var best := {}
 	var best_d := 99.0
+	# of several horses around, the one the player faces is meant, even a little farther away
+	var ahead := player.facing()
 	for h in horses:
 		var d := h.position.distance_to(player.position)
-		if d < 2.9 * maxf(h.visual.size, 0.7) and d < best_d:
-			best_d = d
-			best = {"text": h.data.name, "act": talk_to_horse.bind(h)}
+		var to := h.position - player.position
+		to.y = 0.0
+		var aim := d * (1.0 + 0.7 * (1.0 - ahead.dot(to.normalized()))) if to.length() > 0.3 else d
+		if d < 2.9 * maxf(h.visual.size, 0.7) and aim < best_d:
+			best_d = aim
+			best = {"text": h.data.name, "act": talk_to_horse.bind(h), "icon": "hand-heart"}
 	for t: Dictionary in _things:
 		var at: Vector3 = t.at if t.at is Vector3 else (t.at as Node3D).position
 		var d := Vector2(at.x - player.position.x, at.z - player.position.z).length()
@@ -880,7 +885,7 @@ func _place_camera(delta: float) -> void:
 	var shift := 0.0
 	if player.horse != null:
 		at.y += 0.7
-		dist += player.velocity * 0.28
+		dist += player.velocity * 0.22
 		pitch *= 0.82
 	if _focus != null and is_instance_valid(_focus):
 		at = (_focus.global_position + player.position) * 0.5 + Vector3(0, 1.2, 0)
@@ -893,7 +898,7 @@ func _place_camera(delta: float) -> void:
 	camera.position = camera.position.lerp(want, 1.0 - exp(-delta * 8.0)) if camera.position.distance_to(want) < 40.0 else want
 	camera.look_at(_aim + camera.global_basis.x * 0.0)
 	camera.h_offset = lerpf(camera.h_offset, shift, 1.0)
-	camera.fov = lerpf(camera.fov, 42.0 + (clampf(player.velocity - 6.0, 0.0, 6.0) * 1.4 if player.horse != null else 0.0), 1.0 - exp(-delta * 4.0))
+	camera.fov = lerpf(camera.fov, 42.0 + (clampf(player.velocity - 7.5, 0.0, 7.5) * 1.1 if player.horse != null else 0.0), 1.0 - exp(-delta * 4.0))
 
 
 # --- small life ---------------------------------------------------------------

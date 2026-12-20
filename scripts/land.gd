@@ -14,7 +14,7 @@ const PLAY := Rect2(-72.0, -140.0, 250.0, 192.0)
 ## The regions of the world. Each lies behind a gate until it is opened: gate [x, z, turn], spot: where the map drops you.
 const AREAS := {
 	"valley": {"name": "Wildbrook-Tal", "rect": Rect2(-72, -140, 250, 192), "spot": Vector2(-33, 3)},
-	"village": {"name": "Wildbrook", "rect": Rect2(0, 0, 0, 0), "spot": Vector2(37, 1)},
+	"village": {"name": "Wildbrook", "rect": Rect2(0, 0, 0, 0), "spot": Vector2(22.4, 0.7)},
 	"sunny": {"name": "Sonnenfelder", "rect": Rect2(-72, 52, 130, 110), "spot": Vector2(-12, 62), "gate": [-12, 52, 0]},
 	"lake": {"name": "Kristallsee", "rect": Rect2(58, 52, 120, 130), "spot": Vector2(92, 62), "gate": [90, 52, 0]},
 	"island": {"name": "Paradiesinsel", "rect": Rect2(0, 0, 0, 0), "spot": Vector2(107, 118)},
@@ -34,7 +34,11 @@ const PADDOCK := Rect2(-50.0, 9.0, 32.0, 23.0)
 const GATE_X := -32.0
 const POND := Vector2(-62.0, -6.0)
 const POND_R := 8.0
-const PLAZA := Vector2(42.0, 0.0)
+const PLAZA := Vector2(26.0, 0.0)                     # the fountain in the middle of the village
+## The village was once built wider around this point. vil() draws a spot of that plan into the compact village:
+## the middle moves west toward the farm and all around it closes in. Far from it, nothing moves.
+const OLD_PLAZA := Vector2(42.0, 0.0)
+const SQUEEZE := 0.72
 const PASTURE := Rect2(-47.0, -50.0, 26.0, 24.0)
 const PASTURE_GATE_X := -30.0
 const FIELD := Rect2(-68.5, 9.5, 13.0, 14.0)
@@ -104,6 +108,18 @@ static func build() -> void:
 		for i in _nx:
 			_heights[j * _nx + i] = _shape(X0 + i * CELL, Z0 + j * CELL)
 	_paint_mask()
+
+
+static func vil(x: float, z: float) -> Vector2:
+	var p := Vector2(x, z)
+	var d := p - OLD_PLAZA
+	return p.lerp(PLAZA + d * SQUEEZE, 1.0 - smoothstep(30.0, 50.0, d.length()))
+
+
+## vil() for a point on the ground.
+static func vil3(x: float, z: float) -> Vector3:
+	var p := vil(x, z)
+	return Vector3(p.x, 0.0, p.y)
 
 
 static func brook_x(z: float) -> float:
@@ -206,8 +222,6 @@ static func floor_at(x: float, z: float) -> float:
 
 
 static func on_pier(x: float, z: float) -> bool:
-	if x < 60.0 or z < 60.0:
-		return false
 	for b: Array in piers:
 		var q: Vector2 = (b[0] as Transform2D) * Vector2(x, z)
 		if absf(q.x) < b[1].x and absf(q.y) < b[1].y:
@@ -216,7 +230,7 @@ static func on_pier(x: float, z: float) -> bool:
 
 
 static func add_pier(x: float, z: float, turn: float) -> void:
-	piers.append([Transform2D(-turn, Vector2(x, z)).affine_inverse(), Vector2(0.75, 1.85)])
+	piers.append([Transform2D(-turn, Vector2(x, z)).affine_inverse(), Vector2(0.75, 1.55)])
 
 
 static func walkable(x: float, z: float) -> bool:
@@ -246,7 +260,7 @@ static func area_at(x: float, z: float) -> String:
 		return "island"
 	for id: String in AREAS:
 		if (AREAS[id].rect as Rect2).has_point(p):
-			return "village" if id == "valley" and p.distance_to(PLAZA) < 36.0 else id
+			return "village" if id == "valley" and p.distance_to(PLAZA) < 28.0 else id
 	return "valley"
 
 
@@ -352,8 +366,8 @@ static func _paint_mask() -> void:
 		var half: float = path[0]
 		var pts: Array = path[1]
 		for k in pts.size() - 1:
-			_stroke(pts[k], pts[k + 1], half, step)
-	_dab(PLAZA, 8.5, step, 0)
+			_stroke(vil(pts[k].x, pts[k].y), vil(pts[k + 1].x, pts[k + 1].y), half, step)
+	_dab(PLAZA, 7.5, step, 0)
 	_dab(Vector2(-39, -6), 3.6, step, 0)
 	_dab(Vector2(-20, -8), 4.6, step, 0)
 	_dab(Vector2(72, -57), 4.0, step, 0)

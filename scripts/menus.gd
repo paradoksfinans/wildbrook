@@ -405,9 +405,11 @@ func breeding_book(si: int, di: int) -> void:
 		var nm := _label(h.name)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		w.add_child(nm)
-		var st := _label("%s · %d" % [sex_name(h), Genetics.breeding_value(h)], "MutedLabel")
-		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		w.add_child(st)
+		var line := _row(6)
+		line.alignment = BoxContainer.ALIGNMENT_CENTER
+		line.add_child(_label("%s · %d ·" % [sex_name(h), Genetics.breeding_value(h)], "MutedLabel"))
+		line.add_child(_rarity(Genetics.look_of(h.genes)))
+		w.add_child(line)
 		r.add_child(w)
 		var n := _button("", "chevron-right", "quiet", step.bind(1))
 		n.disabled = not many
@@ -432,8 +434,12 @@ func breeding_book(si: int, di: int) -> void:
 	for c: Array in f.coats.slice(0, 3):
 		coats.append("%s %d %%" % c)
 	right.add_child(_label("Fell: " + ", ".join(coats), "", 430))
-	var rare: int = f.rarity[2] + f.rarity[3] + f.rarity[4] + f.rarity[5]
-	right.add_child(_label("Chance auf selten oder besser: %d %%" % rare))
+	var order := range(6).filter(func(r: int) -> bool: return f.rarity[r] > 0)
+	order.sort_custom(func(a: int, b: int) -> bool: return f.rarity[a] > f.rarity[b])
+	var tiers: Array[String] = []
+	for r: int in order.slice(0, 3):
+		tiers.append("%s %d %%" % [Genetics.RARITY[r], f.rarity[r]])
+	right.add_child(_label("Seltenheit: " + ", ".join(tiers), "", 430))
 	if kin > 0.0:
 		right.add_child(_label("Verwandt zu %d %%. Robustheit und Nervenstärke leiden." % roundi(kin * 100.0), "WarnLabel", 430))
 	var why := Game.can_breed(dam)
@@ -544,6 +550,7 @@ func birth(h: Dictionary) -> void:
 func feed_shop() -> void:
 	var p := WasdUi.panel("Brunos Futterladen")
 	var fill := func() -> void:
+		p.text("Du hast %d Münzen." % Game.coins, "purse")
 		p.item("hay", "Heu, 5 Ballen", 30, "wheat").disabled = Game.coins < 30
 		p.item("carrot", "Möhren, 3 Stück", 24, "carrot").disabled = Game.coins < 24
 		p.item("sell_carrot", "Möhren verkaufen (%d)" % Game.items.carrot, "+%d" % (Game.items.carrot * 6), "coins").disabled = Game.items.carrot <= 0

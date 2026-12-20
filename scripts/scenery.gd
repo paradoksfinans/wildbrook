@@ -189,10 +189,10 @@ func _farm() -> void:
 	Land.add_box(-24.0, 11.2, 2.3, 0.9)
 	place("rack", -43.5, 12.2, 8)
 	Land.add_box(-43.5, 12.2, 2.1, 1.1)
-	# carrots in raised beds
+	# carrots in raised beds, clear of the pond's bank
 	for row in 2:
 		for k in 2:
-			var bx := -54.6 + k * 3.6
+			var bx := -51.4 + k * 3.6
 			var bz := -4.4 + row * 2.6
 			place("bed", bx, bz)
 			Land.add_box(bx, bz, 3.0, 1.1)
@@ -326,47 +326,45 @@ func _whisperwood() -> void:
 
 
 func _village() -> void:
+	# the village stands close around its fountain: every spot below is drawn in by Land.vil()
 	# notes of the villagers, and Greta's stall with her animals
-	place("board", 46.0, -6.4, -8)
-	Land.add_box(46.0, -6.4, 1.9, 0.3, deg_to_rad(-8))
-	place("stall", 53.4, 8.6, 205)
-	Land.add_box(53.4, 8.6, 3.0, 1.6, deg_to_rad(205))
+	_vput("board", 46.0, -6.4, -8, Vector2(1.9, 0.3))
+	_vput("stall", 53.4, 8.6, 205, Vector2(3.0, 1.6))
 	for p: Array in [[56.0, 7.6, 205], [57.8, 6.75, 205]]:
-		place("fence", p[0], p[1], p[2])
-		Land.add_box(p[0], p[1], 2.0, 0.25, deg_to_rad(p[2]))
-	place("haybale", 58.6, 9.2, 60)
-	Land.add_circle(58.6, 9.2, 0.75)
+		_vput("fence", p[0], p[1], p[2], Vector2(2.0, 0.25))
+	_vput("haybale", 58.6, 9.2, 60, Vector2.ZERO, 0.75)
 	place("fountain", Land.PLAZA.x, Land.PLAZA.y)
 	Land.add_circle(Land.PLAZA.x, Land.PLAZA.y, 2.3)
 	for h: Array in [["cottage3", 29, -14, 25], ["cottage0", 58.5, -14.5, -20], ["cottage1", 72, 4.0, -70], ["cottage2", 40.5, 27, 180], ["cottage0", 26.5, 15, 130], ["cottage1", 57, 17, 215]]:
-		place(h[0], h[1], h[2], h[3])
-		Land.add_box(h[1], h[2], 6.2, 5.2, deg_to_rad(h[3]))
-	place("stall", 50.5, -7.0, -25)
-	Land.add_box(50.5, -7.0, 3.0, 1.6, deg_to_rad(-25))
+		_vput(h[0], h[1], h[2], h[3], Vector2(6.2, 5.2))
+	_vput("stall", 50.5, -7.0, -25, Vector2(3.0, 1.6))
 	for b: Array in [[38.0, 6.2, 200], [47.0, 6.0, 160], [36.2, -4.4, 60]]:
-		place("bench", b[0], b[1], b[2])
-		Land.add_circle(b[0], b[1], 0.7)
+		_vput("bench", b[0], b[1], b[2], Vector2.ZERO, 0.7)
 	for c: Array in [[32.6, -11.0, 10], [33.6, -11.4, 60], [53.2, -7.6, 20]]:
-		place("crate", c[0], c[1], c[2])
-		Land.add_circle(c[0], c[1], 0.5)
-	place("bunting", 42, -9.5, 0)
-	place("bunting", 33.2, 6.2, 60)
-	place("sign", 45.8, -11.5, 80)
+		_vput("crate", c[0], c[1], c[2], Vector2.ZERO, 0.5)
+	_vput("bunting", 42, -9.5, 0)
+	_vput("bunting", 33.2, 6.2, 60)
+	_vput("sign", 45.8, -11.5, 80)
 	# a small show ring at the breeder's
 	for i in 8:
 		var fx := 60.0 + (i % 4) * 2.0
-		place("fence", fx, -2.5 if i < 4 else -6.5)
-		Land.add_box(fx, -2.5 if i < 4 else -6.5, 2.0, 0.25)
+		_vput("fence", fx, -2.5 if i < 4 else -6.5, 0, Vector2(2.0, 0.25))
 	for zz: float in [-3.5, -5.5]:
-		place("fence", 67.0, zz, 90)
-		Land.add_box(67.0, zz, 0.25, 2.0)
-	_lamp(36.0, 3.2)
-	_lamp(48.5, 3.4)
-	_lamp(40.6, -7.2)
-	_lamp(21.0, -1.6)
-	_lamp(45.0, -21.0)
-	_lamp(64.0, -42.0)
+		_vput("fence", 67.0, zz, 90, Vector2(2.0, 0.25))
+	for l: Vector2 in [Vector2(36.0, 3.2), Vector2(48.5, 3.4), Vector2(40.6, -7.2), Vector2(21.0, -1.6), Vector2(45.0, -21.0), Vector2(64.0, -42.0)]:
+		var at := Land.vil(l.x, l.y)
+		_lamp(at.x, at.y)
 
+
+## Places a model of the village plan where vil() puts it, with a box (size along and across) or a circle that blocks the way.
+func _vput(id: String, x: float, z: float, turn := 0.0, box := Vector2.ZERO, round := 0.0) -> Node3D:
+	var at := Land.vil(x, z)
+	var n := place(id, at.x, at.y, turn)
+	if box != Vector2.ZERO:
+		Land.add_box(at.x, at.y, box.x, box.y, deg_to_rad(turn))
+	if round > 0.0:
+		Land.add_circle(at.x, at.y, round)
+	return n
 
 func _track() -> void:
 	var step := 3.0

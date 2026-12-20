@@ -4,7 +4,7 @@ extends Node3D
 
 const MODEL := preload("res://models/folk.glb")
 
-enum Pose { STAND, RIDE, CARE, CHEER }
+enum Pose { STAND, RIDE, CARE, CHEER, CHOP }
 
 var speed := 0.0
 var pose := Pose.STAND
@@ -43,6 +43,7 @@ func _build() -> void:
 		parts[str(n.name)] = n
 		_rot[str(n.name)] = Vector3.ZERO
 	_hip = (parts["Hips"] as Node3D).position.y
+	_brow = (parts["Brows"] as Node3D).position.y
 	dress({})
 
 
@@ -101,8 +102,8 @@ func _process(delta: float) -> void:
 	_t += delta
 	var v := absf(speed)
 	_move = move_toward(_move, 1.0 if v > 0.1 else 0.0, delta * 6.0)
-	_run = move_toward(_run, 1.0 if v > 3.0 else 0.0, delta * 4.0)
-	_cycle = fposmod(_cycle + v / lerpf(1.5, 2.7, _run) * delta, 1.0)
+	_run = move_toward(_run, 1.0 if v > 5.6 else 0.0, delta * 4.0)
+	_cycle = fposmod(_cycle + v / lerpf(1.75, 2.9, _run) * delta, 1.0)
 	if int(_cycle * 2.0) != _half:
 		_half = int(_cycle * 2.0)
 		if _move > 0.5 and step.is_valid():
@@ -137,6 +138,21 @@ func _process(delta: float) -> void:
 			for s: String in ["L", "R"]:
 				_aim("Leg" + s, Vector3(-0.12 if s == "L" else 0.12, 0, 0), k)
 				_aim("Leg" + s + "2", Vector3(0.1, 0, 0), k)
+		Pose.CHOP:
+			# both hands on the axe: up over the head, then a quick blow down to the log
+			swing += delta
+			var c := fposmod(swing / 0.45, 1.0)
+			var up := smoothstep(0.0, 0.55, c) * (1.0 - smoothstep(0.6, 0.72, c))
+			var kk := 1.0 - exp(-delta * 30.0)
+			hips.position = Vector3(0, _hip - 0.03 * (1.0 - up), 0)
+			_aim("Torso", Vector3(0.45 - 0.55 * up, 0, 0), kk)
+			_aim("Head", Vector3(-0.2 + 0.15 * up, 0, 0), kk)
+			for s: String in ["L", "R"]:
+				var o := 1.0 if s == "L" else -1.0
+				_aim("Arm" + s, Vector3(lerpf(-0.75, -3.05, up), 0, -0.3 * o), kk)
+				_aim("Arm" + s + "2", Vector3(lerpf(-0.1, -0.35, up), 0, 0), kk)
+				_aim("Leg" + s, Vector3(-0.1 if s == "L" else 0.12, 0, 0.1 * o), k)
+				_aim("Leg" + s + "2", Vector3(0.15, 0, 0), k)
 		Pose.CHEER:
 			var j := absf(sin(_t * 5.0))
 			hips.position = Vector3(0, _hip + 0.09 * j, 0)
@@ -190,7 +206,7 @@ func _face(delta: float) -> void:
 	if look_to != null and is_instance_valid(look_to) and look_to.is_inside_tree():
 		var at := global_transform.affine_inverse() * (look_to.global_position + Vector3(0, 1.2, 0))
 		if Vector2(at.x, at.z).length() < 7.0 and at.z > -0.3:
-			want = Vector2(clampf(atan2(at.x, maxf(at.z, 0.05)), -0.9, 0.9), clampf(-atan2(at.y - 1.35, maxf(Vector2(at.x, at.z).length(), 0.5)), -0.35, 0.35))
+			want = Vector2(clampf(atan2(at.x, maxf(at.z, 0.05)), -0.9, 0.9), clampf(-atan2(at.y - 1.25, maxf(Vector2(at.x, at.z).length(), 0.5)), -0.35, 0.35))
 	_gaze = _gaze.lerp(want, 1.0 - exp(-delta * 5.0))
 	if talking <= 0.0 and (parts["Talk"] as Node3D).visible:
 		(parts["Talk"] as Node3D).visible = false
@@ -204,4 +220,46 @@ func _face(delta: float) -> void:
 		(parts["Brows"] as Node3D).position.y = _brow + 0.008 * maxf(sin(_t * 2.1), 0.0)
 
 
-var _brow := 1.526 - 1.27
+var _brow := 0.256
+var swing := 0.0             # seconds into chopping wood
+var _axe: Node3D
+
+
+## An axe in the right hand, for chopping wood.
+func hold_axe(on: bool) -> void:
+	_build()
+	if on and _axe == null:
+		_axe = Node3D.new()
+		var wood := HorseVisual._paint(Color("b98a55"), 0.85)
+		var steel := HorseVisual._paint(Color("a7b0ba"), 0.4)
+		var handle := CylinderMesh.new()
+		handle.top_radius = 0.024
+		handle.bottom_radius = 0.03
+		handle.height = 0.74
+		handle.radial_segments = 6
+		handle.rings = 1
+		handle.material = wood
+		var head := BoxMesh.new()
+		head.size = Vector3(0.045, 0.12, 0.15)
+		head.material = steel
+		var edge := BoxMesh.new()
+		edge.size = Vector3(0.03, 0.17, 0.05)
+		edge.material = steel
+		for part: Array in [[handle, Vector3(0, 0.26, 0)], [head, Vector3(0, 0.57, 0.06)], [edge, Vector3(0, 0.57, 0.15)]]:
+			var mi := MeshInstance3D.new()
+			mi.mesh = part[0]
+			mi.position = part[1]
+			_axe.add_child(mi)
+		# the handle runs on from the hand along the arm, a little to the front; the blade leads the blow
+		_axe.rotation = Vector3(PI - 0.7, 0, 0)
+		(parts["HandR"] as Node3D).add_child(_axe)
+	if _axe != null:
+		_axe.visible = on
+	if on:
+		swing = 0.0
+
+
+## How far below a saddle's seat the person's feet hang when riding.
+func seat_drop() -> float:
+	_build()
+	return _hip * scale.y + 0.04

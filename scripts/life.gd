@@ -53,7 +53,7 @@ func setup(w: World) -> void:
 
 func _things() -> void:
 	var w := world
-	w._person("greta", Vector3(52.0, 0, 6.6), -120, {"skin": Color("f0c4a2"), "shirt": Color("8fb86a"), "vest": Color("c4733f"), "pants": Color("4f6a7d"), "hair": Color("b5532e"),
+	w._person("greta", Land.vil3(52.0, 6.6), -120, {"skin": Color("f0c4a2"), "shirt": Color("8fb86a"), "vest": Color("c4733f"), "pants": Color("4f6a7d"), "hair": Color("b5532e"),
 		"hat": Color("d8b06a"), "band": Color("5f8f52"), "apron": Color("f3e3c3"), "style": "Braids", "wear": "hat", "on": ["Apron", "Scarf"], "size": 0.99})
 	w._person("finn", Vector3(-58.6, 0, 2.6), 215, {"skin": Color("c98d68"), "shirt": Color("4f7fa0"), "vest": Color("d9a03f"), "pants": Color("5a5348"), "hair": Color("e6dfd2"),
 		"hat": Color("5d7f52"), "band": Color("f0e2c2"), "style": "Short", "wear": "hat", "on": ["VestPart", "Beard"], "size": 1.02})
@@ -63,10 +63,10 @@ func _things() -> void:
 	w._thing(w._people["v2"], 2.6, "Mit Opa Karl sprechen", func() -> void: _chat("v2", "Karl", ["Im Whisperwood stehen alte Steine. Nachts leuchten sie, und jemand wartet dort.", "Nimm einen Apfel mit, wenn du nachts in den Wald gehst. Und viel Geduld.", "Rehe hören jeden schnellen Schritt. Geh langsam, dann bleiben sie stehen."]))
 	w._thing(w._people["v3"], 2.4, "Mit Timmi sprechen", func() -> void: _chat("v3", "Timmi", ["Ich will alle Tiere im Naturbuch sehen! Da steht alles drin.", "Im Teich wohnen Frösche. Ich habe einen Moritz genannt.", "Der Igel kommt nur abends. Ich darf da leider nicht mehr raus."]))
 	w._thing(Vector3(-43.6, 0, -6.6), 1.7, "Kleiderschrank", menus.wardrobe)
-	_stroll("v1", [Vector2(44.5, 4.6), Vector2(36, 4), Vector2(33, -6), Vector2(45, -4.5), Vector2(50, 2)])
-	_stroll("v2", [Vector2(38.6, -3.8), Vector2(22, 0.6), Vector2(8, 0.4), Vector2(-14, 0.8), Vector2(8, -0.4), Vector2(24, -0.6)])
-	_stroll("v3", [Vector2(45.6, 4.0), Vector2(39, 8), Vector2(35, 1), Vector2(41, -6), Vector2(49, -2), Vector2(50, 6)])
-	w._thing(Vector3(46.0, 0, -5.4), 2.4, "Aufträge lesen", menus.board)
+	_stroll("v1", [Vector2(44.5, 4.6), Vector2(36, 4), Vector2(33, -6), Vector2(45, -4.5), Vector2(50, 2)].map(_vil))
+	_stroll("v2", [Vector2(38.6, -3.8), Vector2(22, 0.6), Vector2(8, 0.4), Vector2(-14, 0.8), Vector2(8, -0.4), Vector2(24, -0.6)].map(_vil))
+	_stroll("v3", [Vector2(45.6, 4.0), Vector2(39, 8), Vector2(35, 1), Vector2(41, -6), Vector2(49, -2), Vector2(50, 6)].map(_vil))
+	w._thing(Land.vil3(46.0, -5.4), 2.4, "Aufträge lesen", menus.board)
 	w._thing(Vector3(-30.0, 0, -25.4), 2.0, "Weide verwalten", menus.pasture_desk)
 	w._thing(Vector3(Land.POND.x, 0, Land.POND.y + 5.6), 1.7, "Angeln", fish, func() -> bool: return not _fishing)
 	w._thing(Vector3(Land.POND2.x + 4.2, 0, Land.POND2.y + 0.6), 1.7, "Angeln", fish, func() -> bool: return not _fishing)
@@ -78,6 +78,10 @@ func _things() -> void:
 		w._thing(s[0], 1.6, "Leuchtpilz pflücken" if s[2] == "glowshroom" else "Pilz pflücken", func() -> void: w._pick(s, s[2], 1), func() -> bool: return _shroom_up(s))
 	w._thing(Vector3(Land.STONES.x, 0, Land.STONES.y), 3.4, "", func() -> void: _meet_spirit(), func() -> bool: return spirit != null and spirit.visible)
 	w._things[-1]["label"] = func() -> String: return "Dem Mondpferd einen Leckerbissen reichen" if Game.spirit_day != Game.day else "Das Mondpferd ansehen"
+
+
+func _vil(p: Vector2) -> Vector2:
+	return Land.vil(p.x, p.y)
 
 
 func _stroll(id: String, path: Array) -> void:
@@ -371,13 +375,25 @@ func _shroom_up(s: Array) -> bool:
 func _chop(l: Array) -> void:
 	Game.picked[l[1]] = Game.day
 	var at := (l[0] as Node3D).position
+	# step up to the log, so that the blade reaches it
+	var p := world.player
+	var off := Vector3(p.position.x - at.x, 0, p.position.z - at.z)
+	if off.length() > 1.05:
+		var to := at + off.normalized() * 1.0
+		to.y = Land.floor_at(to.x, to.z)
+		create_tween().tween_property(p, "position", to, 0.2)
 	world.player.face(at)
 	world.player.locked = true
-	world.player.person.pose = Person.Pose.CARE
+	world.player.person.hold_axe(true)
+	world.player.person.pose = Person.Pose.CHOP
 	for k in 3:
+		# the blade meets the log at the bottom of each swing
+		await get_tree().create_timer(0.3).timeout
 		Sfx.play("chop", 0.0, 0.1)
-		WasdUi.pop("*", at + Vector3(randf_range(-0.4, 0.4), 0.8, 0), Color("e8c58a"))
-		await get_tree().create_timer(0.45).timeout
+		WasdUi.pop("*", at + Vector3(randf_range(-0.4, 0.4), 0.6, 0), Color("e8c58a"))
+		await get_tree().create_timer(0.15).timeout
+	await get_tree().create_timer(0.25).timeout
+	world.player.person.hold_axe(false)
 	var n := randi_range(4, 7)
 	Game.add_item("wood", n)
 	WasdUi.pop("+%d Holz" % n, at + Vector3(0, 1.4, 0), Color("fff0c0"), {"size": 1.2})
@@ -452,7 +468,8 @@ func _wildlife() -> void:
 		["deer", -34, -92, 9, {}], ["deer", -31, -96, 9, {"antlers": false, "size": 0.9}], ["deer", -46, -108, 8, {}], ["deer", -28, -124, 8, {"antlers": false, "size": 0.88}],
 		["fox", -20, -70, 10, {}], ["fox", -54, -120, 9, {}]]
 	for a: Array in list:
-		_wild(a[0], Vector3(a[1], Land.floor_at(a[1], a[2]), a[2]), a[3], a[4])
+		var at := Land.vil(a[1], a[2])
+		_wild(a[0], Vector3(at.x, Land.floor_at(at.x, at.y), at.y), a[3], a[4])
 	for i: int in [0, 1, 3]:
 		_wild("owl", world.scenery.perches[i], 0.0, {})
 	spirit = HorseVisual.new()

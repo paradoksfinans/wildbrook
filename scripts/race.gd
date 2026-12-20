@@ -99,7 +99,7 @@ func setup(h: Dictionary, event: Dictionary, cam: Camera3D, rivals: Array) -> vo
 			horse.hoof = func() -> void: Sfx.play("hoof_dirt", 1.0)
 		var p := Person.new()
 		horse.seat.add_child(p)
-		p.position = Vector3(0, -0.78, 0)
+		p.position = Vector3(0, -p.seat_drop(), 0)
 		p.pose = Person.Pose.RIDE
 		p.dress({"shirt": cloth, "band": cloth, "vest": cloth.darkened(0.18), "pants": Color("efe9dc"), "wear": "helmet", "long": i % 2 == 0,
 			"hair": [Color("6b4128"), Color("2c211d"), Color("c99a55")][i % 3]})

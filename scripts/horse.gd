@@ -53,6 +53,13 @@ var _play := 0.0             # seconds of a happy gallop left
 var _buddy: Horse
 var _greeted := 0.0
 var _call := randf_range(20.0, 60.0)
+var _visited := 0.0          # seconds before it comes to the player again
+var _close := false          # it is on its way to the player or stands with them
+var _with := 0.0             # seconds it has stood with the player
+
+
+func _greeters() -> int:
+	return herd.filter(func(o: Horse) -> bool: return o != self and is_instance_valid(o) and o._close).size()
 
 
 func _process(delta: float) -> void:
@@ -70,12 +77,20 @@ func _process(delta: float) -> void:
 		var inside := player != null and range_.has_point(Vector2(player.position.x, player.position.z))
 		var likes: bool = data.character == "Anhänglich" or data.trust > 45.0
 		var night := Game.hour > 21.5 or Game.hour < 5.5
+		if near > 20.0:
+			_visited = 0.0
+		_visited = maxf(_visited - delta, 0.0)
+		var was_close := _close
+		_close = false
+		if not was_close:
+			_with = 0.0
 		if mother != null and is_instance_valid(mother) and mother.global_position.distance_to(global_position) > 4.5 and _play <= 0.0:
 			_goal = mother.global_position
 			_grazing = false
 			target_speed = 2.2
-		elif near < 13.0 and likes and not night:
-			# a friend is here: come over, at the fence too
+		elif near < 13.0 and likes and not night and _visited <= 0.0 and (was_close or _greeters() < 2):
+			# a friend is here: come over, at the fence too, say hello and then go back to grazing; two at a time
+			_close = true
 			_grazing = false
 			_play = 0.0
 			var r := range_.grow(-1.1)
@@ -99,6 +114,16 @@ func _process(delta: float) -> void:
 					_greeted = 45.0
 					Sfx.play("snort" if randf() < 0.6 else "neigh", -6.0)
 					visual.nod = 1.0
+				_with += delta if inside else 0.0
+				if _with > 6.0:
+					# said hello: off to graze a few steps away, and leave room for caring for another
+					_with = 0.0
+					_close = false
+					_visited = randf_range(70.0, 130.0)
+					var r2 := range_.grow(-2.6)
+					var away := Vector2(position.x - at.x, position.z - at.z).normalized() * randf_range(7.0, 11.0)
+					_goal = Vector3(clampf(position.x + away.x, r2.position.x, r2.end.x), 0, clampf(position.z + away.y, r2.position.y, r2.end.y))
+					_wait = 30.0
 		elif night and near > 5.0:
 			_grazing = false
 			_wait = 2.0

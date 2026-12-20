@@ -1,15 +1,15 @@
 {
  "name": "horse",
- "seconds": 15.4,
+ "seconds": 35.3,
  "blender": "5.3.1",
  "size": [
-  0.78,
-  2.293,
-  2.639
+  0.889,
+  1.734,
+  2.26
  ],
  "lowest": -0.006,
  "triangles": 7196,
- "glb_bytes": 495696,
+ "glb_bytes": 495380,
  "textures": [],
  "materials": [
   {
@@ -68,7 +68,7 @@
    "parent": null,
    "pivot": [
     0.0,
-    1.2,
+    0.8,
     0.0
    ],
    "triangles": 816
@@ -78,8 +78,8 @@
    "parent": "Body",
    "pivot": [
     0.0,
-    1.32,
-    0.48
+    0.927,
+    0.413
    ],
    "triangles": 752
   },
@@ -88,8 +88,8 @@
    "parent": "Neck",
    "pivot": [
     0.0,
-    2.0,
-    0.95
+    1.376,
+    0.723
    ],
    "triangles": 1150
   },
@@ -97,9 +97,9 @@
    "name": "EarL",
    "parent": "Head",
    "pivot": [
-    0.065,
-    2.1,
-    0.935
+    0.091,
+    1.493,
+    0.726
    ],
    "triangles": 168
   },
@@ -107,9 +107,9 @@
    "name": "EarR",
    "parent": "Head",
    "pivot": [
-    -0.065,
-    2.1,
-    0.935
+    -0.091,
+    1.493,
+    0.726
    ],
    "triangles": 168
   },
@@ -118,8 +118,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    2.0,
-    0.95
+    1.376,
+    0.723
    ],
    "triangles": 64
   },
@@ -128,8 +128,8 @@
    "parent": "Body",
    "pivot": [
     0.0,
-    1.36,
-    -0.8
+    0.97,
+    -0.688
    ],
    "triangles": 96
   },
@@ -138,8 +138,8 @@
    "parent": "Tail",
    "pivot": [
     0.0,
-    1.07,
-    -1.0
+    0.72,
+    -0.86
    ],
    "triangles": 78
   },
@@ -147,9 +147,9 @@
    "name": "LegFL",
    "parent": "Body",
    "pivot": [
-    0.165,
-    1.12,
-    0.47
+    0.188,
+    0.749,
+    0.401
    ],
    "triangles": 288
   },
@@ -157,9 +157,9 @@
    "name": "LegFL2",
    "parent": "LegFL",
    "pivot": [
-    0.165,
-    0.58,
-    0.49
+    0.188,
+    0.405,
+    0.425
    ],
    "triangles": 444
   },
@@ -167,9 +167,9 @@
    "name": "LegBL",
    "parent": "Body",
    "pivot": [
-    0.165,
-    1.14,
-    -0.53
+    0.188,
+    0.762,
+    -0.431
    ],
    "triangles": 288
   },
@@ -177,9 +177,9 @@
    "name": "LegBL2",
    "parent": "LegBL",
    "pivot": [
-    0.165,
-    0.62,
-    -0.67
+    0.188,
+    0.431,
+    -0.601
    ],
    "triangles": 444
   },
@@ -187,9 +187,9 @@
    "name": "LegFR",
    "parent": "Body",
    "pivot": [
-    -0.165,
-    1.12,
-    0.47
+    -0.188,
+    0.749,
+    0.401
    ],
    "triangles": 288
   },
@@ -197,9 +197,9 @@
    "name": "LegFR2",
    "parent": "LegFR",
    "pivot": [
-    -0.165,
-    0.58,
-    0.49
+    -0.188,
+    0.405,
+    0.425
    ],
    "triangles": 444
   },
@@ -207,9 +207,9 @@
    "name": "LegBR",
    "parent": "Body",
    "pivot": [
-    -0.165,
-    1.14,
-    -0.53
+    -0.188,
+    0.762,
+    -0.431
    ],
    "triangles": 288
   },
@@ -217,9 +217,9 @@
    "name": "LegBR2",
    "parent": "LegBR",
    "pivot": [
-    -0.165,
-    0.62,
-    -0.67
+    -0.188,
+    0.431,
+    -0.601
    ],
    "triangles": 444
   },
@@ -228,7 +228,7 @@
    "parent": "Body",
    "pivot": [
     0.0,
-    1.2,
+    0.8,
     0.0
    ],
    "triangles": 808
@@ -238,8 +238,8 @@
    "parent": "Head",
    "pivot": [
     0.0,
-    2.0,
-    0.95
+    1.376,
+    0.723
    ],
    "triangles": 168
   }
@@ -250,8 +250,8 @@
    "parent": "Body",
    "position": [
     0.0,
-    1.58,
-    -0.02
+    1.203,
+    -0.017
    ]
   },
   {
@@ -259,8 +259,8 @@
    "parent": "Head",
    "position": [
     0.0,
-    1.48,
-    1.5
+    0.864,
+    1.26
    ]
   }
  ],
@@ -269,7 +269,7 @@
  "animations": [],
  "notes": [],
  "sha256": {
-  "glb": "9c3c8cb6f9f4b76dd04df3249e1ed864d689ef9e726bf0f4dc47467050809d64",
-  "blend": "50a18584e511f974c2c996c4cd599cb463d65af2815bd8c0794f5b91ef833fea"
+  "glb": "6cd6afc510420c7c9933b644443a033d8881a55a645e85d8b14ae04ec763ecfb",
+  "blend": "bd6e8587808f221c05752f9cd6149bb16f5f84eae95151be3b7ee153753c962d"
  }
 }

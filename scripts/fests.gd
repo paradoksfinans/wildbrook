@@ -26,7 +26,7 @@ func setup(w: World) -> void:
 	menus.yard = w.yard
 	add_child(menus)
 	for i in EGGS.size():
-		var at := Vector3(EGGS[i][0], 0, EGGS[i][1])
+		var at := Land.vil3(EGGS[i][0], EGGS[i][1])
 		w._things.push_front({"at": at, "r": 1.7, "text": "Ein buntes Ei!", "act": _egg.bind(i), "when": func() -> bool: return on and _eggs.size() > i and _eggs[i] != null})
 	for g: Array in GIFTS:
 		w._things.push_front({"at": w._people[g[0]], "r": 3.2, "text": "%s ein Geschenk geben" % g[1], "act": _gift.bind(g), "when": func() -> bool: return on and _busy and which() == 3 and not _given.has(g[0])})
@@ -62,14 +62,19 @@ func refresh() -> void:
 		_stage.queue_free()
 		_stage = null
 	var frieda: Person = world._people["frieda"]
-	var at := Vector3(38.8, 0, 3.4) if on else Vector3(-34.2, 0, -2.2)
+	var at := Land.vil3(38.8, 3.4) if on else Vector3(-34.2, 0, -2.2)
 	frieda.position = Vector3(at.x, Land.ground(at.x, at.z), at.z)
 	frieda.rotation.y = deg_to_rad(200 if on else -50)
 	if on:
 		_decorate()
 
 
-func _prop(id: String, x: float, z: float, turn := 0.0, size := 1.0, solid := 0.0) -> Node3D:
+## x and z are spots of the village plan, drawn in by Land.vil(), unless raw.
+func _prop(id: String, x: float, z: float, turn := 0.0, size := 1.0, solid := 0.0, raw := false) -> Node3D:
+	if not raw:
+		var v := Land.vil(x, z)
+		x = v.x
+		z = v.y
 	var n := (load("res://models/%s.glb" % id) as PackedScene).instantiate() as Node3D
 	_stage.add_child(n)
 	n.position = Vector3(x, Land.ground(x, z), z)
@@ -81,6 +86,9 @@ func _prop(id: String, x: float, z: float, turn := 0.0, size := 1.0, solid := 0.
 
 
 func _light(x: float, z: float, high: float, c := Color(1.0, 0.75, 0.45)) -> void:
+	var v := Land.vil(x, z)
+	x = v.x
+	z = v.y
 	var l := OmniLight3D.new()
 	l.light_color = c
 	l.light_energy = 1.7
@@ -115,7 +123,8 @@ func _decorate() -> void:
 		_prop("bunting", a[0], a[1], a[2])
 		for k in 5:
 			var off := Vector2.RIGHT.rotated(-deg_to_rad(a[2])) * (k - 2) * 0.85
-			_lantern(Vector3(a[0] + off.x, Land.ground(a[0], a[1]) + 1.72 + 0.14 * absf(k - 2), a[1] + off.y), Color.from_hsv(fmod(0.02 + 0.17 * k + a[0] * 0.01, 1.0), 0.62, 1.0))
+			var at := Land.vil(a[0], a[1]) + off
+			_lantern(Vector3(at.x, Land.ground(at.x, at.y) + 1.72 + 0.14 * absf(k - 2), at.y), Color.from_hsv(fmod(0.02 + 0.17 * k + a[0] * 0.01, 1.0), 0.62, 1.0))
 		_light(a[0], a[1], 2.0, Color(1.0, 0.65, 0.45))
 	_prop("tent", 31.6, -2.6, 90, 0.82, 3.0)
 	match which():
@@ -123,7 +132,7 @@ func _decorate() -> void:
 			_prop("maypole", 48.2, -0.6, 0, 1.0, 0.6)
 			for k in 18:
 				var a := k * TAU / 18.0
-				_prop("tulips", c.x + cos(a) * 3.2, c.y + sin(a) * 3.2, k * 50.0)
+				_prop("tulips", c.x + cos(a) * 3.2, c.y + sin(a) * 3.2, k * 50.0, 1.0, 0.0, true)
 			for p: Array in [[36.4, 6.8], [46.8, -5.6], [51.0, 5.0]]:
 				_prop("flowerpot", p[0], p[1], 0, 1.2)
 		1:

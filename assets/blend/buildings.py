@@ -44,14 +44,29 @@ def door(x, y, color, w=1.0, h=2.0):
     return o
 
 
+def round_house(ob, h, rise, belly=0.035):
+    """Soft, rounded house: the roof swells into a dome and the walls belly out a little."""
+    def fn(p):
+        q = p.copy()
+        t = np.clip((p[:, 2] - h) / rise, 0, 1)
+        q[:, 2] = p[:, 2] + (1 - (1 - t) ** 2 - t) * rise * 0.85
+        k = np.clip(p[:, 2] / h, 0, 1)
+        b = 1 + belly * np.sin(np.pi * k)
+        q[:, 0] *= b
+        q[:, 1] *= b
+        return q
+    warp(ob, fn)
+    return ob
+
+
 def chimney(x, y, z, h=1.5):
     return [box('ch', (0.6, 0.6, h), at=(x, y, z), bevel=0.04, mat=m('#b98a72')), box('cht', (0.74, 0.74, 0.16), at=(x, y, z + h / 2), bevel=0.04, mat=m(STONE_D))]
 
 
 def house(w, d, h, rise, wall, roof, doorc, shutter, chim=True):
-    o = [gable_wall('wall', w, d, h, rise, mat=m(wall)),
+    o = [dent(gable_wall('wall', w, d, h, rise, mat=m(wall)), 0, 0.6),
          box('base', (w + 0.16, d + 0.16, 0.5), at=(0, 0, 0.1), bevel=0.05, mat=m(STONE)),
-         gable('roof', w, d, h, rise, mat=m(roof), mat2=m(roof))]
+         dent(gable('roof', w, d, h, rise, mat=m(roof), mat2=m(roof)), 0, 0.6)]
     # rows of tiles as soft steps, beams at the corners
     for s in (-1, 1):
         for k in range(1, 4):
@@ -84,12 +99,12 @@ if kind == 'farmhouse':
         o.append(box('rail', (0.08, 1.6, 0.08), at=(x, -d / 2 - 1.0, 1.0), mat=m(WHITE)))
     o.append(box('pr', (4.6, 2.2, 0.14), at=(0, -d / 2 - 1.0, 2.6), rot=(12, 0, 0), bevel=0.03, mat=m(TERRA)))
     o.append(box('st', (1.5, 0.45, 0.12), at=(0, -d / 2 - 2.15, 0.06), mat=m(STONE)))
-    join('Farmhouse', o)
+    round_house(join('Farmhouse', o), h, r)
     empty('Smoke', (w * 0.28, d * 0.18, h + r * 0.85 + 0.9))
 elif kind == 'stable':
     w, d, h, r = 10.5, 6.2, 3.0, 2.4
-    o = [gable_wall('wall', w, d, h, r, mat=m(BARN)), box('base', (w + 0.16, d + 0.16, 0.4), at=(0, 0, 0.05), bevel=0.05, mat=m(STONE)),
-         gable('roof', w, d, h, r, over=0.5, mat=m('#6d6f78'))]
+    o = [dent(gable_wall('wall', w, d, h, r, mat=m(BARN)), 0, 0.6), box('base', (w + 0.16, d + 0.16, 0.4), at=(0, 0, 0.05), bevel=0.05, mat=m(STONE)),
+         dent(gable('roof', w, d, h, r, over=0.5, mat=m('#6d6f78')), 0, 0.6)]
     for x in np.linspace(-w / 2 + 0.4, w / 2 - 0.4, 15):
         for s in (-1, 1):
             o.append(box('bat', (0.07, 0.06, h - 0.3), at=(float(x), s * (d / 2 + 0.02), h / 2 + 0.1), mat=m('#ae4534')))
@@ -108,7 +123,7 @@ elif kind == 'stable':
         o.append(box('loft2', (0.12, 0.95, 0.95), at=(s * (w / 2 + 0.04), 0, 3.7), mat=m('#3b2a22')))
         o.append(lump('hay', (0.4, 0.85, 0.5), (s * (w / 2 + 0.05), 0, 3.45), seed=2, mat=m(HAY)))
     o.append(facet(tube('shoe', [(0.28 * math.cos(a), -d / 2 - 0.12, 2.95 + 0.3 * math.sin(a)) for a in np.linspace(math.radians(-60), math.radians(240), 12)], 0.05, sides=6, mat=m(HAY))))
-    join('Stable', o)
+    round_house(join('Stable', o), h, r, 0.025)
 elif kind.startswith('cottage'):
     n = int(kind[-1])
     wall = ['#f3e3c3', '#f0d2b8', '#dfe8e0', '#f4ead2'][n]
@@ -127,7 +142,7 @@ elif kind.startswith('cottage'):
             o.append(box('aw', (0.5, 1.5, 0.07), at=(-1.75 + 0.5 * k, -d / 2 - 0.75, 2.45), rot=(16, 0, 0), mat=m(TERRA if k % 2 else WHITE)))
         for x in (-1.95, 1.95):
             o.append(cylinder('ap', 0.05, 2.2, at=(x, -d / 2 - 1.4, 1.1), sides=8, mat=m(WOOD)))
-    join('Cottage%d' % n, o)
+    round_house(join('Cottage%d' % n, o), h, r)
     empty('Smoke', (w * 0.28, d * 0.18, h + r * 0.85 + 0.9))
 elif kind == 'mill':
     o = [facet(lathe('tower', [(0, 0), (2.5, 0), (2.35, 1.2), (1.75, 6.2), (1.7, 6.4), (0, 6.4)], sides=10, mat=m(CREAM))),

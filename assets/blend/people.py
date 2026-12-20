@@ -259,22 +259,102 @@ for s, side_ in ((1, 'L'), (-1, 'R')):
     ll = join('Leg' + side_ + '2', [ll, boot, top_, sole])
     limbs.append((s, ua, fa, ul, ll))
 
+# --- chibi proportions ----------------------------------------------------------
+# A big head on a short, round body. The shapes above are bent into it here, so every part
+# keeps its name and joint and the game turns them as before.
 HP = (0, 0.005, 1.27)
-part(hips, (0, 0, HIP))
-part(torso, (0, 0, 0.79), hips)
-for o in (vest, scarf, apron):
-    part(o, (0, 0, 0.79), torso)
-part(skirt, (0, 0, 0.80), hips)
-part(head, HP, torso)
-part(eyes, (0, -0.14, HZ + 0.004), head)
-part(brows, (0, -0.14, HZ + 0.056), head)
-part(smile, (0, -0.14, mz), head)
-part(talk, (0, -0.14, mz), head)
-for h in (short, lng, bob, braids, bun, beard, must2, glasses, hat, helmet, capa):
-    part(h, HP, head)
+GROW = 1.12                  # the whole figure stands a little larger in the compact valley
+FOOT = 0.12                  # boots keep most of their height
+LEG_TOP = 0.47               # the hip joint, from 0.74
+LEGK = (LEG_TOP - FOOT * 0.9) / (HIP - FOOT)
+BODYK = 0.80
+HEADK = 1.62
+WIDE = 1.10
+HEAD_LOW = 1.31              # this height of the head lands on the top of the neck
+
+
+def fz(z):
+    z = np.asarray(z, dtype=float)
+    return np.where(z < FOOT, z * 0.9, np.where(z < HIP, FOOT * 0.9 + (z - FOOT) * LEGK, LEG_TOP + (z - HIP) * BODYK))
+
+
+def arm_z(z):
+    return LEG_TOP + (np.asarray(z, dtype=float) - HIP) * BODYK
+
+
+NZ = float(fz(HEAD_LOW))
+
+
+def body_fn(p):
+    q = p.copy()
+    q[:, 0] *= WIDE
+    q[:, 1] *= WIDE
+    q[:, 2] = fz(p[:, 2])
+    return q * GROW
+
+
+def limb_fn(cx, k, zf):
+    def f(p):
+        q = p.copy()
+        q[:, 0] = cx * WIDE + (p[:, 0] - cx) * k
+        q[:, 1] = p[:, 1] * k
+        q[:, 2] = zf(p[:, 2])
+        return q * GROW
+    return f
+
+
+def head_fn(p):
+    q = (p - np.array([0.0, 0.005, HEAD_LOW])) * HEADK
+    q[:, 1] += 0.005
+    q[:, 2] += NZ
+    return q * GROW
+
+
+def big_eyes(p):
+    """Rounder, larger eyes before the head grows."""
+    q = p.copy()
+    for s in (-1, 1):
+        on = (p[:, 0] * s) > 0
+        c = np.array([s * 0.060, HZ + 0.004])
+        q[on, 0] = c[0] + (p[on, 0] - c[0]) * 1.28
+        q[on, 2] = c[1] + (p[on, 2] - c[1]) * 1.32
+    return q
+
+
+def at(fn, pt):
+    return tuple(float(v) for v in fn(np.array([pt], dtype=float))[0])
+
+
+warp(eyes, big_eyes)
+for o in (hips, torso, vest, scarf, apron, skirt):
+    warp(o, body_fn)
+for o in (head, eyes, brows, smile, talk, short, lng, bob, braids, bun, beard, must2, glasses, hat, helmet, capa):
+    warp(o, head_fn)
 for s, ua, fa, ul, ll in limbs:
-    part(ua, (s * 0.172, 0, 1.115), torso)
-    part(fa, (s * 0.196, 0, 0.945), ua)
-    part(ul, (s * 0.082, 0, 0.70), hips)
-    part(ll, (s * 0.082, 0, 0.40), ul)
-empty('HandR', (-0.196, -0.02, 0.72), limbs[1][2])
+    arm = limb_fn(s * 0.196, 1.14, arm_z)
+    leg = limb_fn(s * 0.082, 1.16, fz)
+    warp(ua, arm)
+    warp(fa, arm)
+    warp(ul, leg)
+    warp(ll, leg)
+
+part(hips, at(body_fn, (0, 0, HIP)))
+part(torso, at(body_fn, (0, 0, 0.79)), hips)
+for o in (vest, scarf, apron):
+    part(o, at(body_fn, (0, 0, 0.79)), torso)
+part(skirt, at(body_fn, (0, 0, 0.80)), hips)
+part(head, at(head_fn, HP), torso)
+part(eyes, at(head_fn, (0, -0.14, HZ + 0.004)), head)
+part(brows, at(head_fn, (0, -0.14, HZ + 0.056)), head)
+part(smile, at(head_fn, (0, -0.14, mz)), head)
+part(talk, at(head_fn, (0, -0.14, mz)), head)
+for h in (short, lng, bob, braids, bun, beard, must2, glasses, hat, helmet, capa):
+    part(h, at(head_fn, HP), head)
+for s, ua, fa, ul, ll in limbs:
+    arm = limb_fn(s * 0.196, 1.14, arm_z)
+    leg = limb_fn(s * 0.082, 1.16, fz)
+    part(ua, at(arm, (s * 0.172, 0, 1.115)), torso)
+    part(fa, at(arm, (s * 0.196, 0, 0.945)), ua)
+    part(ul, at(leg, (s * 0.082, 0, 0.70)), hips)
+    part(ll, at(leg, (s * 0.082, 0, 0.40)), ul)
+empty('HandR', at(limb_fn(-0.196, 1.14, arm_z), (-0.196, -0.02, 0.72)), limbs[1][2])
