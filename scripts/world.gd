@@ -138,13 +138,36 @@ func _title() -> void:
 		if not await WasdUi.confirm("Ein neues Spiel ersetzt deinen Spielstand.", "Neu beginnen", "Zurück"):
 			_title()
 			return
+	var sex := ""
+	if id != "load" or not Game.has_save():
+		sex = await _pick_hero()
+		if sex == "":
+			_title()
+			return
 	await WasdUi.fade(Color("f6ead2"), 0.5).finished
 	if id == "load" and Game.load_game():
 		_begin(false)
 	else:
 		Game.new_game()
+		if sex != "":
+			Game.outfit.sex = sex
+			Game.outfit.style = "Short" if sex == "m" else "Long"
 		_begin(true)
 	WasdUi.clear(0.8)
+
+
+## Before a new game: who takes over the farm, a young man or a young woman. Returns "m", "w", or "" for back.
+func _pick_hero() -> String:
+	var p := WasdUi.panel("Wer übernimmt den Hof?")
+	p.text("Such dir deine Spielfigur aus. Frisur und Kleidung kannst du später im Kleiderschrank ändern.")
+	p.item("m", "Bauer (männlich)", "", "user-round")
+	p.item("w", "Bäuerin (weiblich)", "", "user-round")
+	p.button("back", "Zurück", "quiet")
+	p.back = "back"
+	WasdUi.open(p)
+	var id: String = await p.pressed
+	WasdUi.close(p)
+	return "" if id == "back" else id
 
 
 func _begin(fresh: bool) -> void:

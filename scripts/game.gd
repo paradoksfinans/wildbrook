@@ -1130,6 +1130,6 @@ func make_spirit() -> Dictionary:
 func clothes() -> Dictionary:
 	var c := outfit.duplicate(true)
 	for k: String in c:
-		if c[k] is String and not k in ["style", "wear"]:
+		if c[k] is String and not k in ["style", "wear", "sex"]:
 			c[k] = Color(c[k])
 	return c

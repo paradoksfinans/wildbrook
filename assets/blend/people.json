@@ -1,6 +1,6 @@
 {
  "name": "folk",
- "seconds": 25.2,
+ "seconds": 20.9,
  "blender": "5.3.1",
  "size": [
   1.252,
@@ -8,8 +8,8 @@
   1.252
  ],
  "lowest": 0.003,
- "triangles": 40136,
- "glb_bytes": 2374040,
+ "triangles": 41400,
+ "glb_bytes": 2457476,
  "textures": [],
  "materials": [
   {
@@ -49,11 +49,27 @@
    "kind": "flat"
   },
   {
-   "name": "Eye",
+   "name": "EyeWhite",
+   "kind": "flat"
+  },
+  {
+   "name": "Iris",
+   "kind": "flat"
+  },
+  {
+   "name": "IrisLight",
+   "kind": "flat"
+  },
+  {
+   "name": "Pupil",
    "kind": "flat"
   },
   {
    "name": "Glint",
+   "kind": "flat"
+  },
+  {
+   "name": "Eye",
    "kind": "flat"
   },
   {
@@ -157,7 +173,7 @@
     1.335,
     0.257
    ],
-   "triangles": 480
+   "triangles": 1744
   },
   {
    "name": "Brows",
@@ -396,10 +412,10 @@
  "animations": [],
  "notes": [
   "The pivot of Moustache is 0.34 m outside the part: a part turns about its pivot, so put it at the joint, hinge, or base.",
-  "The model has 40,136 triangles: set options(tris=...) to what the game can draw, such as 4,000 for a prop or 6,000 for a creature."
+  "The model has 41,400 triangles: set options(tris=...) to what the game can draw, such as 4,000 for a prop or 6,000 for a creature."
  ],
  "sha256": {
-  "glb": "80f5de7ae32d8c53678eb8d76d86bbae6fa4aa0f5e5edecacd79aadd2a53111f",
-  "blend": "ec6c83fda48ae03648fca4bd42ee7392291a0d9b6505fcdd7441290879e4b6bc"
+  "glb": "66fa9a0c6297b5d0cbdb92660e1f7f87df8215e246616bcff7a17574abf41976",
+  "blend": "c19a084169107d269558db5cac6005abfdf8aea3b8b530b7da3f8350e802b504"
  }
 }

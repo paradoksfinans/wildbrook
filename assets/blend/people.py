@@ -125,13 +125,24 @@ for s in (-1, 1):
 head = join('Head', bits)
 
 eyes, brows = [], []
+WHITE_E = flat('#fbf7f2', 0.35, name='EyeWhite')
+IRIS = flat('#5e3720', 0.2, name='Iris')
+IRIS_L = flat('#c98f52', 0.25, name='IrisLight')
+PUPIL = flat('#1d1311', 0.15, name='Pupil')
 for s in (-1, 1):
-    ex, ez = s * 0.060, HZ + 0.004
+    # anime eyes: a tall white, a big iris lighter toward the bottom, a dark pupil, two bright glints and a bold lash line
+    ex, ez = s * 0.060, HZ + 0.002
     ey = face_y(ex, ez)
-    eyes.append(soft(sphere('eye', (0.0205, 0.0085, 0.030), at=(ex, ey - 0.001, ez), rot=(0, 0, s * 14), sides=14, mat=EYE)))
-    eyes.append(soft(sphere('gl', (0.0072, 0.004, 0.0085), at=(ex - 0.006, ey - 0.0095, ez + 0.012), sides=8, mat=GLINT)))
-    eyes.append(soft(sphere('gl2', (0.0035, 0.003, 0.004), at=(ex + 0.007, ey - 0.0085, ez - 0.012), sides=6, mat=GLINT)))
-    bz = HZ + 0.056
+    tilt = (0, 0, s * 14)
+    eyes.append(soft(sphere('wh', (0.0255, 0.0075, 0.0345), at=(ex, ey - 0.0005, ez), rot=tilt, sides=16, mat=WHITE_E)))
+    eyes.append(soft(sphere('ir', (0.0215, 0.0080, 0.0310), at=(ex - s * 0.002, ey - 0.0018, ez - 0.004), rot=tilt, sides=16, mat=IRIS)))
+    eyes.append(soft(sphere('il', (0.0135, 0.0060, 0.0110), at=(ex - s * 0.002, ey - 0.0042, ez - 0.0175), rot=tilt, sides=12, mat=IRIS_L)))
+    eyes.append(soft(sphere('pu', (0.0105, 0.0060, 0.0155), at=(ex - s * 0.002, ey - 0.0048, ez - 0.002), rot=tilt, sides=12, mat=PUPIL)))
+    eyes.append(soft(sphere('gl', (0.0080, 0.0040, 0.0095), at=(ex + s * 0.006, ey - 0.0085, ez + 0.010), sides=10, mat=GLINT)))
+    eyes.append(soft(sphere('gl2', (0.0040, 0.0030, 0.0045), at=(ex - s * 0.008, ey - 0.0080, ez - 0.014), sides=8, mat=GLINT)))
+    lash = [(ex - s * 0.027, ez + 0.012), (ex - s * 0.012, ez + 0.031), (ex + s * 0.008, ez + 0.034), (ex + s * 0.024, ez + 0.024), (ex + s * 0.033, ez + 0.022)]
+    eyes.append(soft(tube('lash', [(x, face_y(x, z) - 0.0045, z) for x, z in lash], [0.0022, 0.0040, 0.0048, 0.0050, 0.0018], sides=6, mat=EYE)))
+    bz = HZ + 0.062
     brows.append(soft(tube('br', [(s * 0.034, face_y(s * 0.034, bz) - 0.003, bz - 0.002), (s * 0.062, face_y(s * 0.062, bz + 0.006) - 0.003, bz + 0.007), (s * 0.088, face_y(s * 0.088, bz - 0.002) - 0.002, bz - 0.003)], [0.0045, 0.0075, 0.003], sides=6, mat=HAIR)))
 eyes = join('Eyes', eyes)
 brows = join('Brows', brows)

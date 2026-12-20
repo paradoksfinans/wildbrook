@@ -11,6 +11,10 @@ static func rich(w: World) -> void:
 	for b: Button in WasdUi.find_children("*", "Button", true, false):
 		if b.text == "Neu beginnen":
 			b.pressed.emit()
+	await w.get_tree().create_timer(0.6).timeout
+	for b: Button in WasdUi.find_children("*", "Button", true, false):
+		if b.text == "Bäuerin (weiblich)":
+			b.pressed.emit()
 	await w.get_tree().create_timer(2.0).timeout
 	Game.choose_starter(Game.starters()[0], [])
 	Game.tick_goal("start")
