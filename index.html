@@ -17,7 +17,7 @@
 		body { background: #1f5d50; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
 		#canvas { display: block; outline: none; }
 		#load { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; color: #fff;
-			font-family: ui-rounded, "Nunito", system-ui, sans-serif; background: linear-gradient(rgba(20,70,60,.35), rgba(20,70,60,.6)), url("bild.jpg?v=202612201417") center / cover #2f7d6b; transition: opacity .6s; }
+			font-family: ui-rounded, "Nunito", system-ui, sans-serif; background: linear-gradient(rgba(20,70,60,.35), rgba(20,70,60,.6)), url("bild.jpg?v=202612201611") center / cover #2f7d6b; transition: opacity .6s; }
 		#load h1 { margin: 0; font-size: clamp(40px, 11vmin, 92px); text-shadow: 0 3px 10px rgba(0,0,0,.45); }
 		#load p { margin: 0 24px; font-size: 18px; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
 		#bar { width: min(62vw, 420px); height: 14px; border-radius: 9px; background: rgba(255,255,255,.35); overflow: hidden; }
@@ -32,7 +32,7 @@
 		<p id="say">Das Spiel wird geladen …</p>
 		<p id="tip" style="font-size:15px;font-weight:500"></p>
 	</div>
-	<script src="wildbrook-202612201417.js"></script>
+	<script src="wildbrook-202612201611.js"></script>
 	<script>
 	(function () {
 		const load = document.getElementById('load'), bar = document.querySelector('#bar i'), say = document.getElementById('say');
@@ -51,7 +51,7 @@
 			console.error(err);
 			say.textContent = 'Das Spiel konnte nicht starten. Lade die Seite bitte neu. (' + (err && err.message ? err.message : err) + ')';
 		}
-		const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"wildbrook-202612201417","experimentalVK":false,"fileSizes":{"wildbrook-202612201417.pck":48740680,"wildbrook-202612201417.wasm":32015516},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+		const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"wildbrook-202612201611","experimentalVK":false,"fileSizes":{"wildbrook-202612201611.pck":48776344,"wildbrook-202612201611.wasm":32015516},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 		config.experimentalVK = true;
 		config.canvas = document.getElementById('canvas');
 		config.onProgress = function (now, all) {
