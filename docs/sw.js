@@ -1,6 +1,6 @@
 // Keeps the game on the device after the first visit, so that it also starts without a connection.
-const CACHE = 'wildbrook-202612201611';
-const BIG = ['wildbrook-202612201611.js', 'wildbrook-202612201611.wasm', 'wildbrook-202612201611.pck', 'wildbrook-202612201611.audio.worklet.js', 'wildbrook-202612201611.audio.position.worklet.js', 'bild.jpg?v=202612201611', 'icon-180.png'];
+const CACHE = 'wildbrook-202612240809';
+const BIG = ['wildbrook-202612240809.js', 'wildbrook-202612240809.wasm', 'wildbrook-202612240809.pck', 'wildbrook-202612240809.audio.worklet.js', 'wildbrook-202612240809.audio.position.worklet.js', 'bild.jpg?v=202612240809', 'icon-180.png'];
 
 self.addEventListener('install', (e) => {
 	e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', ...BIG])).then(() => self.skipWaiting()));
