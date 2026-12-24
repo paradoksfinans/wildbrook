@@ -225,7 +225,7 @@ func collect(c: Critter) -> void:
 		Sfx.play("magic")
 		WasdUi.banner("Ein goldenes Ei!", "%s hat etwas ganz Besonderes gelegt" % c.data.name)
 	WasdUi.pop("+%d" % got[1], c.global_position + Vector3(0, 1.5, 0), Color("fff0c0"))
-	WasdUi.toast("+%d %s" % [got[1], Critters.item_name(got[0])], {"icon": Critters.ITEMS[got[0]][1]})
+	WasdUi.toast("+%d %s" % [got[1], Critters.item_name(got[0])], {"icon": "item_" + str(got[0])})
 	c.refresh()
 	await get_tree().create_timer(0.8).timeout
 	if world.player.horse == null:
@@ -288,7 +288,7 @@ func _bed(i: int) -> void:
 		var n := Game.harvest(i)
 		_work("pick")
 		WasdUi.pop("+%d" % n, world.scenery.beds[i] + Vector3(0, 1.5, 0), Color("fff0c0"), {"size": 1.3})
-		WasdUi.toast("+%d %s" % [n, Critters.item_name(crop)], {"icon": Critters.ITEMS[crop][1], "tone": "good"})
+		WasdUi.toast("+%d %s" % [n, Critters.item_name(crop)], {"icon": "item_" + crop, "tone": "good"})
 	else:
 		p.wet = true
 		_work("watering")

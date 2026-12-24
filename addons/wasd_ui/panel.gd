@@ -256,6 +256,7 @@ func _fit() -> void:
 	_title.visible = title != ""
 	_title.text = kit.cased(title)
 	_title.theme_type_variation = &"Caption" if compact else &"HeaderMedium"
+	_title.size_flags_horizontal = Control.SIZE_FILL if compact else Control.SIZE_SHRINK_BEGIN
 	_column.add_theme_constant_override(&"separation", roundi((5.0 if compact else 12.0) * scale))
 	custom_minimum_size.x = width * scale
 	for child: Node in _column.get_children():

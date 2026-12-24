@@ -951,7 +951,7 @@ func _morning() -> void:
 			if c.kind == "dog" and randf() < 0.7:
 				var find: String = ["wood", "wood", "mushroom", "truffle", "glowshroom", "apple"].pick_random()
 				add_item(find, 1)
-				news.append({"text": "%s hat etwas gefunden: %s" % [c.name, Critters.item_name(find)], "icon": Critters.ITEMS[find][1]})
+				news.append({"text": "%s hat etwas gefunden: %s" % [c.name, Critters.item_name(find)], "icon": "item_" + find})
 			elif c.kind == "cat" and randf() < 0.6:
 				add_item("perch", 1)
 				news.append({"text": "%s legt dir stolz einen Fisch vor die Tür." % c.name, "icon": "fish"})

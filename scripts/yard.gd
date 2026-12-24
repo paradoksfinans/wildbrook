@@ -424,7 +424,7 @@ func _watch() -> void:
 		var up := ready(e.d.id)
 		var icon := ""
 		if up:
-			icon = Critters.ITEMS[Game.works[e.d.id].what][1]
+			icon = "item_" + Game.works[e.d.id].what
 			if not _told.has(e.d.id):
 				_told[e.d.id] = true
 				WasdUi.toast("%s: %s fertig!" % [Craft.title(e.d.id), Critters.item_name(Game.works[e.d.id].what)], {"icon": icon, "tone": "good", "seconds": 5.0})

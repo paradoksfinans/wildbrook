@@ -420,29 +420,38 @@ func _draw_pad() -> void:
 	if _has_stick():
 		var at := _stick_at if _holds("stick") else Vector2(140, _pad.size.y - 140)
 		var firm := 1.0 if _holds("stick") else 0.6
-		_pad.draw_circle(at, STICK_R, Color(0.05, 0.2, 0.22, 0.30 * firm), true, -1.0, true)
-		_pad.draw_arc(at, STICK_R, 0, TAU, 48, Color(1, 1, 1, 0.65 * firm), 3.0, true)
-		_pad.draw_circle(at + _stick * STICK_R * 0.62, 40, Color(1, 1, 1, 0.85 * firm), true, -1.0, true)
+		# a wooden ring with a cream knob
+		_pad.draw_circle(at, STICK_R, Color(0.28, 0.17, 0.08, 0.32 * firm), true, -1.0, true)
+		_pad.draw_arc(at, STICK_R, 0, TAU, 64, Color(MenuArt.INK, 0.9 * firm), 12.0, true)
+		_pad.draw_arc(at, STICK_R, 0, TAU, 64, Color(Color("cf9150"), firm), 7.0, true)
+		var knob := at + _stick * STICK_R * 0.62
+		_pad.draw_circle(knob + Vector2(0, 3), 41, Color(Color("40240f"), 0.8 * firm), true, -1.0, true)
+		_pad.draw_circle(knob, 41, Color(MenuArt.INK, firm), true, -1.0, true)
+		_pad.draw_circle(knob, 38, Color(Color("fff3d2"), firm), true, -1.0, true)
+		_pad.draw_arc(knob, 30, PI * 1.15, PI * 1.85, 20, Color(1, 1, 1, 0.9 * firm), 4.0, true)
 	var font: Font = WasdUi.face()
 	for b: Dictionary in _buttons:
 		var held := _holds(b.id)
 		var r: float = b.r * (0.93 if held else 1.0)
-		var back := Color("e0683f") if b.lit else Color(1, 1, 1)
-		back.a = 0.95 if b.lit or held else 0.82
-		_pad.draw_circle(b.at + Vector2(0, 3), r, Color(0, 0, 0, 0.22), true, -1.0, true)
-		_pad.draw_circle(b.at, r, back, true, -1.0, true)
+		var back := Color("f08a54") if b.lit else Color("fff3d2")
+		_pad.draw_circle(b.at + Vector2(0, 4), b.r, Color("40240f"), true, -1.0, true)
+		_pad.draw_circle(b.at, r, MenuArt.INK, true, -1.0, true)
+		_pad.draw_circle(b.at, r - 2.5, back.darkened(0.12) if held else back, true, -1.0, true)
+		_pad.draw_arc(b.at, r - 6.0, PI * 1.15, PI * 1.85, 20, Color(1, 1, 1, 0.55), 2.5, true)
 		var pic := _icon(b.icon, b.lit)
-		var side: float = r * 1.05
+		var side: float = r * (1.4 if ResourceLoader.exists(MenuArt.FOLDER % b.icon) else 1.1)
 		_pad.draw_texture_rect(pic, Rect2(b.at - Vector2(side, side) * 0.5, Vector2(side, side)), false)
 		if b.text != "":
 			var wide: float = font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 			var p: Vector2 = b.at + Vector2(-wide * 0.5, b.r + 25.0)
-			_pad.draw_string_outline(font, p, b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 8, Color(0.05, 0.12, 0.12, 0.85))
+			_pad.draw_string_outline(font, p, b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 8, MenuArt.INK)
 			_pad.draw_string(font, p, b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color.WHITE)
 
 
 func _icon(id: String, light: bool) -> Texture2D:
 	var k := id + str(light)
 	if not _icons.has(k):
-		_icons[k] = WasdUi.icon(id, Color.WHITE if light else Color("2b3440"), 72)
+		# without a painted picture, a plain drawing reads better here than a badge on a button
+		var painted := ResourceLoader.exists(MenuArt.FOLDER % id)
+		_icons[k] = WasdUi.icon(id if painted else "line_" + id, Color.WHITE if light else MenuArt.INK, 72)
 	return _icons[k]

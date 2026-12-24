@@ -3,3 +3,4 @@
 recordings/
 devlog/
 *.tmp
+export_presets.cfg

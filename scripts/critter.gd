@@ -160,6 +160,6 @@ func _show_bubble() -> void:
 	_bubble.visible = ready
 	if ready:
 		var item: String = Critters.KINDS[data.kind].gives
-		_bubble.texture = WasdUi.icon(Critters.ITEMS[item][1], Critters.tint(item), 56, false, true)
+		_bubble.texture = WasdUi.icon("item_" + item, Critters.tint(item), 56, false, true)
 		var tall: float = Critters.TALL.get(data.kind, 1.1) + 0.12
 		_bubble.position.y = tall + 0.18

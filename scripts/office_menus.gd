@@ -194,7 +194,7 @@ func _career(box: Control) -> Control:
 		var p := _paper(462)
 		var r := _row(10)
 		p[1].add_child(r)
-		r.add_child(_icon("flag" if d == "race" else Contests.PLAYS[d][1], Game.METAL_COLOR[t], 32))
+		r.add_child(_icon("badge_" + ("flag" if d == "race" else Contests.PLAYS[d][1]), Game.METAL_COLOR[t], 40))
 		var words := _col(-2)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(_label(Game.DISCIPLINES[d]))
@@ -222,7 +222,7 @@ func tours(d: String, level: String, back: Callable) -> void:
 	var body := _col(9)
 	body.custom_minimum_size.x = 980
 	var head := _row(8)
-	head.add_child(_wide(Game.DISCIPLINES[d], "HeaderMedium"))
+	head.add_child(_wide(Game.DISCIPLINES[d], "HeaderSmall"))
 	for t: Array in [["nat", "Nationale Tour", "flag"], ["int", "Internationale Tour", "globe"]]:
 		head.add_child(_button(t[1], t[2], "accent" if t[0] == level else "", func() -> void:
 			_close(box)
@@ -259,7 +259,7 @@ func tours(d: String, level: String, back: Callable) -> void:
 		var p := _paper(462)
 		var r := _row(10)
 		p[1].add_child(r)
-		r.add_child(_icon("trophy" if best in [1, 2, 3] else "map-pin", [Color("e3a92e"), Color("9aa7b5"), Color("c98652")][best - 1] if best in [1, 2, 3] else WasdUi.color("muted"), 30))
+		r.add_child(_icon("badge_trophy" if best in [1, 2, 3] else "map-pin", [Color("e3a92e"), Color("9aa7b5"), Color("c98652")][best - 1] if best in [1, 2, 3] else WasdUi.color("muted"), 30))
 		var words := _col(-2)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(_label("%s · %s" % [e.place, e.name]))
@@ -307,7 +307,7 @@ func _who(d: String, e: Dictionary, back: Callable) -> void:
 			no = "Zu hungrig"
 		var r := _row(12)
 		r.custom_minimum_size.x = 620
-		r.add_child(Widgets.Swatch.new(_look(a), 38) if _is_horse(a) else _icon(_kind_icon(a.kind), (_look(a).coat as Color).darkened(0.12), 30))
+		r.add_child(Widgets.Swatch.new(_look(a), 46, _kind(a)))
 		var words := _col(-2)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(_label(a.name))
@@ -390,7 +390,7 @@ func museum(s: String, there: bool) -> void:
 		var p := _paper(430)
 		var r := _row(10)
 		p[1].add_child(r)
-		r.add_child(_icon(Finds.icon(id) if seen else "question-mark", Color(f[5]).darkened(0.18) if seen else WasdUi.color("muted"), 34))
+		r.add_child(_icon("badge_" + Finds.icon(id) if seen else "question-mark", Color(f[5]).darkened(0.18) if seen else WasdUi.color("muted"), 34))
 		var words := _col(-2)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(_label(f[0] if seen else "Unbekannt (%s)" % Finds.RARE[f[4]]))

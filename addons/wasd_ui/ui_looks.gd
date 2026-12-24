@@ -86,6 +86,19 @@ const LOOKS := {
 		"sizes": {"body": 19, "button": 20, "caption": 15, "small": 22, "medium": 28, "large": 42, "display": 74, "hud": 20, "number": 27},
 		"icon_stroke": 2.5, "bold": 0.7, "spacing": 0, "caps": false, "cut": false, "bevel": false,
 	},
+	## Wildbrook's own: cream paper in a wooden frame, a green sign for the title, buttons like toy blocks.
+	"farm": {
+		"frame": "sticker", "wood": true, "radius": 26, "edge": 3, "shadow": 18, "drop": 5,
+		"panel": Color("fff8e4"), "panel_to": Color("f8e8c4"), "panel_edge": Color("5a3620"),
+		"ink": Color("5a3620"), "text": Color("4a2d1a"), "muted": Color("7d5d3f"), "accent": Color("e0683f"),
+		"button": Color("ffdf94"), "button_to": Color("f6c867"), "button_edge": Color("5a3620"),
+		"well": Color(0.42, 0.26, 0.13, 0.10), "plate": Color("fff6df"),
+		"good": Color("3b8534"), "warn": Color("b9560a"), "bad": Color("c2362e"), "info": Color("2f78b5"),
+		"text_face": "Nunito", "text_weight": 700, "strong_weight": 600, "display_face": "Fredoka", "display_weight": 600,
+		"number_face": "Fredoka", "number_weight": 600, "tracking": 0.0, "label_tracking": 0.0, "upper": false, "grid": 0,
+		"sizes": {"body": 18, "button": 19, "caption": 14, "small": 21, "medium": 27, "large": 36, "display": 84, "hud": 19, "number": 24},
+		"icon_stroke": 2.8, "bold": 0.6, "spacing": 0, "caps": false, "cut": false, "bevel": false,
+	},
 	## Hard edges and flat blocks: pixel-art and retro games.
 	"pixel": {
 		"frame": "pixel", "radius": 0, "edge": 2, "shadow": 0, "drop": 4,
@@ -149,7 +162,7 @@ static func fonts(v: Dictionary, scale := 1.0, own: Font = null, own_display: Fo
 	var label_tracking: float = v["label_tracking"]
 	var result := {
 		"text": Fonts.cut(text, v["text_weight"]),
-		"strong": Fonts.cut(display if v["frame"] == "ornate" else text, v["strong_weight"], roundi(label_tracking * 0.5 * size(v, "button", scale))),
+		"strong": Fonts.cut(display if v["frame"] == "ornate" or v.get("wood", false) else text, v["strong_weight"], roundi(label_tracking * 0.5 * size(v, "button", scale))),
 		"caption": Fonts.cut(display if v["frame"] == "ornate" else text, v["strong_weight"], roundi(label_tracking * size(v, "caption", scale))),
 		"hud": Fonts.cut(text, v["strong_weight"], 0, {"lnum": 1}),
 		"number": Fonts.cut(number, v["number_weight"], 0, {"tnum": 1, "lnum": 1}),
@@ -197,7 +210,7 @@ static func _spec(v: Dictionary, role: String, state: String, scale: float, tint
 		"tech":
 			return _tech(v, role, state, scale, tint)
 		"sticker":
-			return _sticker(v, role, state, scale, tint)
+			return _farm(v, role, state, scale, tint) if v.get("wood", false) else _sticker(v, role, state, scale, tint)
 		"pixel":
 			return _pixel(v, role, state, scale, tint)
 	return _soft(v, role, state, scale, tint)
@@ -263,6 +276,13 @@ static func make(look := "clean", accent: Variant = null, scale := 1.0, font: Fo
 		theme.set_font_size("font_size", header[0], size(v, header[1], s))
 		theme.set_color("font_color", header[0], header_color)
 		theme.set_constant("line_spacing", header[0], 0)
+	if v.get("wood", false):
+		# The title of a menu stands on a green sign; a name in large letters is burnt into the paper.
+		theme.set_stylebox("normal", "HeaderMedium", style(v, "sign", "normal", s))
+		theme.set_color("font_color", "HeaderMedium", Color("fffbe8"))
+		theme.set_color("font_outline_color", "HeaderMedium", Color("2f5c26"))
+		theme.set_constant("outline_size", "HeaderMedium", roundi(6.0 * s))
+		theme.set_color("font_color", "HeaderLarge", Color("8a4518"))
 	theme.set_type_variation("MutedLabel", "Label")
 	theme.set_color("font_color", "MutedLabel", muted)
 	# A small label over a group of things: "OBJECTIVES", "VIDEO".
@@ -480,7 +500,7 @@ static func _dress_button(theme: Theme, kind: String, v: Dictionary, role: Strin
 	var words := plain if role == "quiet" else ink
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		theme.set_color(state, kind, words)
-	theme.set_color("font_disabled_color", kind, Color(words, 0.42))
+	theme.set_color("font_disabled_color", kind, Color(v["text"], 0.55) if v.get("wood", false) else Color(words, 0.42))
 	for state: String in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color", "icon_focus_color"]:
 		theme.set_color(state, kind, Color.WHITE)
 	theme.set_color("icon_disabled_color", kind, Color(1, 1, 1, 0.42))
@@ -917,6 +937,64 @@ static func _tech(v: Dictionary, role: String, state: String, s: float, tint: Va
 			var shades := {"normal": 0.08, "hover": 0.4, "selected": 0.65, "pressed": 1.0}
 			return {"corner": "cut", "radius": 0.0, "fill": Color(main, float(shades.get(state, 0.4))), "room": roundf(3.0 * s)}
 	return {"empty": true}
+
+
+## The farm look: what differs from a sticker. A wooden frame round paper, a sign, and blocks of soft color.
+static func _farm(v: Dictionary, role: String, state: String, s: float, tint: Variant) -> Dictionary:
+	var ink: Color = v["ink"]
+	var main: Color = v["accent"]
+	match role:
+		"panel":
+			var wide := roundf(9.0 * s)
+			var line := roundf(3.0 * s)
+			var spec := {"corner": "round", "radius": roundf(26.0 * s), "fill": v["panel"], "fill_to": v["panel_to"], "edge": ink, "edge_width": line,
+				"lines": [[line, wide, Color("bf7f43")], [line, line, Color("e3a864")], [line + wide - roundf(2.0 * s), roundf(2.0 * s), Color("9a5f2e")], [line + wide, roundf(2.0 * s), ink]],
+				"drop": Vector2(0, roundf(5.0 * s)), "drop_color": Color("40240f"), "shadow": 18.0 * s, "shadow_y": 8.0 * s, "shadow_color": Color(0.12, 0.07, 0.02, 0.35),
+				"room": [roundf(26.0 * s), roundf(22.0 * s), roundf(26.0 * s), roundf(22.0 * s)]}
+			if state == "window":
+				spec["room"] = [roundf(20.0 * s), roundf(50.0 * s), roundf(20.0 * s), roundf(20.0 * s)]
+			return spec
+		"card":
+			var spec := {"corner": "round", "radius": roundf(16.0 * s), "fill": Color("fffdf5"), "fill_to": Color("fdf1d3"), "edge": Color("d3a568"), "edge_width": roundf(2.0 * s),
+				"drop": Vector2(0, roundf(3.0 * s)), "drop_color": Color("c39355"), "room": [roundf(13.0 * s), roundf(9.0 * s), roundf(13.0 * s), roundf(9.0 * s)]}
+			if state != "normal":
+				spec["edge"] = main
+				spec["drop_color"] = main.darkened(0.25)
+			return spec
+		"sign":
+			return {"corner": "round", "radius": roundf(14.0 * s), "fill": Color("7bbb57"), "fill_to": Color("559a41"), "edge": ink, "edge_width": roundf(3.0 * s),
+				"lip": roundf(4.0 * s), "lip_color": Color("3a7430"), "gloss": Color(1, 1, 1, 0.28), "gloss_height": roundf(5.0 * s),
+				"room": [roundf(18.0 * s), roundf(4.0 * s), roundf(18.0 * s), roundf(8.0 * s)]}
+		"plate":
+			return {"corner": "round", "radius": roundf(17.0 * s), "fill": Color("fffaea"), "fill_to": Color("fbeac6"), "edge": ink, "edge_width": roundf(2.5 * s),
+				"drop": Vector2(0, roundf(3.0 * s)), "drop_color": Color("40240f"), "room": [roundf(12.0 * s), roundf(6.0 * s), roundf(14.0 * s), roundf(6.0 * s)]}
+		"button", "icon", "accent":
+			var spec := _sticker(v, role, state, s, null)
+			spec["radius"] = roundf(15.0 * s)
+			spec["edge_width"] = roundf(2.5 * s)
+			spec["gloss_height"] = roundf(5.0 * s)
+			var side := roundf(9.0 * s) if role == "icon" else roundf(16.0 * s)
+			var push: float = spec.get("push", 0.0)
+			spec["room"] = [side, roundf(7.0 * s) + push, side, roundf(7.0 * s) + float(spec["lip"])]
+			if state == "disabled":
+				spec["fill"] = Color("ebdfc6")
+				spec["fill_to"] = Color("e2d3b4")
+				spec["lip_color"] = Color("c9b58f")
+			return spec
+		"quiet":
+			if state == "room":
+				return {"empty": true, "room": Vector2(roundf(6.0 * s), roundf(5.0 * s))}
+			return {"corner": "round", "radius": roundf(14.0 * s), "fill": Color(Color("b98348"), 0.34 if state == "pressed" else (0.26 if state == "hover" else 0.17)),
+				"edge": Color(Color("b98348"), 0.55), "edge_width": roundf(2.0 * s), "room": Vector2(roundf(16.0 * s), roundf(8.0 * s))}
+		"track":
+			return {"corner": "round", "pill": true, "fill": Color("d9bd8f"), "edge": ink, "edge_width": roundf(2.0 * s), "room": [0.0, roundf(5.0 * s), 0.0, roundf(5.0 * s)]}
+		"fill":
+			var color: Color = tint if tint is Color else main
+			return {"corner": "round", "pill": true, "fill": color.lightened(0.16), "fill_to": color.darkened(0.05), "grow": -roundf(2.0 * s)}
+		"row":
+			if state != "selected":
+				return {"corner": "round", "radius": roundf(12.0 * s), "fill": Color("fffdf5") if state == "normal" else Color("ffefc4"), "edge": Color("d3a568"), "edge_width": roundf(2.0 * s), "room": roundf(5.0 * s)}
+	return _sticker(v, role, state, s, tint)
 
 
 static func _sticker(v: Dictionary, role: String, state: String, s: float, tint: Variant) -> Dictionary:

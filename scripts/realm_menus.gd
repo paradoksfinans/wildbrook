@@ -57,7 +57,7 @@ func map() -> void:
 	var body := _col(8)
 	var head := _row(12)
 	var title := _label("Karte", "HeaderMedium")
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_horizontal = Control.SIZE_EXPAND
 	head.add_child(title)
 	head.add_child(_label("Wähl einen offenen Ort, um dorthin zu reisen.", "MutedLabel"))
 	body.add_child(head)
@@ -152,7 +152,7 @@ func seeds() -> void:
 	var fill := func() -> void:
 		p.text("Du hast %d Münzen." % Game.coins, "purse")
 		for g: Array in goods:
-			p.item(g[0], "%s, %d Stück  (du hast %d)" % [item_name(g[0]), g[1], Game.count(g[0])], g[2], "sprout" if (g[0] as String).begins_with("seed_") else Critters.ITEMS[g[0]][1]).disabled = Game.coins < g[2]
+			p.item(g[0], "%s, %d Stück  (du hast %d)" % [item_name(g[0]), g[1], Game.count(g[0])], g[2], "sprout" if (g[0] as String).begins_with("seed_") else "item_" + g[0]).disabled = Game.coins < g[2]
 	fill.call()
 	p.button("close", "Auf Wiedersehen", "quiet")
 	p.back = "close"
@@ -304,7 +304,7 @@ func _bid(h: Dictionary) -> void:
 	right.add_child(_talents(h, 130.0))
 	cols.add_child(right)
 	body.add_child(cols)
-	var now := _label("", "HeaderMedium")
+	var now := _label("", "HeaderSmall")
 	var say := _label("Die Auktionatorin hebt den Hammer. Wer bietet?", "", 560)
 	body.add_child(now)
 	body.add_child(say)

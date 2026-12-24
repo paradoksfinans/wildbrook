@@ -43,7 +43,8 @@ var _goals: WasdPanel
 
 
 func _ready() -> void:
-	WasdUi.look = "light"
+	MenuArt.setup()
+	WasdUi.look = "farm"
 	WasdUi.accent = Color("e0683f")
 	WasdUi.sounds = true
 	Land.build()
@@ -132,6 +133,7 @@ func _title() -> void:
 		if fall != null and fall.gradient.get_color(0).a > 0.5:
 			fall.gradient.set_color(0, Color(0.02, 0.24, 0.30, 0.58))
 			fall.gradient.set_color(1, Color(0.05, 0.35, 0.40, 0.0))
+	MenuArt.title(t)
 	var id: String = await t.chosen
 	if id == "about":
 		await realm.menus.letter("Wildbrook", "Ein ruhiges Spiel über einen alten Hof und ein ganzes Tal voller Tiere.\n\nAlle Figuren, Tiere, Orte und Wettbewerbe sind für dieses Spiel erfunden und gebaut. Kein Tier leidet oder stirbt hier.\n\nGebaut mit der Godot Engine und WASD Engine. Klänge und Musik mit ElevenLabs.")
@@ -218,6 +220,7 @@ func _hud() -> void:
 	_coins = WasdUi.stat("coins", Game.coins)
 	_coins.tone = Color("e0a02c")
 	_clock = WasdUi.stat("sun", "")
+	_clock.tone = Color("e0a02c")
 	var row: Variant = WasdUi.row("top_right")
 	_bag = {}
 	for id: Array in [["hay", "wheat", Color("d9a520")], ["carrot", "carrot", Color("e87f2f")], ["apple", "apple", Color("d8402f")]]:

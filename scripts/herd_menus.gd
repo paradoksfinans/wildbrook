@@ -27,7 +27,7 @@ func _kind_name(k: String) -> String:
 
 
 func _kind_icon(k: String) -> String:
-	return "paw-print" if k == "horse" else Critters.KINDS[k].icon
+	return "kind_" + k
 
 
 func _look(d: Dictionary) -> Dictionary:
@@ -225,10 +225,7 @@ func _card(d: Dictionary, box: Control, tell: Callable) -> Control:
 	var row := _row(10)
 	row.custom_minimum_size.x = 460
 	c.add_child(row)
-	if _is_horse(d):
-		row.add_child(Widgets.Swatch.new(look, 38))
-	else:
-		row.add_child(_icon(_kind_icon(d.kind), (look.coat as Color).darkened(0.14), 32))
+	row.add_child(Widgets.Swatch.new(look, 58, _kind(d)))
 	var words := _col(-2)
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var top := _row(5)
@@ -294,7 +291,7 @@ func _pick_kind() -> void:
 	for k: String in [""] + kinds:
 		var b := _button("Alle Arten (%d)" % _all().size() if k == "" else "%s (%d)" % [_kind_name(k), many[k]], "paw-print" if k == "" else _kind_icon(k), "accent" if k == _want.kind else "", go.bind(k))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size.x = 214
+		b.custom_minimum_size.x = 224
 		g.add_child(b)
 	body.add_child(_scroll(g, 470))
 	var back := func() -> void: go.call(_want.kind)
@@ -471,10 +468,10 @@ func critter_sheet(d: Dictionary, back: Callable) -> void:
 	cols.add_child(right)
 	var acts := _row(8)
 	if Game.ready_to_give(d):
-		acts.add_child(_button("Einsammeln", Critters.ITEMS[kind.gives][1], "accent", func() -> void:
+		acts.add_child(_button("Einsammeln", "item_" + kind.gives, "accent", func() -> void:
 			var got := Game.collect(d)
 			Sfx.play("pick")
-			WasdUi.toast("+%d %s" % [got[1], Critters.item_name(got[0])], {"icon": Critters.ITEMS[got[0]][1], "tone": "good"})
+			WasdUi.toast("+%d %s" % [got[1], Critters.item_name(got[0])], {"icon": "item_" + str(got[0]), "tone": "good"})
 			life.refresh()
 			again.call()))
 	acts.add_child(_button("Füttern", "wheat", "", func() -> void:

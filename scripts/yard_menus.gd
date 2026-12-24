@@ -15,7 +15,7 @@ func catalog(tab: String) -> void:
 	var body := _col(10)
 	var head := _row(10)
 	var title := _label("Bauen", "HeaderMedium")
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_horizontal = Control.SIZE_EXPAND
 	head.add_child(title)
 	head.add_child(_icon("coins", Color("e0a02c"), 24))
 	head.add_child(_label(str(Game.coins), "HeaderSmall"))
@@ -180,7 +180,7 @@ func works(id: String) -> void:
 				Game.stat("made_" + id)
 				Game.tick_goal("craft")
 				Sfx.play("magic", -4.0)
-				WasdUi.toast("+%d %s" % [job.n, item_name(job.what)], {"icon": Critters.ITEMS[job.what][1], "tone": "good"})
+				WasdUi.toast("+%d %s" % [job.n, item_name(job.what)], {"icon": "item_" + job.what, "tone": "good"})
 				Game.save()
 				again.call()))
 		body.add_child(row)
@@ -342,7 +342,7 @@ func green() -> void:
 					var got: Dictionary = Critters.CROPS[p.crop]
 					var n: int = got.yield + int(randf() < 0.35)
 					Game.add_item(p.crop, n)
-					WasdUi.toast("+%d %s" % [n, item_name(p.crop)], {"icon": Critters.ITEMS[p.crop][1], "tone": "good"})
+					WasdUi.toast("+%d %s" % [n, item_name(p.crop)], {"icon": "item_" + p.crop, "tone": "good"})
 					Game.greens[i] = {"crop": p.crop, "grown": got.days - 2.0} if got.again else {"crop": "", "grown": 0.0}
 					Sfx.play("pick")
 					Game.save()
@@ -365,7 +365,7 @@ func _sow(i: int) -> void:
 		return
 	var p := WasdUi.panel("Was säst du?")
 	for c: String in seeds:
-		p.item(c, Critters.item_name(c), "%d Saat" % Game.count("seed_" + c), Critters.ITEMS[c][1])
+		p.item(c, Critters.item_name(c), "%d Saat" % Game.count("seed_" + c), "item_" + c)
 	p.button("close", "Nichts", "quiet")
 	p.back = "close"
 	world.menu_opened()

@@ -95,7 +95,7 @@ func desk(royal: bool) -> void:
 		var row := menus._row(10)
 		row.custom_minimum_size.x = 452
 		c.add_child(row)
-		row.add_child(menus._icon(p[1], Game.METAL_COLOR[t], 34))
+		row.add_child(menus._icon("badge_" + p[1], Game.METAL_COLOR[t], 38))
 		var words := menus._col(-1)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(menus._label(Game.DISCIPLINES[d], "HeaderSmall"))
@@ -148,7 +148,7 @@ func _choose(d: String, royal: bool) -> void:
 	for c: Dictionary in fit:
 		var row := menus._row(12)
 		row.custom_minimum_size.x = 520
-		row.add_child(menus._icon(Critters.KINDS[c.kind].icon, (Critters.look_of(c.kind, c.genes).coat as Color).darkened(0.1), 32))
+		row.add_child(Widgets.Swatch.new(Critters.look_of(c.kind, c.genes), 46, c.kind))
 		var words := menus._col(0)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(menus._label(c.name))

@@ -14,6 +14,9 @@ func _label(text: String, kind := "", wrap := 0.0) -> Label:
 	l.text = text
 	if kind != "":
 		l.theme_type_variation = kind
+	if kind == "HeaderMedium":
+		# the green sign is as wide as its words
+		l.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	if wrap > 0.0:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = wrap

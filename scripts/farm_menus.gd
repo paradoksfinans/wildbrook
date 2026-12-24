@@ -27,8 +27,8 @@ func _icon(id: String, tint: Color, px := 28) -> TextureRect:
 
 func item_icon(id: String, px := 28) -> TextureRect:
 	if id.begins_with("seed_"):
-		return _icon("sprout", Critters.tint(id.substr(5)), px)
-	return _icon(Critters.ITEMS[id][1], Critters.tint(id), px)
+		return _icon("badge_sprout", Critters.tint(id.substr(5)), px)
+	return _icon("item_" + id, Critters.tint(id), px)
 
 
 func item_name(id: String) -> String:
@@ -83,7 +83,7 @@ func critter_card(c: Critter) -> void:
 			need[id].to(d[id])
 	body.add_child(HSeparator.new())
 	if Game.ready_to_give(d):
-		var take := _button("%s einsammeln" % Critters.item_name(kind.gives), Critters.ITEMS[kind.gives][1], "accent", func() -> void:
+		var take := _button("%s einsammeln" % Critters.item_name(kind.gives), "item_" + kind.gives, "accent", func() -> void:
 			_close(card)
 			life.collect(c))
 		body.add_child(take)
@@ -405,7 +405,7 @@ func shop(selling := false) -> void:
 	var body := _col(10)
 	var head := _row(10)
 	var title := _label("Brunos Laden", "HeaderMedium")
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_horizontal = Control.SIZE_EXPAND
 	head.add_child(title)
 	head.add_child(_icon("coins", Color("e0a02c"), 24))
 	var purse := _label(str(Game.coins), "HeaderSmall")
@@ -510,7 +510,7 @@ func plant(i: int) -> void:
 		return
 	var p := WasdUi.panel("Was säst du?")
 	for c: String in seeds:
-		p.item(c, Critters.item_name(c), "%d Saat" % Game.count("seed_" + c), Critters.ITEMS[c][1])
+		p.item(c, Critters.item_name(c), "%d Saat" % Game.count("seed_" + c), "item_" + c)
 	p.button("close", "Nichts", "quiet")
 	p.back = "close"
 	world.menu_opened()

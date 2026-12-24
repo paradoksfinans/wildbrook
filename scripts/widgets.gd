@@ -111,7 +111,7 @@ class Talent:
 
 	func _draw() -> void:
 		var r := size.y * 0.5
-		_pill(0.0, 1.0, WasdUi.color("text") * Color(1, 1, 1, 0.12), r)
+		draw_style_box(WasdUi.style("track"), Rect2(Vector2.ZERO, size))
 		if low >= 0.0:
 			_pill(low / 100.0, high / 100.0, WasdUi.color("accent"), r)
 			return
@@ -121,9 +121,11 @@ class Talent:
 	func _pill(a: float, b: float, c: Color, r: float) -> void:
 		var box := StyleBoxFlat.new()
 		box.bg_color = c
-		box.set_corner_radius_all(int(r))
+		box.set_corner_radius_all(int(r - 2.0))
 		box.anti_aliasing = true
-		draw_style_box(box, Rect2(size.x * a, 0, maxf(size.x * (b - a), size.y), size.y))
+		var full := size.x - 4.0
+		var wide := maxf(full * (b - a), size.y - 4.0)
+		draw_style_box(box, Rect2(2.0 + minf(full * a, full - wide), 2.0, wide, size.y - 4.0))
 
 
 ## A need as a soft bar that glides.
@@ -136,7 +138,7 @@ class Need:
 		_tint = tint
 		add_theme_constant_override("separation", 8)
 		var pic := TextureRect.new()
-		pic.texture = WasdUi.icon(icon, tint, 22)
+		pic.texture = WasdUi.icon(icon, tint, 28)
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 		add_child(pic)
 		var l := Label.new()
@@ -144,7 +146,7 @@ class Need:
 		l.custom_minimum_size.x = 104
 		add_child(l)
 		bar.show_percentage = false
-		bar.custom_minimum_size = Vector2(150, 14)
+		bar.custom_minimum_size = Vector2(150, 18)
 		bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		bar.add_theme_stylebox_override("fill", WasdUi.style("fill", "normal", tint))
@@ -157,26 +159,31 @@ class Need:
 		create_tween().tween_property(bar, "value", v, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
-## The two colours of a coat as a round patch.
+## An animal's face on a disc in the two colours of its coat; the ring shows how rare it is.
 class Swatch:
 	extends Control
 	var look: Dictionary
+	var _face: Texture2D
 
-	func _init(l: Dictionary, px := 34.0) -> void:
+	func _init(l: Dictionary, px := 34.0, kind := "horse") -> void:
 		look = l
 		custom_minimum_size = Vector2(px, px)
 		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		_face = WasdUi.icon("kind_" + kind, null, roundf(px * 0.74))
 
 	func _draw() -> void:
 		var r := minf(size.x, size.y) * 0.5
 		var c := size * 0.5
-		draw_circle(c, r, Genetics.RARITY_COLOR[look.rarity], true, -1.0, true)
-		draw_circle(c, r - 2.5, look.coat, true, -1.0, true)
-		if look.patches or look.spots:
-			for p: Vector2 in [Vector2(-0.3, -0.2), Vector2(0.25, 0.3), Vector2(0.3, -0.35)]:
-				draw_circle(c + p * r, r * (0.28 if look.patches else 0.14), Color("f0e8d8"), true, -1.0, true)
-		draw_arc(c, r * 0.62, PI * 0.95, PI * 1.75, 16, look.mane, r * 0.34, true)
-
+		var dark: Color = look.get("mane", look.get("coat2", look.coat))
+		draw_circle(c, r, MenuArt.INK, true, -1.0, true)
+		draw_circle(c, r - 1.5, Genetics.RARITY_COLOR[look.rarity], true, -1.0, true)
+		draw_circle(c, r - 4.5, look.coat, true, -1.0, true)
+		if look.get("patches", false) or look.get("spots", false):
+			for p: Vector2 in [Vector2(-0.55, -0.3), Vector2(0.6, 0.15), Vector2(0.3, -0.62), Vector2(-0.4, 0.55)]:
+				draw_circle(c + p * (r - 6.0), r * (0.2 if look.get("patches", false) else 0.1), Color("f0e8d8"), true, -1.0, true)
+		draw_arc(c, r - 6.5, PI * 0.1, PI * 0.9, 20, dark, 4.0, true)
+		draw_texture_rect(_face, Rect2(c - Vector2(r, r) * 0.74, Vector2(r, r) * 1.48), false)
 
 ## A family member in the tree.
 class Chip:

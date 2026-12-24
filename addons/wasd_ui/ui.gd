@@ -96,6 +96,10 @@ var _godot_theme: Theme
 ## whether it is shaded and filled. They are drawn again when the look or the scale changes.
 var _icons: Dictionary[String, Array] = {}
 var _missed := {}
+## The game's own painted pictures (Wildbrook): called with an icon's name, its color, and its side in pixels; returns
+## an Image, or null for the line drawing. `own_icons` holds the names that only the game knows.
+var painter := Callable()
+var own_icons := {}
 ## The instance ids of the buttons that `button()` made, which `_dress()` gives the look's case and icon colors again.
 var _made_buttons: Array[int] = []
 ## What follows a node of the game: each a control's instance id, the node's, and how far over it the control stands.
@@ -286,7 +290,7 @@ func color(name: Variant) -> Color:
 ## that stands over the game itself, and `filled` fills its shapes. The texture follows the look and the scale as they
 ## change. `icons()` lists the names; one that is not there gives null and a warning that names the nearest.
 func icon(name: String, tint: Variant = null, size := 24.0, shaded := false, filled := false) -> Texture2D:
-	var found := Icons.find(name)
+	var found := name if own_icons.has(name) else Icons.find(name)
 	if found == "":
 		if not _missed.has(name):
 			_missed[name] = true
@@ -1014,7 +1018,7 @@ func settings(extras: Array = []) -> WasdPanel:
 	if not extras.is_empty():
 		_settings_rows = extras.duplicate(true)
 	var made := WasdPanel.new()
-	made.title = "Options"
+	made.title = "Einstellungen"
 	made.width = 440.0
 	made.back = "back"
 	_settings = made
@@ -1026,12 +1030,12 @@ func settings(extras: Array = []) -> WasdPanel:
 		slider.step = 0.05
 		slider.value = 0.0 if AudioServer.is_bus_mute(index) else db_to_linear(AudioServer.get_bus_volume_db(index))
 		slider.value_changed.connect(_set_volume.bind(bus))
-		_settings_row(made, ("%s volume" % bus) if index == 0 else bus, slider)
+		_settings_row(made, {"Master": "Gesamtlautstärke", "Music": "Musik", "SFX": "Geräusche"}.get(bus, bus), slider)
 	if not OS.has_feature("mobile"):
 		var whole := CheckButton.new()
 		whole.button_pressed = get_window().mode in [Window.MODE_FULLSCREEN, Window.MODE_EXCLUSIVE_FULLSCREEN]
 		whole.toggled.connect(_set_fullscreen)
-		_settings_row(made, "Fullscreen", whole)
+		_settings_row(made, "Vollbild", whole)
 	for extra: Dictionary in _settings_rows:
 		var id: String = extra.get("id", "")
 		var now: Variant = setting(id, extra.get("value", false))
@@ -1049,7 +1053,7 @@ func settings(extras: Array = []) -> WasdPanel:
 			slider.value_changed.connect(_set_setting.bind(id))
 			_settings_row(made, str(extra.get("text", id.capitalize())), slider)
 	made.line()
-	made.button("back", "Back", "accent")
+	made.button("back", "Zurück", "accent")
 	made.pressed.connect(func(_id: String) -> void: close(made))
 	return made
 
@@ -1426,7 +1430,7 @@ func _apply() -> void:
 	_hud.edge = roundf(20.0 * _scale)
 	_hud.gap = roundf(12.0 * _scale)
 	_hud.lift = roundf(44.0 * _scale)
-	_stage.edge = roundf(24.0 * _scale)
+	_stage.edge = roundf((12.0 if _look_values().get("wood", false) else 24.0) * _scale)
 	for stack: BoxContainer in _hud.stacks.values():
 		stack.add_theme_constant_override(&"separation", roundi(8.0 * _scale))
 	_toasts.add_theme_constant_override(&"separation", roundi(6.0 * _scale))
@@ -1451,7 +1455,9 @@ func _paint_icon(entry: Array) -> void:
 		paint = v[tint]
 	var pixels := maxi(roundi(float(entry[3]) * _scale), 4)
 	var blocky := WasdUiLooks.unit(_scale) if v["frame"] == "pixel" else 0
-	var drawn := Icons.image(entry[1], paint, pixels, v["icon_stroke"], entry[5], blocky, 0.6 if shaded else 0.0)
+	var drawn: Image = painter.call(entry[1], paint, pixels) if painter.is_valid() else null
+	if drawn == null:
+		drawn = Icons.image(entry[1], paint, pixels, v["icon_stroke"], entry[5], blocky, 0.6 if shaded else 0.0)
 	if drawn == null:
 		drawn = Image.create_empty(pixels, pixels, false, Image.FORMAT_RGBA8)
 	texture.set_image(drawn)
@@ -1512,7 +1518,7 @@ func _dress(made: Button) -> void:
 			ink = v["on_accent"]
 		elif made.theme_type_variation != &"QuietButton" and (v["button"] as Color).a > 0.6:
 			ink = WasdUiLooks.on(v["button"])
-		made.icon = icon(kept[1], ink, float(size_of("button")) * 1.2 / _scale)
+		made.icon = icon(kept[1], ink, float(size_of("button")) * (1.45 if v.get("wood", false) else 1.2) / _scale)
 	for property: StringName in dressed.keys():
 		dressed[property] = made.get(property)
 	made.set_meta(&"wasd_dressed", dressed)
