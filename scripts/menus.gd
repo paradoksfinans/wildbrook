@@ -306,7 +306,7 @@ func stable_desk() -> void:
 	var p := WasdUi.panel("Stall")
 	p.row("room", s.text, "%d / %d Plätze" % [Game.mine().size(), s.room])
 	p.item("book", "Zuchtbuch", "", "dna")
-	p.item("list", "Meine Pferde", "", "list")
+	p.item("list", "Meine Tiere", "", "list")
 	if Game.stable + 1 < Game.STABLE.size():
 		var n: Dictionary = Game.STABLE[Game.stable + 1]
 		var b: Button = p.item("grow", "Ausbauen: %d Plätze" % n.room, n.cost, "hammer")
@@ -321,9 +321,9 @@ func stable_desk() -> void:
 	world.menu_closed()
 	match id:
 		"book": breeding_book(0, 0)
-		"list": horse_list("Meine Pferde", Game.mine(), func(h: Dictionary) -> void: sheet(h, stable_desk), stable_desk)
+		"list": world.yard.menus.herd()
 		"grow":
-			if Game.pay(Game.STABLE[Game.stable + 1].cost):
+			if Game.pay(Game.STABLE[Game.stable + 1].cost, "Ausbau"):
 				Game.stable += 1
 				Sfx.play("magic")
 				WasdUi.banner("Stall ausgebaut", Game.STABLE[Game.stable].text)
@@ -666,7 +666,7 @@ func race_desk() -> void:
 	var box := PanelContainer.new()  # made first: lambdas copy it
 	var body := _col(10)
 	body.add_child(_label("Rennbahn Wildbrook", "HeaderMedium"))
-	body.add_child(_label("Gold %d · Silber %d · Bronze %d · Pokale %d" % [Game.medals["Gold"], Game.medals["Silber"], Game.medals["Bronze"], Game.cups], "MutedLabel"))
+	body.add_child(_label("%sliga · %s · Podestplätze in Rennen deiner Liga bringen Punkte." % [Game.METALS[Game.league], Circuit.points_text("race")], "MutedLabel"))
 	var g := GridContainer.new()
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 10)
@@ -691,7 +691,7 @@ func race_desk() -> void:
 		if e.id == "cup" and not Game.cup_open():
 			note = "Der nächste Pokal kommt mit der neuen Jahreszeit."
 		elif not open:
-			note = "Erst: Sieg im Rennen der %sliga" % Game.METALS[e.open - 1]
+			note = "Erst: Aufstieg in die %sliga" % Game.METALS[e.open]
 		words.add_child(_label(note, "MutedLabel", 250))
 		if Game.records.has(e.id):
 			words.add_child(_label(("Bestzeit %.1f s" % Game.records[e.id]).replace(".", ","), "MutedLabel"))
@@ -704,6 +704,10 @@ func race_desk() -> void:
 		b.custom_minimum_size.x = 92
 		row.add_child(b)
 		g.add_child(c)
+	if Game.league >= 3:
+		body.add_child(_button("Nationale und internationale Touren", "globe", "", func() -> void:
+			picked[0] = "tours"
+			chosen.done.emit()))
 	body.add_child(_button("Später", "", "quiet", func() -> void: chosen.done.emit()))
 	body.add_child(chosen)
 	box.add_child(body)
@@ -712,6 +716,9 @@ func race_desk() -> void:
 	_close(box)
 	var id: String = picked[0]
 	if id == "":
+		return
+	if id == "tours":
+		world.yard.menus.tours("race", "int" if Circuit.closed("race", "int") == "" else "nat", race_desk)
 		return
 	var fit := Game.mine().filter(func(h: Dictionary) -> bool: return Game.grown(h))
 	if fit.is_empty():

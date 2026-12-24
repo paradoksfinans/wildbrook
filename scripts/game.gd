@@ -50,12 +50,12 @@ const GOALS := [
 	{"id": "start", "text": "Sprich mit Bürgermeisterin Frieda vor dem Haus", "need": 1, "reward": 0},
 	{"id": "care", "text": "Füttere, tränke und bürste dein Pferd", "need": 3, "reward": 60},
 	{"id": "pick", "text": "Ernte Möhren im Beet oder Äpfel am Baum", "need": 4, "reward": 40},
-	{"id": "train", "text": "Trainiere dein Pferd einmal", "need": 1, "reward": 80},
+	{"id": "train", "text": "Trainiere eines deiner Tiere", "need": 1, "reward": 80},
 	{"id": "hens", "text": "Kauf bei Tierhändlerin Greta im Dorf zwei Hühner", "need": 2, "reward": 90},
 	{"id": "plant", "text": "Säe auf dem Feld westlich der Koppel etwas aus", "need": 2, "reward": 60},
 	{"id": "race", "text": "Komm im Dorfrennen unter die ersten drei", "need": 1, "reward": 350},
 	{"id": "gather", "text": "Sammle Eier, Milch oder Wolle deiner Tiere ein", "need": 3, "reward": 80},
-	{"id": "buy", "text": "Kauf bei Züchterin Alma im Dorf ein zweites Pferd", "need": 1, "reward": 100},
+	{"id": "buy", "text": "Hol dir ein weiteres Tier: bei Alma, Greta oder einem anderen Händler", "need": 1, "reward": 100},
 	{"id": "breed", "text": "Wähle im Zuchtbuch am Stall ein Paar", "need": 1, "reward": 0},
 	{"id": "birth", "text": "Schlaf im Haus, bis das Fohlen da ist", "need": 1, "reward": 150},
 	{"id": "fish", "text": "Fang vom Steg am Teich einen Fisch", "need": 1, "reward": 80},
@@ -66,15 +66,15 @@ const GOALS := [
 	{"id": "young", "text": "Züchte auf der Weide ein Jungtier", "need": 1, "reward": 150},
 	{"id": "craft", "text": "Stell in einem deiner Gebäude etwas her", "need": 1, "reward": 150},
 	{"id": "contest", "text": "Nimm mit einem Hoftier an einem Wettbewerb teil", "need": 1, "reward": 250},
-	{"id": "region", "text": "Gewinne das Regionalrennen", "need": 1, "reward": 500},
+	{"id": "region", "text": "Steig in einer Disziplin deiner Wahl in die Silberliga auf", "need": 1, "reward": 500},
 	{"id": "lake", "text": "Öffne das Tor zum Kristallsee im Südosten", "need": 1, "reward": 300},
-	{"id": "hurdle", "text": "Komm in einem Hürdenlauf unter die ersten drei", "need": 1, "reward": 300},
-	{"id": "cup", "text": "Gewinne den Wildbrook-Pokal", "need": 1, "reward": 1000},
+	{"id": "hurdle", "text": "Tritt in drei verschiedenen Disziplinen an", "need": 1, "reward": 300},
+	{"id": "cup", "text": "Gewinne den Wildbrook-Pokal oder eine Tierschau", "need": 1, "reward": 1000},
 	{"id": "nature", "text": "Trag 6 wilde Tiere ins Naturbuch ein", "need": 1, "reward": 400},
 	{"id": "spirit", "text": "Finde heraus, wer nachts im Steinkreis steht", "need": 1, "reward": 500},
 	{"id": "silver", "text": "Öffne den Pass in die Silberberge im Norden", "need": 1, "reward": 400},
 	{"id": "arena", "text": "Öffne das Tor zur Königlichen Arena im Osten", "need": 1, "reward": 400},
-	{"id": "dynasty", "text": "Gewinne die Landesmeisterschaft mit einem selbst gezüchteten Pferd", "need": 1, "reward": 3000},
+	{"id": "dynasty", "text": "Gewinne ab der Goldliga mit einem Tier, das bei dir geboren ist", "need": 1, "reward": 3000},
 	{"id": "frost", "text": "Wandere von den Silberbergen ins Frosttal", "need": 1, "reward": 500},
 	{"id": "island", "text": "Reparier das Boot am Kristallsee und setz zur Paradiesinsel über", "need": 1, "reward": 600},
 	{"id": "rare", "text": "Gewinne das Vertrauen eines seltenen Wildtiers", "need": 1, "reward": 800},
@@ -83,9 +83,22 @@ const GOALS := [
 	{"id": "fest", "text": "Feiere ein Fest auf dem Dorfplatz, immer am vierten Tag der Jahreszeit", "need": 1, "reward": 500},
 	{"id": "pages", "text": "Finde alle acht Tagebuchseiten deines Großvaters", "need": 1, "reward": 2000},
 	{"id": "champion", "text": "Erreiche in einer Disziplin die Championliga", "need": 1, "reward": 4000},
-	{"id": "legend", "text": "Gewinne das Legendenrennen", "need": 1, "reward": 10000}]
+	{"id": "legend", "text": "Steig in einer Disziplin in die Legendenliga auf", "need": 1, "reward": 6000},
+	{"id": "order", "text": "Schick die erste Lieferung an eine andere Stadt (Hofbuch, Lieferungen)", "need": 1, "reward": 400},
+	{"id": "finds15", "text": "Entdecke 15 verschiedene Funde: Insekten, Pflanzen, Fossilien und mehr", "need": 1, "reward": 800},
+	{"id": "museum", "text": "Schenk Professorin Theodora im Dorf fünf Funde für ihr Museum", "need": 5, "reward": 800},
+	{"id": "skills", "text": "Bring ein Hoftier im Training auf Schnitt 40", "need": 1, "reward": 1000},
+	{"id": "fame5", "text": "Erreiche mit Lieferungen und Titeln Ansehen 5", "need": 1, "reward": 2000},
+	{"id": "project", "text": "Finanziere ein Dorfprojekt", "need": 1, "reward": 1500},
+	{"id": "finds40", "text": "Entdecke 40 verschiedene Funde", "need": 1, "reward": 2500},
+	{"id": "national", "text": "Werde Landesmeister in einer Disziplin deiner Wahl", "need": 1, "reward": 8000},
+	{"id": "finds80", "text": "Entdecke 80 verschiedene Funde", "need": 1, "reward": 6000},
+	{"id": "national5", "text": "Hol Landestitel in fünf verschiedenen Disziplinen", "need": 1, "reward": 15000},
+	{"id": "world", "text": "Werde Weltmeister in einer Disziplin deiner Wahl", "need": 1, "reward": 25000},
+	{"id": "museum_all", "text": "Mach das Museum von Wildbrook vollständig", "need": 1, "reward": 30000},
+	{"id": "grand", "text": "Werde Weltmeister in allen zehn Disziplinen", "need": 1, "reward": 100000}]
 
-const DISCIPLINES := {"race": "Pferderennen", "agility": "Hunde-Agility", "herding": "Schafe hüten", "parkour": "Katzen-Parcours", "olympics": "Hühner-Olympiade", "hop": "Kaninhop", "flight": "Flugwettbewerb"}
+const DISCIPLINES := {"show": "Große Tierschau", "agility": "Agility", "herding": "Schafe hüten", "parkour": "Kletterparcours", "olympics": "Geflügel-Olympiade", "hop": "Hüpfturnier", "flight": "Flugwettbewerb", "trail": "Geländelauf", "rally": "Hofrallye", "race": "Pferderennen"}
 const METALS: Array[String] = ["Bronze", "Silber", "Gold", "Platin", "Diamant", "Champion", "Legende"]
 const METAL_COLOR: Array[Color] = [Color("c98652"), Color("9aa7b5"), Color("e3a92e"), Color("6fb7b0"), Color("58a8ee"), Color("b463dd"), Color("ee5a6a")]
 
@@ -97,7 +110,8 @@ const AREA_NEED := {
 ## Values that came with versions 0.3 to 1.0; an older save starts with these.
 const FRESH := {
 	"areas": {}, "tame": {}, "tame_day": {}, "rained": false, "post": {}, "scout_day": -9, "built": [], "works": {}, "wares": {}, "greens": [], "helpers": {},
-	"tiers": {}, "bests": {}, "badges": {}, "pages": {}, "fest": {}, "champions": [], "stud": [], "auction": {}, "tested": {}, "colors": {}, "stats": {}, "lead": {}}
+	"tiers": {}, "bests": {}, "badges": {}, "pages": {}, "fest": {}, "champions": [], "stud": [], "auction": {}, "tested": {}, "colors": {}, "stats": {}, "lead": {},
+	"trade": {}, "orders": [], "fame": 0, "projects": {}, "ledger": {}, "rank": {}, "tour": {}, "titles": {}, "finals": {}, "finds": {}, "museum": {}, "sets": {}, "places": {}, "maps": {}, "stars": {}}
 
 var started := false
 var day := 1
@@ -156,6 +170,21 @@ var tested := {}             # horses whose genes are known
 var colors := {}             # kind -> {colour index: true}
 var stats := {}              # counters for achievements
 var lead := {}               # breeding records
+var trade := {}              # prices: {"glut": item -> 0 to 1, "hot", "cold"}, see Trade
+var orders: Array = []       # deliveries to other towns
+var fame := 0                # the good name of the farm
+var projects := {}           # village project -> stage
+var ledger := {}             # income and spending: {"now", "days"}
+var rank := {}               # discipline -> league points
+var tour := {}               # discipline -> {venue: best place}
+var titles := {}             # "nat" or "int" -> {discipline: how often}
+var finals := {}             # championship -> season count of the last start
+var finds := {}              # find -> {"n", "day"}, see Finds
+var museum := {}             # find -> day it was given
+var sets := {}               # full sets of the museum
+var places := {}             # places seen
+var maps := {}               # treasure maps: false until dug up
+var stars := {}              # favourite animals by id
 
 
 func _ready() -> void:
@@ -190,7 +219,6 @@ func new_game() -> void:
 	outfit = {"skin": "e8b48c", "shirt": "5a93ad", "vest": "8a5a36", "pants": "55607a", "hair": "6b4128", "hat": "e0ba70", "band": "e8734f", "style": "Long", "wear": "hat", "on": ["VestPart", "Scarf"]}
 	cup_season = -1
 	cups = 0
-	new_quests()
 	horses = {}
 	next_id = 1
 	stable = 0
@@ -204,6 +232,8 @@ func new_game() -> void:
 	medals = {"Gold": 0, "Silber": 0, "Bronze": 0}
 	foals_born = 0
 	_fresh()
+	new_quests()
+	Trade.new_orders()
 
 
 func _fresh() -> void:
@@ -219,7 +249,7 @@ const KEPT: Array[String] = ["day", "hour", "coins", "items", "horses", "next_id
 func save() -> void:
 	if not started:
 		return
-	var data := {"version": 3, "goal_id": GOALS[goal].id if goal < GOALS.size() else "end"}
+	var data := {"version": 4, "goal_id": GOALS[goal].id if goal < GOALS.size() else "end"}
 	for k in KEPT:
 		data[k] = get(k)
 	for k: String in FRESH:
@@ -244,6 +274,8 @@ func load_game() -> bool:
 	var at: String = data.get("goal_id", OLD_GOALS[goal] if goal < OLD_GOALS.size() else "end")
 	if at == "end" and data.get("version", 1) < 3:
 		at = "frost"
+	elif at == "end" and data.get("version", 1) < 4:
+		at = "order"
 	goal = GOALS.size()
 	for i in GOALS.size():
 		if GOALS[i].id == at:
@@ -256,6 +288,8 @@ func load_game() -> bool:
 		new_quests()
 	for id: int in critters:
 		learn_color(critters[id])
+	if orders.is_empty():
+		Trade.new_orders()
 	started = true
 	return true
 
@@ -272,8 +306,8 @@ func area_steps(id: String) -> Array:
 	var out: Array = [["%d Münzen" % n.coins, coins >= n.coins]]
 	if n.has("wood"): out.append(["%d Holz" % n.wood, count("wood") >= n.wood])
 	if n.has("nature"): out.append(["%d Tiere im Naturbuch" % n.nature, nature_seen() >= n.nature])
-	if n.has("league"): out.append(["Ein Sieg im Dorfrennen", league >= n.league])
-	if n.has("foals"): out.append(["%d eigene Fohlen" % n.foals, foals_born >= n.foals])
+	if n.has("league"): out.append(["Silberliga in einer Disziplin", top_tier() >= n.league])
+	if n.has("foals"): out.append(["%d Jungtiere auf dem Hof geboren" % n.foals, foals_born + stats.get("young", 0) >= n.foals])
 	if n.has("area"): out.append(["%s erreicht" % Land.AREAS[n.area].name, area_open(n.area)])
 	return out
 
@@ -324,29 +358,34 @@ func tier(discipline: String) -> int:
 	return league if discipline == "race" else tiers.get(discipline, 0)
 
 
-## A win lifts the discipline into the next league.
-func promote(discipline: String) -> bool:
-	var t := tier(discipline)
-	if t >= 6:
-		return false
-	if discipline != "race":
-		tiers[discipline] = t + 1
-	if t + 1 >= 5:
-		tick_goal("champion")
-	return true
+func top_tier() -> int:
+	var t := 0
+	for d: String in DISCIPLINES:
+		t = maxi(t, tier(d))
+	return t
+
+
+## Different disciplines the player has taken part in
+func tried() -> int:
+	var n := int(horses.values().any(func(h: Dictionary) -> bool: return h.races > 0))
+	for d: String in DISCIPLINES:
+		n += int(d != "race" and bests.has(d))
+	return n
 
 
 # --- money and things ---------------------------------------------------------
 
-func earn(amount: int) -> void:
+func earn(amount: int, why := "Sonstige Einnahmen") -> void:
 	coins += amount
+	Trade.note(why, amount)
 	changed.emit()
 
 
-func pay(amount: int) -> bool:
+func pay(amount: int, why := "Einkäufe") -> bool:
 	if coins < amount:
 		return false
 	coins -= amount
+	Trade.note(why, -amount)
 	changed.emit()
 	return true
 
@@ -475,7 +514,7 @@ func market() -> Array:
 
 
 func buy(h: Dictionary) -> bool:
-	if room_left() <= 0 or not pay(price(h)):
+	if room_left() <= 0 or not pay(price(h), "Tiere"):
 		return false
 	h.owner = "me"
 	offers.erase(h.id)
@@ -485,7 +524,7 @@ func buy(h: Dictionary) -> bool:
 
 
 func sell(h: Dictionary) -> void:
-	earn(roundi(price(h) * 0.7))
+	earn(roundi(price(h) * 0.7), "Tiere")
 	h.owner = "sold"
 	horses_changed.emit()
 
@@ -542,7 +581,7 @@ func train(h: Dictionary, stat: String, quality: float) -> float:
 		wit *= 1.2
 	var gap := maxf(limit - h.cur[stat], 0.0)
 	wit *= 1.0 + 0.1 * mini(built_count("jump"), 3)
-	var gain := minf((0.6 + gap * 0.14) * quality * wit, gap)
+	var gain := minf((0.6 + gap * 0.14) * quality * wit * Trade.learning(), gap)
 	h.cur[stat] += gain
 	return gain
 
@@ -556,7 +595,7 @@ func tire(h: Dictionary, amount: float) -> void:
 ## Time passes for all horses. Nobody falls ill or dies; needs only sink to a floor.
 func pass_hours(hours: float, asleep := false) -> void:
 	var list := mine()
-	var k := 0.5 if asleep else 1.0
+	var k := (0.5 if asleep else 1.0) * (1.0 - 0.1 * Trade.stage("clinic"))
 	for h: Dictionary in list:
 		var n: Dictionary = h.needs
 		n.food = maxf(n.food - 3.2 * hours * k, 12.0)
@@ -609,7 +648,7 @@ func can_breed(h: Dictionary) -> String:
 
 
 func breed(sire: Dictionary, dam: Dictionary) -> bool:
-	if room_left() <= 0 or not pay(BREED_COST):
+	if room_left() <= 0 or not pay(BREED_COST, "Zucht"):
 		return false
 	dam.preg = {"sire": sire.id, "due": day + CARRY}
 	tick_goal("breed")
@@ -663,7 +702,7 @@ func tick_goal(id: String, n := 1) -> void:
 		goal += 1
 		goal_count = 0
 		if done.reward > 0:
-			earn(done.reward)
+			earn(done.reward, "Ziele und Erfolge")
 		goal_done.emit(done.text, done.reward)
 		# a step the player already took does not block the way
 		if goal < GOALS.size():
@@ -678,13 +717,27 @@ func _already(id: String) -> bool:
 	if AREA_NEED.has(id):
 		return areas.has(id)
 	match id:
-		"buy": return mine().size() > 1
+		"buy": return mine().size() + critters.size() > 1
 		"hens": return critters.size() > 2
 		"nature": return nature_seen() >= 6
-		"cup": return cups > 0
+		"cup": return cups > 0 or tier("show") > 0
+		"hurdle": return tried() >= 3
+		"order": return stats.get("orders", 0) > 0
+		"finds15": return finds.size() >= 15
+		"finds40": return finds.size() >= 40
+		"finds80": return finds.size() >= 80
+		"museum": return museum.size() >= 5
+		"museum_all": return museum.size() >= Finds.total()
+		"skills": return critters.values().any(func(c: Dictionary) -> bool: return Circuit.mean(c) >= 40.0)
+		"fame5": return Trade.level() >= 5
+		"project": return Trade.stages() > 0
+		"national": return Circuit.all_titles("nat") > 0
+		"national5": return Circuit.all_titles("nat") >= 5
+		"world": return Circuit.all_titles("int") > 0
+		"grand": return Circuit.all_titles("int") >= DISCIPLINES.size()
 		"wood": return nature.has("woods")
 		"birth": return foals_born > 0
-		"region": return league > 1
+		"region": return top_tier() >= 1
 		"spirit": return spirit_visits >= 3
 		"build": return not built.is_empty()
 		"craft": return stats.get("crafted", 0) > 0
@@ -693,8 +746,8 @@ func _already(id: String) -> bool:
 		"lab": return not tested.is_empty()
 		"fest": return not fest.is_empty()
 		"pages": return pages.size() >= 8
-		"champion": return DISCIPLINES.keys().any(func(d: String) -> bool: return tier(d) >= 5)
-		"legend": return stats.get("legend", 0) > 0
+		"champion": return top_tier() >= 5
+		"legend": return top_tier() >= 6 or stats.get("legend", 0) > 0
 	return false
 
 
@@ -767,21 +820,23 @@ func greta_offers(kind: String) -> Array:
 
 
 func buy_critter(d: Dictionary) -> bool:
-	if not room_for(d.kind) or not pay(critter_price(d)):
+	if not room_for(d.kind) or not pay(critter_price(d), "Tiere"):
 		return false
 	greta[d.kind].erase(d)
 	critters[d.id] = d
 	learn_color(d)
 	d.last = day - Critters.KINDS[d.kind].every + 1
 	critters_changed.emit()
+	tick_goal("buy")
 	if d.kind == "chicken":
 		tick_goal("hens")
 	return true
 
 
 func sell_critter(d: Dictionary) -> void:
-	earn(roundi(critter_price(d) * 0.6))
+	earn(roundi(critter_price(d) * 0.6), "Tiere")
 	critters.erase(d.id)
+	stars.erase(d.id)
 	critters_changed.emit()
 
 
@@ -855,7 +910,7 @@ func critter_can_breed(d: Dictionary) -> String:
 
 
 func breed_critters(sire: Dictionary, dam: Dictionary) -> bool:
-	if not room_for(dam.kind) or not pay(critter_breed_cost(dam.kind)):
+	if not room_for(dam.kind) or not pay(critter_breed_cost(dam.kind), "Zucht"):
 		return false
 	dam.preg = {"genes": sire.genes.duplicate(true), "sire": sire.name, "gen": sire.gen, "due": day + Critters.KINDS[dam.kind].carry}
 	save()
@@ -949,14 +1004,14 @@ func _farm_morning(news: Array) -> void:
 	var sold := 0
 	var income := 0
 	for id: String in wares.keys():
-		while wares[id] > 0 and sold < 10:
+		while wares[id] > 0 and sold < shop_sales():
 			wares[id] -= 1
 			sold += 1
-			income += roundi(Critters.ITEMS[id][2] * 1.25)
+			income += shop_price(id)
 		if wares[id] <= 0:
 			wares.erase(id)
 	if sold > 0:
-		earn(income)
+		earn(income, "Hofladen")
 		stat("sold", sold)
 		news.append({"text": "Hofladen: %d Sachen verkauft, +%d Münzen" % [sold, income], "icon": "store"})
 	var fees := 0
@@ -966,8 +1021,19 @@ func _farm_morning(news: Array) -> void:
 		else:
 			fees += stud_fee(horses[id])
 	if fees > 0:
-		earn(fees)
+		earn(fees, "Zucht")
 		news.append({"text": "Deckgeld für deine Hengste: +%d Münzen" % fees, "icon": "hand-coins"})
+
+	Trade.morning(news)
+
+
+## A good name brings more guests to the farm shop.
+func shop_sales() -> int:
+	return 10 + Trade.level() / 2
+
+
+func shop_price(id: String) -> int:
+	return roundi(Critters.ITEMS[id][2] * maxf(1.25 * minf(Trade.factor(id), 1.2), 1.1))
 
 
 ## What other farms pay each day for a stallion of fame.
@@ -1047,7 +1113,8 @@ func fill_quest(q: Dictionary) -> bool:
 	add_item(q.item, -q.n)
 	q.done = true
 	friends[q.who] = friends.get(q.who, 0) + 1
-	earn(q.reward)
+	earn(q.reward, "Aufträge im Dorf")
+	Trade.praise(3)
 	tick_goal("quest")
 	save()
 	return true

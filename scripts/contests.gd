@@ -4,20 +4,25 @@ extends Node3D
 
 ## discipline -> animals, icon, what one does, kind of play
 const PLAYS := {
-	"agility": [["dog"], "dog", "Gib Kommandos: springen, kriechen, Slalom, Wippe", "course"],
+	"show": [[], "sparkles", "Jede Tierart darf vor die Jury: Schönheit, Pflege, Können und Haltung zählen", "course"],
+	"agility": [["dog", "fox"], "dog", "Gib Kommandos: springen, kriechen, Slalom, Wippe", "course"],
 	"herding": [["dog"], "fence", "Treib die Schafe mit dem Hund ins Gatter", "herd"],
-	"parkour": [["cat", "redpanda"], "cat", "Klettern, balancieren, durch Reifen springen", "course"],
-	"olympics": [["chicken", "goose", "duck", "peacock", "penguin"], "egg", "Hüpfen, flattern, Körner picken", "course"],
+	"parkour": [["cat", "redpanda", "fox"], "cat", "Klettern, balancieren, durch Reifen springen", "course"],
+	"olympics": [["chicken", "goose", "duck", "peacock", "penguin", "flamingo"], "egg", "Hüpfen, flattern, Körner picken", "course"],
 	"hop": [["rabbit", "kangaroo"], "rabbit", "Sprung um Sprung im richtigen Takt", "course"],
-	"flight": [["falcon", "pigeon", "parrot"], "bird", "Fliege durch alle Ringe über dem Kristallsee", "fly"]}
+	"flight": [["falcon", "pigeon", "parrot"], "bird", "Fliege durch alle Ringe über dem Kristallsee", "fly"],
+	"trail": [["goat", "alpaca", "donkey", "reindeer"], "mountain", "Über Hürden, Balken und Kisten wie im Gebirge", "course"],
+	"rally": [["pig", "sheep", "cow", "capybara", "turtle"], "tractor", "Wippe, Tunnel, Leckerbissen: der große Hofspaß", "course"]}
 ## what stands on the course: model, key, command, size, length in m, how high the animal goes
 const STATIONS := {
 	"jump": ["jump", "space", "Hopp!", 0.8, 2.2, 0.75], "hoop": ["hoop", "space", "Durch den Reifen!", 0.75, 2.4, 0.95], "tunnel": ["tunnel", "down", "Kriechen!", 1.0, 3.0, 0.0], "seesaw": ["seesaw", "up", "Langsam!", 1.0, 3.2, 0.5],
 	"slalom": ["slalom", "sides", "Slalom: A, D, A, D", 1.0, 5.0, 0.0], "plank": ["plank", "up", "Balance!", 0.8, 3.4, 0.45], "crate": ["crate", "space", "Hinauf!", 0.75, 2.4, 0.95], "bale": ["haybale", "space", "Flattern!", 0.6, 2.2, 0.9],
-	"grain": ["flowerpot", "down", "Picken!", 0.8, 1.6, 0.0], "hedge": ["hedge", "space", "Hopp!", 0.55, 2.2, 0.75]}
+	"grain": ["flowerpot", "down", "Picken!", 0.8, 1.6, 0.0], "hedge": ["hedge", "space", "Hopp!", 0.55, 2.2, 0.75],
+	"leap": ["", "space", "Kunststück!", 1.0, 2.0, 0.45], "proud": ["", "up", "Kopf hoch!", 1.0, 2.0, 0.0], "bow": ["", "down", "Verbeugen!", 1.0, 2.0, 0.0]}
 const COURSE := {
 	"agility": ["jump", "tunnel", "slalom", "hoop", "seesaw"], "parkour": ["crate", "plank", "hoop", "tunnel", "crate"],
-	"olympics": ["bale", "grain", "slalom", "jump", "grain"], "hop": ["jump", "hedge", "jump", "jump", "hedge"]}
+	"olympics": ["bale", "grain", "slalom", "jump", "grain"], "hop": ["jump", "hedge", "jump", "jump", "hedge"],
+	"trail": ["crate", "plank", "jump", "slalom", "hedge"], "rally": ["grain", "seesaw", "tunnel", "bale", "slalom"], "show": ["proud", "bow", "leap", "bow", "proud"]}
 const KEYS := {"space": "Leertaste", "down": "S", "up": "W", "sides": "A / D"}
 const NAMES: Array[String] = ["Pfeffer", "Zimt", "Blitz", "Rosalie", "Knöpfchen", "Kaktus", "Fräulein Flink", "Turbo", "Biene", "Schnecke", "Komet", "Möhrchen", "Wirbel", "Pommes", "Sternchen"]
 const SEMI := Vector2(22.0, 9.5)
@@ -29,7 +34,13 @@ var menus := RealmMenus.new()
 
 var _mode := ""
 var _kind := ""
-var _tier := 0
+var _tier := 0                   # 0 to 8, for the course itself
+var _level := 0.0                # 0 to about 10, for the rivals
+var _event := {}                 # a stop of a tour, see Circuit.event
+var _mods := {}                  # what is special there
+var _names: Array = []
+var _hits := 0
+var last := {}                   # the last result, for tests
 var _hero: CritterVisual
 var _data := {}
 var _stage: Node3D
@@ -69,52 +80,60 @@ func setup(w: World) -> void:
 
 func desk(royal: bool) -> void:
 	var box := PanelContainer.new()
-	var body := menus._col(10)
+	var body := menus._col(9)
 	body.add_child(menus._label("Wettbewerbe der Arena" if royal else "Tierwettbewerbe", "HeaderMedium"))
-	body.add_child(menus._label("Ein Sieg bringt dich in die nächste Liga. Ab Gold wird in der Königlichen Arena gespielt." if not royal else "Von Bronze bis Legende: Wer gewinnt, steigt auf.", "MutedLabel"))
+	body.add_child(menus._label("Podestplätze bringen Ligapunkte: 3, 2 und 1. " + ("Ab der Goldliga wird in der Königlichen Arena gespielt." if not royal else "Ab Platin warten die Touren durch das Land und die Welt."), "MutedLabel"))
 	if wet():
 		body.add_child(menus._label("Heute ist es nass: Der Boden ist rutschig und der Wind böig, dafür gibt es ein Viertel mehr Preisgeld.", "WarnLabel"))
-	var g := menus._grid(2, 10)
+	var g := menus._grid(2, 8)
 	for d: String in PLAYS:
 		var p: Array = PLAYS[d]
 		var t := Game.tier(d)
 		var fit := _fit(d)
 		var c := PanelContainer.new()
 		c.theme_type_variation = "CardPanel"
-		var row := menus._row(12)
-		row.custom_minimum_size.x = 440
+		var row := menus._row(10)
+		row.custom_minimum_size.x = 452
 		c.add_child(row)
-		row.add_child(menus._icon(p[1], Game.METAL_COLOR[t], 36))
+		row.add_child(menus._icon(p[1], Game.METAL_COLOR[t], 34))
 		var words := menus._col(-1)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(menus._label(Game.DISCIPLINES[d], "HeaderSmall"))
-		words.add_child(menus._label(p[2], "MutedLabel", 270))
-		var note := "%sliga" % Game.METALS[t] + (" · Bestzeit %.1f s" % Game.bests[d] if Game.bests.has(d) else "")
-		var l := menus._label(note.replace(".", ","), "Caption")
-		l.add_theme_color_override("font_color", Game.METAL_COLOR[t].darkened(0.2))
+		words.add_child(menus._label(p[2], "MutedLabel", 260))
+		var l := menus._label("%sliga · %s" % [Game.METALS[t], Circuit.points_text(d)], "Caption", 260)
+		l.add_theme_color_override("font_color", Game.METAL_COLOR[t].darkened(0.25))
 		words.add_child(l)
 		row.add_child(words)
+		var acts := menus._col(5)
+		acts.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var b := menus._button("Los", "play", "accent", func() -> void:
 			menus._close(box)
 			_choose(d, royal))
-		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		if fit.is_empty():
 			b.disabled = true
 			b.text = "Tier fehlt"
-			b.tooltip_text = "Dafür brauchst du: " + " oder ".join((p[0] as Array).map(func(k: String) -> String: return Critters.KINDS[k].name))
+			words.add_child(menus._label("Dafür brauchst du: " + " oder ".join((p[0] as Array).map(func(k: String) -> String: return Critters.KINDS[k].name)), "WarnLabel", 260))
 		elif t >= 2 and not royal:
 			b.disabled = true
 			b.text = "In der Arena"
-		row.add_child(b)
+		acts.add_child(b)
+		if t >= 3:
+			acts.add_child(menus._button("Touren", "globe", "", func() -> void:
+				menus._close(box)
+				world.yard.menus.tours(d, "int" if Circuit.closed(d, "int") == "" else "nat", desk.bind(royal))))
+		row.add_child(acts)
 		g.add_child(c)
-	body.add_child(g)
+	body.add_child(menus._scroll(g, 480))
 	body.add_child(menus._button("Später", "", "quiet", func() -> void: menus._close(box)))
 	box.add_child(body)
 	menus._open(box, func() -> void: menus._close(box))
 
 
+## Grown animals that may take part, the most able first
 func _fit(d: String) -> Array:
-	return Game.critters.values().filter(func(c: Dictionary) -> bool: return c.kind in PLAYS[d][0] and Game.critter_grown(c))
+	var list: Array = Game.critters.values().filter(func(c: Dictionary) -> bool: return (PLAYS[d][0].is_empty() or c.kind in PLAYS[d][0]) and Game.critter_grown(c))
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return Circuit.mean(a) + a.trust * 0.2 > Circuit.mean(b) + b.trust * 0.2)
+	return list
 
 
 func _choose(d: String, royal: bool) -> void:
@@ -133,7 +152,7 @@ func _choose(d: String, royal: bool) -> void:
 		var words := menus._col(0)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.add_child(menus._label(c.name))
-		words.add_child(menus._label("Vertrauen %d · satt zu %d %%" % [roundi(c.trust), roundi(c.food)], "MutedLabel"))
+		words.add_child(menus._label("%s · Können %d · Vertrauen %d · satt zu %d %%" % [Critters.KINDS[c.kind].name, roundi(Circuit.mean(c)), roundi(c.trust), roundi(c.food)], "MutedLabel"))
 		row.add_child(words)
 		row.add_child(menus._button("Antreten", "", "accent", func() -> void:
 			menus._close(box)
@@ -157,17 +176,25 @@ func _check(c: Dictionary, d: String) -> void:
 
 # --- one contest from fade to fade ---------------------------------------------------------
 
-func play(c: Dictionary, d: String) -> void:
+func play(c: Dictionary, d: String, event := {}) -> void:
 	_data = c
 	_kind = d
-	_tier = Game.tier(d)
+	_event = event
+	_level = event.get("strength", float(Game.tier(d)))
+	_tier = clampi(int(_level), 0, 8)
+	_mods = (event.get("mods", {}) as Dictionary).duplicate()
+	if event.is_empty() and wet():
+		_mods["wet"] = true
 	_mode = PLAYS[d][3]
+	_names = NAMES.duplicate()
+	_names.shuffle()
 	if not Game.stats.has("seen_" + d):
 		Game.stat("seen_" + d)
 		await world._say("Ida", {
 			"course": ["Dein Tier läuft von selbst. Du gibst die Kommandos!", "Drück den angezeigten Knopf, wenn der Kreis am Boden grün leuchtet. Wer trifft, bleibt schnell."],
 			"herd": [("Du steuerst den Hund mit dem Kreis links." if Touch.on else "Du steuerst den Hund mit WASD.") + " Schafe laufen von ihm weg.", "Lauf hinter sie und schieb die Herde ins Gatter mit den Fahnen. " + ("Mit Rennen wird der Hund schneller." if Touch.on else "Mit Umschalt rennt der Hund.")],
-			"fly": ["Lenk mit dem Kreis links: hoch, runter, nach links und rechts." if Touch.on else "Lenk mit A und D, steig mit W und sinke mit S.", "Flieg durch jeden Ring. Jeder Ring gibt Schwung, jeder verpasste kostet Zeit."]}[_mode])
+			"fly": ["Lenk mit dem Kreis links: hoch, runter, nach links und rechts." if Touch.on else "Lenk mit A und D, steig mit W und sinke mit S.", "Flieg durch jeden Ring. Jeder Ring gibt Schwung, jeder verpasste kostet Zeit."]}[_mode] if d != "show" else
+			["Bei der Tierschau zählt nicht das Tempo. Die Jury schaut auf Schönheit, Pflege, Vertrauen und Können.", "Führ dein Tier im Kreis und gib die Kommandos genau dann, wenn der Kreis am Boden grün leuchtet."])
 	world._mode = "race"
 	world.player.locked = true
 	WasdUi.prompt()
@@ -176,11 +203,120 @@ func play(c: Dictionary, d: String) -> void:
 		world.player.dismount()
 	var hour := world.look.hour
 	world.look.day_minutes = 0.0
-	world.look.hour = clampf(hour, 9.0, 16.0)
+	world.look.hour = _mods.get("hour", clampf(hour, 9.0, 16.0))
 	world.player.visible = false
 	world.life.visible = false
+	world.seek.visible = false
 	for h in world.horses:
 		h.visible = false
+	var runs: int = event.get("runs", 1)
+	var table := {}                      # over several runs: name -> points
+	var rows: Array = []
+	var final := 0.0
+	var place := 1
+	var kicker: String = "%s · %sliga" % [Game.DISCIPLINES[d], Game.METALS[Game.tier(d)]] if event.is_empty() else "%s · %s" % [event.name, Game.DISCIPLINES[d]]
+	for k in runs:
+		await _run(c, d, "" if runs == 1 else "Lauf %d von %d" % [k + 1, runs])
+		rows = _rival_times()
+		final = _result()
+		rows.append(["", final])
+		rows.sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
+		for i in rows.size():
+			if rows[i][0] == "":
+				place = i + 1
+			table[rows[i][0]] = table.get(rows[i][0], 0) + Game.POINTS[i]
+		if runs > 1:
+			var order := table.keys()
+			order.sort_custom(func(a: String, b: String) -> bool: return table[a] > table[b] or (table[a] == table[b] and a < b))
+			place = order.find("") + 1
+			if k < runs - 1:
+				var lines: Array = []
+				for n: String in order:
+					lines.append(["%d. %s" % [order.find(n) + 1, c.name if n == "" else n], "%d Punkte" % table[n]])
+				var mid: Variant = WasdUi.results_screen({"title": "Zwischenstand", "kicker": kicker, "subtitle": "Nach %d von %d Läufen" % [k + 1, runs], "stars": 0, "stats": lines, "items": [{"id": "go", "text": "Nächster Lauf", "icon": "play"}], "back": "go"})
+				await mid.chosen
+				await WasdUi.fade(Color("f6ead2"), 0.3).finished
+				set_process(false)
+				_stage.queue_free()
+	var prize: int = 15
+	if place <= 3:
+		prize = event.prize[place - 1] if not event.is_empty() else Trade.prize([160, 90, 50][place - 1] * (1.0 + Game.tier(d) * 0.9) * (1.25 if wet() else 1.0))
+	Game.earn(prize, "Preisgelder")
+	var stats: Array = []
+	if runs > 1:
+		var order := table.keys()
+		order.sort_custom(func(a: String, b: String) -> bool: return table[a] > table[b] or (table[a] == table[b] and a < b))
+		for i in 4:
+			stats.append(["%d. %s" % [i + 1, c.name if order[i] == "" else order[i]], "%d Punkte" % table[order[i]]])
+	else:
+		for i in rows.size():
+			if i < 3 or rows[i][0] == "":
+				stats.append(["%d. %s" % [i + 1, c.name if rows[i][0] == "" else rows[i][0]], score_text(d, rows[i][1])])
+		stats.append(["Fehler", _faults])
+	stats.append(["Preisgeld", prize])
+	Game.bests[d] = minf(final, Game.bests.get(d, 9999.0))
+	var word: String = "%s hatte sichtlich Spaß." % c.name
+	if event.is_empty():
+		var s := Circuit.score(d, place)
+		if s.up:
+			word = "Aufstieg in die %sliga!" % Game.METALS[Game.tier(d)]
+		elif s.need > 0:
+			stats.append(["Ligapunkte", "%d / %d" % [s.have, s.need]])
+	else:
+		var said := Circuit.record(d, event, place)
+		word = said if said != "" else word
+	if place <= 3:
+		Game.medals[["Gold", "Silber", "Bronze"][place - 1]] += 1
+		Sfx.play("cheer")
+	if place == 1:
+		c["wins"] = c.get("wins", 0) + 1
+		Game.stat("contest_wins")
+		Sfx.play("magic")
+		if c.gen > 1 and (not event.is_empty() or Game.tier(d) >= 2):
+			Game.tick_goal("dynasty")
+		if d == "show":
+			Game.tick_goal("cup")
+		if c.wins == 3 or event.get("id", "") == "final":
+			Game.champions.append({"id": c.id, "name": c.name, "day": Game.day, "kind": c.kind, "genes": c.genes, "seed": c.seed, "note": "%s, %s" % [Game.DISCIPLINES[d], "drei Siege" if event.get("id", "") != "final" else event.name]})
+	last = {"place": place, "mine": final, "rows": rows, "faults": _faults, "perfect": _perfect}
+	Game.stat("contests")
+	if Game.tried() >= 3:
+		Game.tick_goal("hurdle")
+	c.food = maxf(c.food - 20.0 * runs, 10.0)
+	c.mood = minf(c.mood + 8.0, 100.0)
+	c.trust = minf(c.trust + 4.0, 100.0)
+	WasdUi.clear_hud()
+	var r: Variant = WasdUi.results_screen({"title": ["Sieg!", "Zweiter Platz", "Dritter Platz", "Vierter Platz", "Fünfter Platz", "Sechster Platz"][place - 1], "kicker": kicker,
+		"subtitle": word, "stars": maxi(4 - place, 0), "stats": stats, "items": [{"id": "home", "text": "Fertig", "icon": "house"}], "back": "home"})
+	await r.chosen
+	await WasdUi.fade(Color("f6ead2"), 0.4).finished
+	set_process(false)
+	_stage.queue_free()
+	_stage = null
+	Sfx.bed("crowd", 0.0)
+	Sfx.bed("wind_ride", 0.0)
+	Sfx.music("farm")
+	world.camera.fov = 42.0
+	world.look.hour = minf(maxf(hour, 8.0) + (0.7 if event.is_empty() else 3.0), 23.5)
+	world.look.day_minutes = World.DAY_MINUTES
+	world._last_hour = world.look.hour
+	for h in world.horses:
+		h.visible = true
+	world.player.visible = true
+	world.life.visible = true
+	world.seek.visible = true
+	world._mode = "play"
+	world.player.locked = false
+	world._menus_open = 0
+	world._hud()
+	world.life.refresh()
+	WasdUi.clear(0.6)
+	Game.tick_goal("contest")
+	Game.save()
+
+
+## Sets the stage, counts down and waits for the end of one run.
+func _run(c: Dictionary, d: String, note: String) -> void:
 	WasdUi.clear_hud()
 	_stage = Node3D.new()
 	add_child(_stage)
@@ -190,6 +326,7 @@ func play(c: Dictionary, d: String) -> void:
 	_time = 0.0
 	_faults = 0
 	_perfect = 0
+	_hits = 0
 	_go = false
 	match _mode:
 		"course": _set_course()
@@ -203,75 +340,30 @@ func play(c: Dictionary, d: String) -> void:
 	_step(0.0)
 	WasdUi.clear(0.5)
 	for n: String in ["3", "2", "1"]:
-		WasdUi.banner(n, Game.DISCIPLINES[d], {"seconds": 0.6})
+		WasdUi.banner(n, Game.DISCIPLINES[d] if note == "" else note, {"seconds": 0.6})
 		Sfx.play("miss", -4.0)
 		await get_tree().create_timer(0.75).timeout
 	Sfx.play("good")
 	_go = true
 	await over
 	_go = false
-	var rivals := _rival_times()
-	var final := _time + _faults * _cost()
-	rivals.append([c.name, final])
-	rivals.sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
-	var place := 1
-	for i in rivals.size():
-		if rivals[i][1] == final and rivals[i][0] == c.name:
-			place = i + 1
-	var prize: int = roundi([160, 90, 50][place - 1] * (1.0 + _tier * 1.15) * (1.25 if wet() else 1.0) / 10.0) * 10 if place <= 3 else 15
-	Game.earn(prize)
-	var stats: Array = []
-	for i in 3:
-		stats.append(["%d. %s" % [i + 1, rivals[i][0]], ("%.1f s" % rivals[i][1]).replace(".", ",")])
-	if place > 3:
-		stats.append(["%d. %s" % [place, c.name], ("%.1f s" % final).replace(".", ",")])
-	stats.append(["Fehler", _faults])
-	stats.append(["Preisgeld", prize])
-	var best: bool = final < Game.bests.get(d, 9999.0)
-	if best:
-		Game.bests[d] = final
-	var up := place == 1 and Game.promote(d)
-	if place <= 3:
-		Game.medals[["Gold", "Silber", "Bronze"][place - 1]] += 1
-		Sfx.play("cheer")
-	if place == 1:
-		c["wins"] = c.get("wins", 0) + 1
-		Game.stat("contest_wins")
-		Sfx.play("magic")
-		if c.wins == 3:
-			Game.champions.append({"id": c.id, "name": c.name, "day": Game.day, "kind": c.kind, "genes": c.genes, "seed": c.seed, "note": "%s, drei Siege" % Game.DISCIPLINES[d]})
-	Game.stat("contests")
-	c.food = maxf(c.food - 20.0, 10.0)
-	c.mood = minf(c.mood + 8.0, 100.0)
-	c.trust = minf(c.trust + 4.0, 100.0)
-	WasdUi.clear_hud()
-	var r: Variant = WasdUi.results_screen({"title": ["Sieg!", "Zweiter Platz", "Dritter Platz", "Vierter Platz", "Fünfter Platz", "Sechster Platz"][place - 1], "kicker": "%s · %sliga" % [Game.DISCIPLINES[d], Game.METALS[_tier]],
-		"subtitle": ("Aufstieg in die %sliga!" % Game.METALS[Game.tier(d)]) if up else ("%s hatte sichtlich Spaß." % c.name), "stars": maxi(4 - place, 0), "stats": stats,
-		"items": [{"id": "home", "text": "Fertig", "icon": "house"}], "back": "home"})
-	await r.chosen
-	await WasdUi.fade(Color("f6ead2"), 0.4).finished
-	set_process(false)
-	_stage.queue_free()
-	_stage = null
-	Sfx.bed("crowd", 0.0)
-	Sfx.bed("wind_ride", 0.0)
-	Sfx.music("farm")
-	world.camera.fov = 42.0
-	world.look.hour = minf(maxf(hour, 8.0) + 0.7, 23.5)
-	world.look.day_minutes = World.DAY_MINUTES
-	world._last_hour = world.look.hour
-	for h in world.horses:
-		h.visible = true
-	world.player.visible = true
-	world.life.visible = true
-	world._mode = "play"
-	world.player.locked = false
-	world._menus_open = 0
-	world._hud()
-	world.life.refresh()
-	WasdUi.clear(0.6)
-	Game.tick_goal("contest")
-	Game.save()
+
+
+## Lower is better: seconds with those for faults, or for the show what is missing to 200 points.
+func _result() -> float:
+	if _kind != "show":
+		return _time + _faults * _cost()
+	var look := Critters.look_of(_data.kind, _data.genes)
+	var grace: float = 45.0 * (_perfect + (_hits - _perfect) * 0.6) / maxf(_stations.size(), 1.0)
+	return 200.0 - (look.rarity * 4.0 + look.gift * 0.12 + _data.mood * 0.08 + _data.trust * 0.12 + Circuit.mean(_data) * 0.35 + grace)
+
+
+static func score_text(d: String, v: float) -> String:
+	return "%d Punkte" % roundi(200.0 - v) if d == "show" else ("%.1f s" % v).replace(".", ",")
+
+
+func _skill(id: String) -> float:
+	return Circuit.skills(_data)[id]
 
 
 func _ready() -> void:
@@ -280,17 +372,21 @@ func _ready() -> void:
 
 ## Seconds one fault is worth.
 func _cost() -> float:
-	return {"course": 1.5, "herd": 14.0, "fly": 3.0}[_mode]
+	return {"course": 1.5, "herd": 14.0, "fly": 3.0}[_mode] * (1.5 if _mods.has("heat") else 1.0) * (1.0 - 0.0035 * _skill("focus"))
 
 
 func _rival_times() -> Array:
-	var names := NAMES.duplicate()
-	names.shuffle()
-	var par: float = {"course": _length / (_speed_for(45.0) * 0.97), "herd": 30.0 - 1.2 * _tier + 2.0 * _sheep.size() - 10.0, "fly": _rings.size() * 22.0 / 12.6}[_mode]
-	var loose: float = {"course": 9.5 - 1.35 * _tier, "herd": 42.0 - 5.0 * _tier, "fly": 15.0 - 1.9 * _tier}[_mode]
+	var level := _level
 	var out: Array = []
+	if _kind == "show":
+		for k in 5:
+			out.append([_names[k], 200.0 - minf(44.0 + 7.0 * level - [0.0, 4.0, 8.0, 13.0, 19.0][k] + randf_range(-2.0, 2.0), 129.0)])
+		return out
+	var able := Circuit.rival_skill(level)
+	var par: float = {"course": _length / maxf(_speed_for(45.0, able) * 0.97, 1.0), "herd": (28.0 - 1.2 * mini(_tier, 6) + 2.0 * _sheep.size() - 10.0) * (1.0 - 0.0042 * able), "fly": _rings.size() * 22.0 / (12.4 + 0.05 * able)}[_mode]
+	var loose: float = {"course": maxf(9.5 - 1.0 * level, 1.3), "herd": maxf(42.0 - 4.2 * level, 5.0), "fly": maxf(15.0 - 1.45 * level, 1.6)}[_mode]
 	for k in 5:
-		out.append([names[k], par + loose * ([0.28, 0.5, 0.72, 0.95, 1.25][k] + randf_range(-0.08, 0.08))])
+		out.append([_names[k], par + loose * ([0.28, 0.5, 0.72, 0.95, 1.25][k] + randf_range(-0.08, 0.08))])
 	return out
 
 
@@ -343,15 +439,15 @@ func _crowd() -> void:
 		var x := 216.5 + i * 1.0 + (14.0 if i > 5 else 0.0)
 		p.position = Vector3(x, Land.ground(x, -115) + 0.94 + 0.5 * (i % 3), -114.3 - 1.1 * (i % 3))
 		p.pose = Person.Pose.CHEER
-		var c := Color.from_hsv(fmod(i * 0.13, 1.0), 0.62, 0.92)
+		var c := Color.from_hsv(fmod(i * 0.13, 1.0), 0.62, 0.92) if _event.is_empty() else Color(_event.tones[i % 2])
 		p.dress({"shirt": c, "vest": c.darkened(0.25), "band": c, "wear": ["hat", "cap", "", ""].pick_random(), "style": ["Short", "Long", "Bob", "Braids", "Bun"].pick_random(), "on": [["Scarf"], ["VestPart"], ["Skirt"], []].pick_random(),
 			"hair": [Color("2c211d"), Color("6b4128"), Color("c99a55"), Color("c4562f")].pick_random(), "skin": [Color("e8b48c"), Color("a56e4c"), Color("efc3a0"), Color("7c4c34")].pick_random()})
 
 
 # --- course with commands ---------------------------------------------------------------------
 
-func _speed_for(trust: float) -> float:
-	return 5.6 + 0.38 * _tier + trust * 0.011
+func _speed_for(trust: float, able: float) -> float:
+	return 5.6 + 0.3 * _tier + trust * 0.011 + able * 0.016 if _kind != "show" else 5.4
 
 
 func _oval(s: float) -> Array:
@@ -382,7 +478,7 @@ func _set_course() -> void:
 	_crowd()
 	_stations = []
 	var kinds: Array = COURSE[_kind]
-	var n := mini(9 + _tier, 13)
+	var n := mini(9 + _tier, 13) + int(_mods.has("long"))
 	var gap := (_length - 8.0) / n
 	for i in n:
 		var id: String = kinds[i % kinds.size()] if i < kinds.size() else kinds.pick_random()
@@ -390,8 +486,10 @@ func _set_course() -> void:
 		var at := _oval(s)
 		var st: Array = STATIONS[id]
 		var turn: float = at[1]
-		_prop(st[0], at[0], turn + (PI * 0.5 if id in ["slalom", "plank", "seesaw", "tunnel"] and _long_x(st[0]) else 0.0), st[3])
 		_stations.append({"s": s, "id": id, "done": false})
+		if st[0] == "":
+			continue
+		_prop(st[0], at[0], turn + (PI * 0.5 if id in ["slalom", "plank", "seesaw", "tunnel"] and _long_x(st[0]) else 0.0), st[3])
 	_mark = MeshInstance3D.new()
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.62
@@ -409,7 +507,7 @@ func _set_course() -> void:
 	_v = 0.0
 	_next = 0
 	_hop = 0.0
-	_top = _speed_for(_data.trust)
+	_top = _speed_for(_data.trust, _skill("tempo"))
 	var a := _oval(_s)
 	world.camera.position = a[0] + Vector3(-sin(a[1]) * 6.0, 4.0, -cos(a[1]) * 6.0)
 
@@ -426,7 +524,7 @@ func _long_x(id: String) -> bool:
 
 
 func _window() -> float:
-	return 0.40 - 0.022 * _tier - (0.03 if wet() else 0.0)
+	return 0.38 - 0.024 * _tier + 0.0011 * _skill("skill") - (0.03 if _mods.has("wet") else 0.0) - (0.02 if _mods.has("wind") else 0.0)
 
 
 ## Rain and snow make every contest a little harder, and the prize a quarter bigger.
@@ -484,13 +582,14 @@ func _run_course(delta: float) -> void:
 func _judge(ok: bool, perfect: bool) -> void:
 	var at := _hero.position + Vector3(0, 1.3, 0)
 	if ok:
+		_hits += 1
 		_v = minf(_v + (1.4 if perfect else 0.3), _top + 1.6)
 		_perfect += int(perfect)
 		Sfx.play("good", 1.0 if perfect else -2.0, 0.02)
 		WasdUi.pop("Perfekt!" if perfect else "Gut!", at, Color("8fe07a") if perfect else Color("fff0c0"), {"size": 1.2 if perfect else 1.0})
 	else:
 		_faults += 1
-		_v = maxf(_v * 0.45, 1.6)
+		_v = maxf(_v * (0.42 + 0.0028 * _skill("focus")), 1.6)
 		Sfx.play("miss")
 		WasdUi.pop("Fehler", at, Color("ff9a8a"))
 	_next += 1
@@ -516,7 +615,7 @@ func _press(key: String) -> void:
 		if info[5] > 0.0:
 			_hop = 1.0
 			_hop_high = info[5]
-		elif st.id == "grain":
+		elif st.id in ["grain", "bow"]:
 			_hero.nod = 1.0
 		_judge(true, absf(t) < _window() * 0.45)
 	elif key in ["space", "up", "down"]:
@@ -547,7 +646,7 @@ func _set_herd() -> void:
 	for z: float in [-4.2, 4.2]:
 		_prop("flag", Vector3(c.x + 13.6, Land.ground(c.x + 13.6, c.y + z), c.y + z), 0.0)
 	_sheep = []
-	for i in 5 + _tier:
+	for i in 5 + mini(_tier, 6) + int(_mods.has("long")):
 		var v := CritterVisual.new()
 		_stage.add_child(v)
 		var genes := Critters.roll("sheep")
@@ -566,7 +665,7 @@ func _inside(p: Vector2) -> bool:
 func _run_herd(delta: float) -> void:
 	var c := Land.RING
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if _go else Vector2.ZERO
-	var top: float = (8.4 if Input.is_action_pressed("sprint") else 5.4) + _data.trust * 0.008
+	var top: float = (8.4 if Input.is_action_pressed("sprint") else 5.4) + _data.trust * 0.008 + _skill("tempo") * 0.014
 	_v = move_toward(_v, input.length() * top, delta * 16.0)
 	if input.length() > 0.1:
 		_yaw = lerp_angle(_yaw, atan2(input.x, input.y), 1.0 - exp(-delta * 10.0))
@@ -592,7 +691,7 @@ func _run_herd(delta: float) -> void:
 		else:
 			if near < 6.5:
 				want += off.normalized() * (6.5 - near) * (1.15 + 0.05 * _tier)
-			want += (mid - p).limit_length(3.0) * (0.35 if near < 9.0 else 0.06)
+			want += (mid - p).limit_length(3.0) * (0.35 + 0.004 * _skill("skill") if near < 9.0 else 0.06)
 		for o: Dictionary in _sheep:
 			if o != s:
 				var gap: Vector2 = p - o.p
@@ -642,7 +741,7 @@ func _keep(p: Vector2, r: float) -> Vector2:
 func _set_flight() -> void:
 	var c := Land.LAKE
 	_rings = []
-	var n := 12 + _tier
+	var n := 12 + mini(_tier, 6) + 2 * int(_mods.has("long"))
 	for i in n:
 		var a := -1.9 + i * (TAU * 1.05 / 12.0)
 		var r := 30.0 + 7.0 * sin(i * 1.7 + _tier)
@@ -671,11 +770,11 @@ func _set_flight() -> void:
 func _run_flight(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if _go else Vector2.ZERO
 	_yaw -= input.x * delta * 1.75
-	if wet() and _go:
+	if (_mods.has("wet") or _mods.has("wind")) and _go:
 		_yaw += 0.1 * sin(_time * 1.3) * delta      # gusts
 	_pitch = lerpf(_pitch, -input.y * 0.62, 1.0 - exp(-delta * 4.5))
 	if _go:
-		_v = move_toward(_v, 11.4 + _data.trust * 0.012 + 0.3 * _tier, delta * 1.4)
+		_v = move_toward(_v, 11.0 + _data.trust * 0.012 + 0.2 * _tier + 0.02 * _skill("tempo"), delta * 1.4)
 		_at += Vector3(sin(_yaw) * cos(_pitch), sin(_pitch), cos(_yaw) * cos(_pitch)) * _v * delta
 		_at.y = clampf(_at.y, Land.WATER + 1.0, 17.0)
 	_hero.position = _at
@@ -694,7 +793,7 @@ func _run_flight(delta: float) -> void:
 	var along := off.dot(ring.d)
 	if along > 0.0 or off.length() > 70.0:
 		var miss := (off - (ring.d as Vector3) * along).length()
-		if miss < ring.r * 1.08:
+		if miss < ring.r * (1.02 + 0.0018 * _skill("skill")):
 			_v = minf(_v + 1.8, 16.5)
 			Sfx.play("good", 0.0, 0.03)
 			WasdUi.pop("Durch!", ring.p + Vector3(0, 1.0, 0), Color("8fe07a"))

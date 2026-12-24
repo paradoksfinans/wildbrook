@@ -243,6 +243,9 @@ func _mine(o: Array) -> void:
 	if o[2] == "ore" and randf() < 0.15:
 		Game.add_item("crystal", 1)
 		WasdUi.toast("Im Erz steckte ein Kristall!", {"icon": "gem", "tone": "good"})
+	var stone := world.seek.extra("mineral", 0.35)
+	if stone != "":
+		world.seek.got(stone)
 	Sfx.play("good")
 	WasdUi.pop("+%d %s" % [n, Critters.item_name(o[2])], at + Vector3(0, 1.6, 0), Color("fff0c0"), {"size": 1.2})
 	var node: Node3D = o[0]
@@ -265,6 +268,9 @@ func _fresh(s: Array) -> bool:
 
 func _shell(s: Array) -> void:
 	world._pick(s, "shell", 1)
+	var rare := world.seek.extra("shell", 0.55)
+	if rare != "":
+		world.seek.got(rare)
 	if randf() < 0.07:
 		Game.add_item("pearl", 1)
 		Sfx.play("magic")
@@ -276,7 +282,7 @@ func _read(id: String) -> void:
 	Sfx.play("paper")
 	(_pages[id] as Node3D).visible = false
 	await menus.letter("Seite %d von 8" % Game.pages.size(), DIARY[id])
-	Game.earn(120)
+	Game.earn(120, "Entdeckungen")
 	if Game.pages.size() >= 8:
 		await menus.letter("Das ganze Tagebuch", "„Wenn du das liest, hast du alle Orte besucht, die ich geliebt habe. Der Hof gehört jetzt dir. Nicht, weil ich es so bestimmt habe, sondern weil du geblieben bist. Dein Großvater Johann“")
 		Sfx.play("magic")

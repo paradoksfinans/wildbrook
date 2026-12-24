@@ -6,7 +6,7 @@ extends Node3D
 const EYE_FAR := 21.0
 
 var world: World
-var menus := YardMenus.new()
+var menus := OfficeMenus.new()
 var placed: Array = []           # {"d": saved entry, "n": model, "box", "thing", "mark", "light"}
 
 var _state := ""                 # "", "place", "pick"
@@ -266,7 +266,7 @@ func _confirm() -> void:
 		Game.save()
 		begin_pick()
 		return
-	if Game.count("wood") < b[3] or not Game.pay(b[2]):
+	if Game.count("wood") < b[3] or not Game.pay(b[2], "Ausbau"):
 		Sfx.play("miss")
 		return
 	Game.add_item("wood", -b[3])
@@ -295,7 +295,7 @@ func _remove(e: Dictionary) -> void:
 	if not job.is_empty():
 		Game.add_item(job.what, job.n)        # what was in the making is not lost
 		Game.works.erase(e.d.id)
-	Game.earn(roundi(b[2] * 0.7))
+	Game.earn(roundi(b[2] * 0.7), "Ausbau")
 	Game.add_item("wood", b[3] / 2)
 	for k in Game.built.size():
 		if is_same(Game.built[k], e.d):

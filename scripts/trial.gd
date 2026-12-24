@@ -40,19 +40,19 @@ static func rich(w: World) -> void:
 
 
 ## Plays a contest by itself so that a test can see its end. `skill` 1 hits everything, 0 nothing.
-static func contest(w: World, d: String, skill := 1.0) -> void:
+static func contest(w: World, d: String, skill := 1.0, event := {}) -> void:
 	var c: Contests = w.contests
 	Game.stats["seen_" + d] = 1
 	for x: Dictionary in Game.critters.values():
 		x.food = 90.0
-	c.play(c._fit(d)[0], d)
+	c.play(c._fit(d)[0], d, event)
 	while w._mode != "race":
 		await w.get_tree().process_frame
 	var seen := -1
 	while w._mode == "race":
 		await w.get_tree().process_frame
 		for b: Button in WasdUi.find_children("*", "Button", true, false):
-			if b.text == "Fertig" and w.has_meta("finish"):
+			if b.text in ["Fertig", "Nächster Lauf"] and w.has_meta("finish"):
 				b.pressed.emit()
 		if not c._go:
 			continue

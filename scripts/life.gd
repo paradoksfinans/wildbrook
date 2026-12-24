@@ -446,6 +446,15 @@ func fish() -> void:
 		Sfx.play("splash")
 		WasdUi.toast("Entwischt! Vielleicht beim nächsten Mal.", {"icon": "fish"})
 		return
+	var rare := world.seek.extra("fish", 0.45, q)
+	if rare != "":
+		Sfx.play("splash")
+		Sfx.play("good")
+		world.seek.got(rare)
+		menus.caught(rare, 0, false)
+		Game.stat("fished")
+		Game.save()
+		return
 	var got := Game.catch_fish(q, deep)
 	Sfx.play("splash")
 	Sfx.play("good")

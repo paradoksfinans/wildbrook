@@ -429,13 +429,13 @@ func market() -> void:
 	for id: String in Critters.ITEMS:
 		if Game.count(id) <= 0:
 			continue
-		var pay := roundi(Critters.ITEMS[id][2] * 1.4)
+		var pay := roundi(Critters.ITEMS[id][2] * 1.4 * minf(Trade.factor(id) + 0.2, 1.2))
 		var row: Array = menus._line(id, "%d Stück · je %d Münzen" % [Game.count(id), pay])
 		var b: Button = menus._button("Alle verkaufen", "coins", "", func() -> void: pass)
 		b.pressed.connect(func() -> void:
 			var n := Game.count(id)
 			Game.add_item(id, -n)
-			Game.earn(n * pay)
+			Game.earn(n * pay, "Feste")
 			Sfx.play("coins")
 			b.disabled = true)
 		row[0].add_child(b)

@@ -15,6 +15,7 @@ var realm := Realm.new()
 var contests := Contests.new()
 var yard := Yard.new()
 var fests := Fests.new()
+var seek := Seek.new()
 var horses: Array[Horse] = []
 var race: Race
 
@@ -83,6 +84,8 @@ func _ready() -> void:
 	yard.setup(self)
 	add_child(fests)
 	fests.setup(self)
+	add_child(seek)
+	seek.setup(self)
 	_smoke()
 	_fireflies()
 	look.night_changed.connect(scenery.night)
@@ -122,7 +125,7 @@ func _title() -> void:
 	items.append({"id": "options", "text": "Einstellungen", "icon": "settings"})
 	items.append({"id": "about", "text": "Über das Spiel", "icon": "info"})
 	items.append({"id": "quit", "text": "Beenden", "icon": "log-out"})
-	var t: Variant = WasdUi.title_screen({"title": "Wildbrook", "subtitle": "Pflegen, züchten, Rennen reiten", "items": items, "side": "left", "footer": "Version " + str(ProjectSettings.get_setting("application/config/version"))})
+	var t: Variant = WasdUi.title_screen({"title": "Wildbrook", "subtitle": "Pflegen, züchten, entdecken", "items": items, "side": "left", "footer": "Version " + str(ProjectSettings.get_setting("application/config/version"))})
 	# a light teal veil behind the words instead of a dark one: the valley stays bright
 	for veil: TextureRect in (t as Node).find_children("*", "TextureRect", true, false):
 		var fall := veil.texture as GradientTexture2D
@@ -131,7 +134,7 @@ func _title() -> void:
 			fall.gradient.set_color(1, Color(0.05, 0.35, 0.40, 0.0))
 	var id: String = await t.chosen
 	if id == "about":
-		await realm.menus.letter("Wildbrook", "Ein ruhiges Spiel über Pferde, einen alten Hof und ein ganzes Tal voller Tiere.\n\nAlle Figuren, Tiere, Orte und Wettbewerbe sind für dieses Spiel erfunden und gebaut. Kein Tier leidet oder stirbt hier.\n\nGebaut mit der Godot Engine und WASD Engine. Klänge und Musik mit ElevenLabs.")
+		await realm.menus.letter("Wildbrook", "Ein ruhiges Spiel über einen alten Hof und ein ganzes Tal voller Tiere.\n\nAlle Figuren, Tiere, Orte und Wettbewerbe sind für dieses Spiel erfunden und gebaut. Kein Tier leidet oder stirbt hier.\n\nGebaut mit der Godot Engine und WASD Engine. Klänge und Musik mit ElevenLabs.")
 		_title()
 		return
 	if id == "new" and Game.has_save():
@@ -183,11 +186,13 @@ func _begin(fresh: bool) -> void:
 	realm.refresh()
 	yard.refresh()
 	fests.refresh()
+	seek.refresh()
 	life.season_now(true)
 	_hud()
 	_refresh_plants()
 	_aim = player.position + Vector3(0, 1.2, 0)
-	WasdUi.pause_on({"title": "Pause", "items": [{"id": "resume", "text": "Weiter", "icon": "play"}, {"id": "options", "text": "Einstellungen", "icon": "settings"},
+	WasdUi.pause_on({"title": "Pause", "items": [{"id": "resume", "text": "Weiter", "icon": "play"}, {"id": "herd", "text": "Meine Tiere", "icon": "paw-print"},
+		{"id": "office", "text": "Hofbuch", "icon": "notebook"}, {"id": "options", "text": "Einstellungen", "icon": "settings"},
 		{"id": "menu", "text": "Speichern und zum Titel", "icon": "house"}]})
 	if not WasdUi.pause_chosen.is_connected(_on_pause):
 		WasdUi.pause_chosen.connect(_on_pause)
@@ -196,6 +201,8 @@ func _begin(fresh: bool) -> void:
 
 
 func _on_pause(id: String) -> void:
+	if id in ["herd", "office"] and _mode == "play" and not player.locked:
+		yard.menus.call(id)
 	if id == "menu":
 		Game.hour = look.hour
 		Game.save()
@@ -233,7 +240,7 @@ func _keys() -> void:
 	if player.horse != null:
 		WasdUi.hints([["WASD", "Reiten"], ["Umschalt", "Galopp"], ["E", "Absteigen"], ["M", "Karte"]])
 	else:
-		WasdUi.hints([["WASD", "Gehen"], ["E", "Benutzen"], ["B", "Tasche"], ["N", "Naturbuch"], ["M", "Karte"], ["H", "Bauen"], ["Maus rechts", "Umsehen"]])
+		WasdUi.hints([["WASD", "Gehen"], ["E", "Benutzen"], ["T", "Tiere"], ["J", "Hofbuch"], ["B", "Tasche"], ["N", "Naturbuch"], ["M", "Karte"], ["H", "Bauen"], ["Maus rechts", "Umsehen"]])
 
 
 func _show_goal() -> void:
@@ -452,6 +459,10 @@ func _find_near() -> Dictionary:
 			best = t
 	if best.has("label"):
 		best = {"text": (best.label as Callable).call(), "act": best.act}
+	var found := seek.nearest(player.position, best_d)
+	if not found[0].is_empty():
+		best = found[0]
+		best_d = found[1]
 	var alive := life.nearest(player.position, best_d)
 	return alive[0] if not alive[0].is_empty() else best
 
@@ -477,6 +488,12 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif e.keycode == KEY_N:
 			get_viewport().set_input_as_handled()
 			life.menus.nature_book()
+		elif e.keycode in [KEY_T, KEY_J]:
+			get_viewport().set_input_as_handled()
+			if e.keycode == KEY_T:
+				yard.menus.herd()
+			else:
+				yard.menus.office()
 
 
 # --- horses on the farm -------------------------------------------------------
@@ -638,12 +655,12 @@ func _finale() -> void:
 	await get_tree().create_timer(3.5).timeout
 	while _mode != "play" or _menus_open > 0:
 		await get_tree().create_timer(0.5).timeout
-	await _say("Frieda", ["Weißt du noch, wie still dieser Hof war, als du kamst?", "Heute kennt jedes Kind in Wildbrook deine Pferde mit Namen.", "Dein Großvater hätte jetzt den Hut gezogen. Ich tue es für ihn."])
+	await _say("Frieda", ["Weißt du noch, wie still dieser Hof war, als du kamst?", "Heute kennt jedes Kind in Wildbrook deine Tiere mit Namen.", "Dein Großvater hätte jetzt den Hut gezogen. Ich tue es für ihn."])
 	menu_opened()
 	Sfx.music("fest")
 	Sfx.play("cheer")
 	var r: Variant = WasdUi.results_screen({"title": "Wildbrook lebt!", "kicker": "Alle Ziele erreicht", "subtitle": "Danke fürs Spielen. Dein Hof, deine Tiere und alle Wettbewerbe bleiben offen.", "stars": 3,
-		"stats": [["Tage auf dem Hof", Game.day], ["Geborene Fohlen", Game.foals_born], ["Generationen", int(Game.lead.get("gen", {}).get("n", 1))], ["Erfolge", "%d von %d" % [Game.badges.size(), Badges.LIST.size()]]],
+		"stats": [["Tage auf dem Hof", Game.day], ["Weltmeistertitel", Circuit.all_titles("int")], ["Funde", "%d von %d" % [Finds.known(), Finds.total()]], ["Erfolge", "%d von %d" % [Game.badges.size(), Badges.LIST.size()]]],
 		"items": [{"id": "home", "text": "Weiterspielen", "icon": "house"}], "back": "home"})
 	await r.chosen
 	menu_closed()
@@ -676,8 +693,10 @@ func _tick_time() -> void:
 # --- the race -----------------------------------------------------------------
 
 ## One race, or the three races of the cup with a table between them.
-func start_race(h: Dictionary, id: String) -> void:
+func start_race(h: Dictionary, id: String, tour := {}) -> void:
 	var event := Game.race(id)
+	if not tour.is_empty():
+		event = {"id": id, "name": tour.name, "laps": 3 if tour.mods.has("long") else 2, "skill": OfficeMenus.race_skill(tour.strength), "prize": tour.prize, "open": -1, "hurdles": tour.id != "final" and hash(tour.id) % 2 == 0}
 	if h.races == 0:
 		await _say("Jonas", ["Teil dir die Puste ein! Schieb den Kreis links nach oben, dann reitest du flott. Lass ihn los, und dein Pferd erholt sich.", "Lenk in den Kurven nach links, also nach innen. Das ist der kürzere Weg.", "Den Sprint rechts hebst du dir für die letzte Gerade auf. Viel Glück!"] if Touch.on else
 			["Teil dir die Puste ein! Mit W reitest du flott, ohne Taste erholt sich dein Pferd.", "Lenk in den Kurven mit A nach innen. Das ist der kürzere Weg.", "Den Sprint mit Umschalt hebst du dir für die letzte Gerade auf. Viel Glück!"])
@@ -691,20 +710,21 @@ func start_race(h: Dictionary, id: String) -> void:
 		player.dismount()
 	var hour := look.hour
 	look.day_minutes = 0.0
-	look.hour = clampf(hour, 9.0, 16.0)
+	look.hour = tour.get("mods", {}).get("hour", clampf(hour, 9.0, 16.0))
 	player.visible = false
 	life.visible = false
+	seek.visible = false
 	for x in horses:
 		x.visible = false
 	var fans := _fans()
 	var field := Game.rivals()
 	var place := 6
-	if id == "cup":
-		place = await _cup(h, field)
+	if id == "cup" or tour.get("id", "") == "final":
+		place = await _cup(h, field, tour)
 	else:
 		place = await _one_race(h, event, field, "Zum Hof")
 		var prize: int = event.prize[place - 1] if place <= 3 else 25
-		Game.earn(prize)
+		Game.earn(prize, "Preisgelder")
 		Game.tire(h, 20.0 + 8.0 * event.laps)
 		if place <= 3:
 			Game.medals[["Gold", "Silber", "Bronze"][place - 1]] += 1
@@ -723,6 +743,7 @@ func start_race(h: Dictionary, id: String) -> void:
 		x.visible = true
 	player.visible = true
 	life.visible = true
+	seek.visible = true
 	player.position = Vector3(-33.0, 0, 3.0)
 	_aim = player.position
 	_mode = "play"
@@ -730,23 +751,25 @@ func start_race(h: Dictionary, id: String) -> void:
 	_menus_open = 0
 	_hud()
 	WasdUi.clear(0.7)
-	if place == 1 and id in ["village", "region", "state", "platin", "diamond", "champion"] and event.open + 1 > Game.league:
-		Game.league = event.open + 1
-		WasdUi.banner("%sliga" % Game.METALS[Game.league], "Neue Rennen warten bei Jonas")
-		if Game.league >= 5:
-			Game.tick_goal("champion")
+	if not tour.is_empty():
+		var said := Circuit.record("race", tour, place)
+		if said != "":
+			WasdUi.banner(said, tour.name)
+	elif event.open == Game.league and id != "cup":
+		var s := Circuit.score("race", place)
+		if s.up:
+			WasdUi.banner("%sliga" % Game.METALS[Game.league], "Neue Rennen warten bei Jonas")
+		elif s.need > 0 and s.got > 0:
+			WasdUi.toast("+%d Ligapunkte: %d von %d" % [s.got, s.have, s.need], {"icon": "trophy", "tone": "good", "seconds": 4.0})
 	if place == 1 and id == "legend":
 		Game.stat("legend")
-		Game.tick_goal("legend")
 	if place <= 3:
 		Game.tick_goal("race")
-	if place <= 3 and event.get("hurdles", false):
+	if Game.tried() >= 3:
 		Game.tick_goal("hurdle")
-	if place == 1 and event.open >= 1:
-		Game.tick_goal("region")
 	if place == 1 and id == "cup":
 		Game.tick_goal("cup")
-	if place == 1 and id == "state" and h.gen > 1:
+	if place == 1 and (event.open >= 2 or not tour.is_empty()) and h.gen > 1:
 		Game.tick_goal("dynasty")
 	Game.save()
 
@@ -789,7 +812,8 @@ func _one_race(h: Dictionary, event: Dictionary, field: Array, go_on: String, po
 			stats.append(["%d. Platz" % (i + 1), list[i].name])
 	var best: float = Game.records.get(event.id, 9999.0)
 	stats.append(["Neue Bestzeit" if done[1] < best else "Zeit", ("%.1f s" % done[1]).replace(".", ",")])
-	Game.records[event.id] = minf(best, done[1])
+	if event.id != "tour":
+		Game.records[event.id] = minf(best, done[1])
 	if not race.hurdles.is_empty():
 		stats.append(["Saubere Sprünge", "%d / %d" % [race.clean, race.hurdles.size()]])
 	if go_on == "Zum Hof":
@@ -807,14 +831,20 @@ func _one_race(h: Dictionary, event: Dictionary, field: Array, go_on: String, po
 
 
 ## Three races for points; returns the place in the table.
-func _cup(h: Dictionary, field: Array) -> int:
+func _cup(h: Dictionary, field: Array, tour := {}) -> int:
+	var title: String = tour.get("name", "Wildbrook-Pokal")
+	var prizes: Array = tour.get("prize", Game.race("cup").prize)
 	var points := {}
 	var table: Array = []
-	Game.cup_season = (Game.day - 1) / Game.SEASON_DAYS
+	if tour.is_empty():
+		Game.cup_season = (Game.day - 1) / Game.SEASON_DAYS
 	for k in 3:
 		var event := Game.race(Game.CUP[k]).duplicate()
-		event.name = "Wildbrook-Pokal · Lauf %d von 3" % (k + 1)
-		event.skill = 50.0 + 12.0 * Game.league + 3.0 * k
+		event.name = "%s · Lauf %d von 3" % [title, k + 1]
+		event.skill = minf(50.0 + 12.0 * Game.league, 90.0) + 3.0 * k
+		if not tour.is_empty():
+			event.id = "tour"
+			event.skill = OfficeMenus.race_skill(tour.strength)
 		await _one_race(h, event, field, "Zur Tabelle", points)
 		Game.tire(h, 9.0)
 		table = points.keys()
@@ -825,20 +855,20 @@ func _cup(h: Dictionary, field: Array) -> int:
 		var at: int = table.find(h.name)
 		var last := k == 2
 		if last:
-			stats.append(["Preisgeld", Game.race("cup").prize[at] if at < 3 else 100])
+			stats.append(["Preisgeld", prizes[at] if at < 3 else 100])
 		WasdUi.clear(0.3)
-		var r: Variant = WasdUi.results_screen({"title": "Tabelle" if not last else ("Pokalsieg!" if at == 0 else "Platz %d im Pokal" % (at + 1)), "kicker": "Wildbrook-Pokal", "subtitle": "Nach %d von 3 Läufen" % (k + 1) if not last else "%s nimmt den Applaus entgegen." % h.name,
+		var r: Variant = WasdUi.results_screen({"title": "Tabelle" if not last else ("Pokalsieg!" if at == 0 else "Platz %d" % (at + 1)), "kicker": title, "subtitle": "Nach %d von 3 Läufen" % (k + 1) if not last else "%s nimmt den Applaus entgegen." % h.name,
 			"stars": maxi(3 - at, 0) if last else 0, "stats": stats, "items": [{"id": "go", "text": "Zum Hof" if last else "Nächster Lauf", "icon": "house" if last else "play"}], "back": "go"})
 		await r.chosen
 		if not last:
 			await WasdUi.fade(Color("f6ead2"), 0.3).finished
 	var place: int = table.find(h.name) + 1
-	Game.earn(Game.race("cup").prize[place - 1] if place <= 3 else 100)
+	Game.earn(prizes[place - 1] if place <= 3 else 100, "Preisgelder")
 	Game.tire(h, 14.0)
 	if place <= 3:
 		Game.medals[["Gold", "Silber", "Bronze"][place - 1]] += 1
 	if place == 1:
-		Game.cups += 1
+		Game.cups += int(tour.is_empty())
 		Sfx.play("cheer")
 		Sfx.play("magic")
 	return place

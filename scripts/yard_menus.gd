@@ -258,7 +258,7 @@ func wares() -> void:
 	var body := _col(10)
 	var sum := [0]
 	body.add_child(_label("Hofladen", "HeaderMedium"))
-	body.add_child(_label("Was im Regal liegt, verkauft sich jeden Morgen von selbst: bis zu zehn Sachen, ein Viertel teurer als bei Bruno.", "MutedLabel", 560))
+	body.add_child(_label("Was im Regal liegt, verkauft sich jeden Morgen von selbst: bis zu %d von jeder Ware, teurer als bei Bruno." % Game.shop_sales(), "MutedLabel", 560))
 	var fill := _label("")
 	body.add_child(fill)
 	var col := _col(6)
@@ -293,7 +293,7 @@ func wares() -> void:
 		col.add_child(row[0])
 		updates.append(func() -> void:
 			row[1].text = "%s (%d)" % [item_name(id), Game.count(id)]
-			note.text = "%d im Regal · %d Münzen das Stück" % [Game.wares.get(id, 0), roundi(Critters.ITEMS[id][2] * 1.25)]
+			note.text = "%d im Regal · %d Münzen das Stück" % [Game.wares.get(id, 0), Game.shop_price(id)]
 			back.disabled = Game.wares.get(id, 0) <= 0
 			one.disabled = Game.count(id) <= 0 or sum[0] >= SHELF
 			all.disabled = one.disabled)

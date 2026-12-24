@@ -59,3 +59,11 @@ Gebiete (x, z, Breite, Tiefe): Tal -72,-140,250,192 · Sonnenfelder -72,52,130,1
 
 
 Stand 17.12.2026: 0.3 bis 1.0 sind gebaut. Code dazu: `contests.gd` (Tierwettbewerbe), `realm.gd` und `realm_menus.gd` (Gebiete, Auktion, Seniorenweide), `yard.gd` und `yard_menus.gd` (Bauen, Werkstätten), `craft.gd` (Gebäude und Rezepte), `hall_menus.gd` und `badges.gd` (Labor, Trophäenhalle, Erfolge), `fests.gd` (Feste), `vivid.gd` (Farben). `trial.gd` hilft nur beim Testen mit `--test`.
+
+## Version 1.2
+
+- Wirtschaft (	rade.gd): Wer viel vom Gleichen verkauft, drückt den Preis. Lieferungen an Städte bringen Ansehen, Dorfprojekte dauerhafte Vorteile.
+- Tierübersicht (herd_menus.gd): alle Tiere mit Filtern, Sortierung und Mehrfachauswahl; Hoftiere trainieren Tempo, Geschick und Ruhe.
+- Wettbewerbe (circuit.gd, contests.gd): Aufstieg über Ligapunkte, ab Platin die nationale Tour, ab Championliga und Landestitel die internationale. Finale einmal je Jahreszeit.
+- Sammeln (inds.gd, seek.gd): Funde nach Gebiet, Jahreszeit und Uhrzeit, Museum im Dorf, Schatzkarten, besondere Orte.
+- Hofbuch (office_menus.gd): Taste J, Tiere: Taste T.

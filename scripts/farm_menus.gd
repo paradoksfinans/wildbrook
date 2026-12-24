@@ -106,6 +106,9 @@ func critter_card(c: Critter) -> void:
 		["Züchten", "dna", func() -> void:
 			_close(card)
 			pairing(d, 0)],
+		["Training", "dumbbell", func() -> void:
+			_close(card)
+			world.yard.menus.critter_sheet(d, func() -> void: pass)],
 		["Verkaufen", "coins", func() -> void:
 			_close(card)
 			_sell(d)],
@@ -311,40 +314,15 @@ func pasture_desk() -> void:
 			life.refresh()
 			Game.save()
 		"take": life.collect_all()
-		"list": critter_list()
+		"list": world.yard.menus.herd()
 		"grow":
 			var n: Dictionary = Game.PASTURE[Game.pasture + 1]
-			if Game.count("wood") >= n.wood and Game.pay(n.cost):
+			if Game.count("wood") >= n.wood and Game.pay(n.cost, "Ausbau"):
 				Game.add_item("wood", -n.wood)
 				Game.pasture += 1
 				Sfx.play("build")
 				WasdUi.banner("Weide ausgebaut", "Platz für %d Tiere" % n.room)
 				Game.save()
-
-
-func critter_list() -> void:
-	var box := PanelContainer.new()
-	var body := _col(10)
-	body.add_child(_label("Meine Tiere", "HeaderMedium"))
-	var col := _col(8)
-	for d: Dictionary in Game.critters.values():
-		var look := Critters.look_of(d.kind, d.genes)
-		var row := _row(12)
-		row.custom_minimum_size.x = 560
-		row.add_child(_icon(Critters.KINDS[d.kind].icon, (look.coat as Color).darkened(0.12), 32))
-		var words := _col(0)
-		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		words.add_child(_label(d.name))
-		words.add_child(_label("%s · satt zu %d %%" % [critter_title(d), roundi(d.food)], "MutedLabel"))
-		row.add_child(words)
-		row.add_child(_rarity(look))
-		col.add_child(row)
-	if Game.critters.is_empty():
-		col.add_child(_label("Noch leer. Greta im Dorf verkauft Hühner, Schafe, Kühe und viele mehr.", "MutedLabel", 460))
-	body.add_child(_scroll(col))
-	body.add_child(_button("Zurück", "", "quiet", func() -> void: _close(box)))
-	box.add_child(body)
-	_open(box, func() -> void: _close(box))
 
 
 # --- Greta, trader of animals ---------------------------------------------------
@@ -454,19 +432,16 @@ func shop(selling := false) -> void:
 			if Game.count(id) <= 0:
 				continue
 			any = true
-			var price: int = Critters.ITEMS[id][2]
-			var row := _line(id, "Stück %d Münzen" % price)
+			var row := _line(id, "Stück %d Münzen" % Trade.value(id))
 			var one := _button("1", "", "", func() -> void:
 				if Game.count(id) > 0:
-					Game.add_item(id, -1)
-					Game.earn(price)
+					Trade.sell(id, 1)
 					Sfx.play("coins")
 				renew.call())
 			var all := _button("Alle", "", "", func() -> void:
 				var n := Game.count(id)
 				if n > 0:
-					Game.add_item(id, -n)
-					Game.earn(price * n)
+					Trade.sell(id, n)
 					Sfx.play("coins")
 				renew.call())
 			row[0].add_child(one)
@@ -474,6 +449,9 @@ func shop(selling := false) -> void:
 			col.add_child(row[0])
 			updates.append(func() -> void:
 				row[1].text = "%s (%d)" % [item_name(id), Game.count(id)]
+				var n := Game.count(id)
+				one.text = "1 für %d" % Trade.value(id)
+				all.text = "Alle für %d" % Trade.offer(id, n)
 				one.disabled = Game.count(id) <= 0
 				all.disabled = Game.count(id) <= 0)
 		if not any:
@@ -695,8 +673,10 @@ func caught(fish: String, cm: int, record: bool) -> void:
 	body.add_child(_label("Gefangen!", "HeaderMedium"))
 	var pic := Widgets.Portrait.new(Vector2(340, 190))
 	body.add_child(pic)
-	pic.show_critter("fish", {"coat": Color(Critters.FISH[fish][3]), "coat2": Color(Critters.FISH[fish][4]), "size": 1.0})
-	body.add_child(_label("%s, %d cm" % [{"perch": "Barsch", "trout": "Forelle", "carp": "Karpfen", "pike": "Hecht", "moonfish": "Mondfisch"}[fish], cm], "HeaderSmall"))
+	var other := not Critters.FISH.has(fish)
+	var tones: Array = [Finds.info(fish)[5], Finds.info(fish)[6]] if other else [Critters.FISH[fish][3], Critters.FISH[fish][4]]
+	pic.show_critter("fish", {"coat": Color(tones[0]), "coat2": Color(tones[1]), "size": 1.0})
+	body.add_child(_label("%s · %s" % [Finds.info(fish)[0], Finds.RARE[Finds.info(fish)[4]]] if other else "%s, %d cm" % [{"perch": "Barsch", "trout": "Forelle", "carp": "Karpfen", "pike": "Hecht", "moonfish": "Mondfisch"}[fish], cm], "HeaderSmall"))
 	if record:
 		body.add_child(_label("Dein neuer Rekord!", "GoodLabel"))
 	var row := _row(8)

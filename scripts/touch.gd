@@ -95,10 +95,10 @@ func _set_buttons(w: World) -> void:
 			_button("sprint", "chevrons-up", right + Vector2(-230, -92), 50, "Galopp" if w.player.horse != null else "Rennen", _fast)
 			if not w._near.is_empty():
 				_button("interact", act_icon(w._near), right + Vector2(-104, -130), 68, "", true)
-			var y := 226.0
-			for b: Array in [["pause", "pause"], ["map", "map"], ["bag", "backpack"], ["book", "book-open"], ["build", "hammer"]]:
-				_button(b[0], b[1], Vector2(s.x - 48, y), 28, "")
-				y += 62.0
+			var y := 222.0
+			for b: Array in [["pause", "pause"], ["map", "map"], ["bag", "backpack"], ["animals", "paw-print"], ["office", "notebook"], ["build", "hammer"]]:
+				_button(b[0], b[1], Vector2(s.x - 46, y), 25, "")
+				y += 54.0
 		"place":
 			_button("put", "check", right + Vector2(-104, -130), 68, "Aufstellen", w.yard._ok)
 			_button("turn", "rotate-cw", right + Vector2(-244, -100), 50, "Drehen")
@@ -131,7 +131,7 @@ const ACTS := [["Absteigen", "footprints"], ["gießen", "droplets"], ["Säen", "
 	["einsammeln", "hand-grab"], ["Naturbuch", "pencil"], ["anbieten", "apple"], ["Ei!", "egg"], ["Geschenk", "gift"],
 	["Schlafen", "bed"], ["Zuchtbuch", "book-open"], ["Tor öffnen", "door-open"], ["rudern", "sailboat"], ["lesen", "scroll-text"],
 	["Weide", "fence"], ["Rennen", "flag"], ["ettbewerb", "trophy"], ["Laden", "store"], ["handel", "store"], ["Gestüt", "store"],
-	["Kleiderschrank", "user-round"], ["sprechen", "message-circle"]]
+	["Museum", "landmark"], ["Kleiderschrank", "user-round"], ["sprechen", "message-circle"]]
 
 
 ## The picture of the action button: a watering can's drops for watering, an axe for wood, a heart for a horse …
@@ -387,6 +387,8 @@ func _tap(id: String) -> void:
 		"map": _key(KEY_M)
 		"bag": _key(KEY_B)
 		"book": _key(KEY_N)
+		"animals": _key(KEY_T)
+		"office": _key(KEY_J)
 		"build": _key(KEY_H)
 		"turn": _key(KEY_R)
 		"remove": _key(KEY_X)
